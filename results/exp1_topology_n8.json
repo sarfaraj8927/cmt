@@ -1,0 +1,149 @@
+{
+  "data_source": "breastmnist",
+  "n_train": 546,
+  "threshold_tau": 0.8976670730880657,
+  "capacitated": {
+    "n_qubits": 8,
+    "n_edges": 3,
+    "n_edges_dense": 28,
+    "sparsity": 0.8928571428571429,
+    "n_clusters": 5,
+    "max_cluster_size": 2,
+    "cluster_sizes": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "dla_upper_bound": 160,
+    "dense_dla_lower_bound": 65535,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "dla_exact": {
+      "n_qubits": 8,
+      "n_edges": 3,
+      "cluster_sizes": [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "dla_dimension_exact": 51,
+      "dla_dimension_predicted": 51,
+      "dla_upper_bound_proved": 160,
+      "dense_dla": 65535,
+      "bound_holds": true,
+      "reduces_dla": true
+    }
+  },
+  "thresholded_pearson": {
+    "n_qubits": 8,
+    "n_edges": 6,
+    "n_edges_dense": 28,
+    "sparsity": 0.7857142857142857,
+    "n_clusters": 2,
+    "max_cluster_size": 5,
+    "cluster_sizes": [
+      5,
+      3
+    ],
+    "dla_upper_bound": 4096,
+    "dense_dla_lower_bound": 65535,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "dla_exact": {
+      "n_qubits": 8,
+      "n_edges": 6,
+      "cluster_sizes": [
+        5,
+        3
+      ],
+      "dla_dimension_exact": 1086,
+      "dla_dimension_predicted": 1086,
+      "dla_upper_bound_proved": 4096,
+      "dense_dla": 65535,
+      "bound_holds": true,
+      "reduces_dla": true
+    }
+  },
+  "thresholded_cooccurrence_notebook": {
+    "n_qubits": 8,
+    "n_edges": 6,
+    "n_edges_dense": 28,
+    "sparsity": 0.7857142857142857,
+    "n_clusters": 4,
+    "max_cluster_size": 5,
+    "cluster_sizes": [
+      5,
+      1,
+      1,
+      1
+    ],
+    "dla_upper_bound": 8192,
+    "dense_dla_lower_bound": 65535,
+    "edges": [
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  }
+}

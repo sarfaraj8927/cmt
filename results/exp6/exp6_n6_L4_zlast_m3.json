@@ -1,0 +1,3753 @@
+{
+ "experiment": "scaling_isoresource",
+ "n_qubits": 6,
+ "n_layers": 4,
+ "observable": "zlast",
+ "observable_support": [
+  5
+ ],
+ "n_edges_common": 3,
+ "n_samples": 200,
+ "seed": 0,
+ "noise": 0.0,
+ "device": "default.qubit",
+ "dense_dla": 4095,
+ "rows": [
+  {
+   "name": "path",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "n_edges": 3,
+   "global_dla_dimension": 261,
+   "cone_dla_dimension": 3,
+   "cone_size": 1,
+   "eccentricity": 0,
+   "variance_mean": 0.03548299121190873,
+   "variance_in_cone_mean": 0.2128979472714524,
+   "max_variance_out_of_cone": 1.7805789386355762e-32,
+   "parameters": [
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.6957401052666257e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.7805789386355762e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.2080836831032572e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.038770205207478e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.826602828673478e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 9.221879183428653e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.819472493398957e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.42531188603115e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.350618980613635e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.84280954291389e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.30603654676691e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.909763894350362e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.682546695606325e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.001593534854733e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.624734692781468e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.15855463814109436
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2862813184047162
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.1894306904287366
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.093240445515219e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.931614528943506e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.342934856197038e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.401747480275947e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.692050350431026e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.998606778263607e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.0182665101627505e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.464968454928365e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.259203587336939e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.95280322536867e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.434349670113357e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.253207529054828e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.928595890605441e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.370156612101942e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.225690573743538e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2436374518468273
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.22853617558781045
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2085178252847255
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.904092477647706e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.036497588321029e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.804886497130921e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.076585074160638e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.901977260805454e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.809823344490279e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.839273612033314e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.448698920771431e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.5171174860927224e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.764459306859121e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.4420090801558474e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.4428070609748514e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.627367166721625e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.753622982304629e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.7849047207076306e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2650697338581497
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2132680171816084
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2593213333329811
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.485767814669493e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.9426142803967495e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.9743707187988607e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.4750903062617753e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.1208781568706298e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.2073124929811648e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.0685165582376517e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.745358467794111e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.7788154798496406e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.6007274911159816e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.7172746911677115e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.3341583624112312e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.9445277287735266e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.0654504909222715e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.3487908533457388e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.16688467514200817
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.33527350804877104
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.46274842485176e-33
+    }
+   ]
+  },
+  {
+   "name": "star",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "n_edges": 3,
+   "global_dla_dimension": 261,
+   "cone_dla_dimension": 3,
+   "cone_size": 1,
+   "eccentricity": 0,
+   "variance_mean": 0.03548299121190874,
+   "variance_in_cone_mean": 0.2128979472714524,
+   "max_variance_out_of_cone": 1.4315320483569007e-32,
+   "parameters": [
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.4315320483569007e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.2639819769417325e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.2935650944354545e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.045607592220017e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 9.141821194020649e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 9.705460387124186e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.91309320666555e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.346812412054868e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.324709588222548e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.664563873215947e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.502657377364695e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.247842167306727e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.064255788039768e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.041531747350471e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.900386646747777e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.15855463814109444
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2862813184047162
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.1894306904287366
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.419483962422156e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.646002966709171e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.048475775042586e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.53948240085444e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.7100039774564905e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.718102002192563e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.309318125827915e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.256035050346799e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.815170303492923e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.917566574005265e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.988724701786769e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.6704229252396564e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.749365256499948e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.858139523734421e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.92097701385661e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2436374518468273
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.22853617558781045
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.20851782528472548
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.439913482269004e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.9817972496414834e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.8725684738515205e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.872807337216136e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.70235980101232e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.5911725059286995e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.474002037710822e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.7391259078305834e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.164815534888547e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.9358490075779306e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.051251655638969e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.0355315907947613e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.742263164660036e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.419918721814547e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.9479177947891757e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2650697338581497
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.21326801718160845
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2593213333329812
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.3444134730237985e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.929787929863954e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.0301827097098378e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.5691120180640436e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.5057325337303878e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.8175588929092116e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.0645420736135628e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.8056527287184864e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.669191242576992e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.675389368121304e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.3712503088541775e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.2171182285603136e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.4105944238229062e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.9846716343766438e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.3587096894653403e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.16688467514200814
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.33527350804877104
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.6828056931952236e-33
+    }
+   ]
+  },
+  {
+   "name": "mixed",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "n_edges": 3,
+   "global_dla_dimension": 81,
+   "cone_dla_dimension": 3,
+   "cone_size": 1,
+   "eccentricity": 0,
+   "variance_mean": 0.03548299121190874,
+   "variance_in_cone_mean": 0.21289794727145242,
+   "max_variance_out_of_cone": 1.7574730162299407e-32,
+   "parameters": [
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.333482451965958e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.7574730162299407e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.1420941430690415e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.15982962210579e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.1107366760900839e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.2244840526197294e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.453481371852446e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.830398794101222e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 9.799195415812576e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.457977197122003e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.249011611677417e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.327962499301394e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.33183257032506e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.559011516784031e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.290051252817843e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.15855463814109444
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.28628131840471627
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.1894306904287366
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 9.959662353335067e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 8.612555276053389e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.632674620781695e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.11731688784623e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.114790650829795e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 7.016309800274973e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.134656819209957e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.340673938460556e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.474503004296245e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.272129043506014e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.007759384067129e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.076434376469582e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.282206291715581e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.444041793169756e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.8789156377723815e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.24363745184682734
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.22853617558781045
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2085178252847255
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 6.0550324842613926e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.471261919996788e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 5.440639591623657e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.861242604387812e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.446436110685719e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.0933544415023485e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.85725837198075e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.8496323184145024e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.826117600060458e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.1047281009075794e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.765469541693251e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.964215288096056e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.768699625122301e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.1626494371764964e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.8133219607993156e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2650697338581497
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.21326801718160834
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.2593213333329812
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.005803625765554e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.4237667446605594e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.9385328152625025e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.0627019680694562e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.124130072910579e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.2125765801378124e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.6520460221131984e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.2229516086723917e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.0763200906057368e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.1712833865317258e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.074752259991263e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.5379355820818685e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.0023890585550676e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.748396270395817e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.5089060589876658e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.16688467514200814
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.33527350804877104
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.996824457710504e-33
+    }
+   ]
+  },
+  {
+   "name": "matching",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "n_edges": 3,
+   "global_dla_dimension": 45,
+   "cone_dla_dimension": 15,
+   "cone_size": 2,
+   "eccentricity": 1,
+   "variance_mean": 0.03201869144803891,
+   "variance_in_cone_mean": 0.10977837067899059,
+   "max_variance_out_of_cone": 1.386433867109578e-32,
+   "parameters": [
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 1.315521814302934e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 1.386433867109578e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 1.224869710604995e-32
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 9.299724436754152e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 8.762240555400621e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 9.412614791945199e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 6.42085413779228e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 7.857279893988014e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 7.575967346508921e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 8.381731086516538e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.631743446578495e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 8.765486300347124e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.11294389219334429
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.10275006197989138
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.11333705911549474
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.10381027322317997
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.0993808720891352
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.09682191944946071
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 7.502936480502562e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 6.012541386389901e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 7.782895504082097e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 7.393105835960189e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.752580069005858e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 7.630350141310983e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 6.184575154145368e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.978450716945801e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.87311816602123e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.712661483183947e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.374379542345371e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.99023836017534e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.1259852951249112
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.10705467877700828
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.13173968208526313
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.12301594751988636
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.07805783757642973
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.14917154294743512
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.742292845160907e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.8087346565604775e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 5.694457527172222e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.639160596151175e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.2260814626597824e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.150268262360999e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.7564445742952155e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.184944803876466e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.102580230936388e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.749003572977907e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.284647507448177e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.186137228402001e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.06366274515781034
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.16668895792273752
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.2509729305450136e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.14197418168828457
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.11840181261085249
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.1618618256675966
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.6323891495503757e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.228312762334649e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.136238934031307e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.6608598590964115e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.359048799097648e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.2891774933701384e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.3823350060787512e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.940892471661426e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.9327126088590924e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.916948839689616e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.6241478795208378e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.4357069627235499e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.161866554786062e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.0002867246799963e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.4604290794084229e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.09424155666285275
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.21444564246722767
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 4.3871501949413234e-33
+    }
+   ]
+  },
+  {
+   "name": "far_path",
+   "edges": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "n_edges": 3,
+   "global_dla_dimension": 261,
+   "cone_dla_dimension": 255,
+   "cone_size": 4,
+   "eccentricity": 3,
+   "variance_mean": 0.015274920121087788,
+   "variance_in_cone_mean": 0.03665980829061069,
+   "max_variance_out_of_cone": 9.024050223160103e-33,
+   "parameters": [
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 6.994618817739255e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 9.024050223160103e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 6.90507671874449e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 8.975168079448358e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 7.075929410686602e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": false,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 7.685146453082488e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.01162985805413197
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.022738572617254895
+    },
+    {
+     "layer": 0,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 8.019163812743286e-33
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.029996771851592035
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.027779265256143635
+    },
+    {
+     "layer": 0,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.022326356692038498
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.046244485529096296
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.039181660796142014
+    },
+    {
+     "layer": 0,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.035487661180694914
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.04275908285617734
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.047841075531789415
+    },
+    {
+     "layer": 0,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 3,
+     "in_cone": true,
+     "cone_size": 4,
+     "cone_dla_dimension": 255,
+     "variance": 0.03365080650636888
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.573755748987353e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.637568808693593e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.460416293548012e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 7.080207451127448e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.171673232627835e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.6322951132480005e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.103800995782317e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.44216864480803e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": false,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 6.031789606038134e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.02526962090095795
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.037326734215338074
+    },
+    {
+     "layer": 1,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 5.632765164551171e-33
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.047478677965936154
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.04415599322752141
+    },
+    {
+     "layer": 1,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.03827576229322802
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.04715420307637713
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.03783737953543212
+    },
+    {
+     "layer": 1,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 2,
+     "in_cone": true,
+     "cone_size": 3,
+     "cone_dla_dimension": 63,
+     "variance": 0.048759018988288536
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.332805027385352e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.1988525930185164e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.8602864438598326e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 4.0222881527779384e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.3980769021152745e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.901624152848717e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.3431554710789114e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.701800887413793e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.404575510831491e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.8311427909425986e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.306440087909086e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": false,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 3.514213554698605e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.03242331158842713
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.07288276009570778
+    },
+    {
+     "layer": 2,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 2.7480236033153174e-33
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.06374480278526623
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.05204785937604377
+    },
+    {
+     "layer": 2,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 1,
+     "in_cone": true,
+     "cone_size": 2,
+     "cone_dla_dimension": 15,
+     "variance": 0.06301813583650544
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.7887768647803438e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.444655740936111e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 0,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.7854278764073877e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.864447696231595e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.5407839669156177e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 1,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 2.0235612113590155e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.8539335772258478e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.571081774889849e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 2,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.5062984292117626e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.728085055536953e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.3175949684027471e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 3,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.2292421958090035e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.9015154167068713e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 1.5653676198055954e-33
+    },
+    {
+     "layer": 3,
+     "qubit": 4,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": false,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 9.925747735055126e-34
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 0,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.04476472468992844
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 1,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 0.0850196672719327
+    },
+    {
+     "layer": 3,
+     "qubit": 5,
+     "axis": 2,
+     "radius": 0,
+     "in_cone": true,
+     "cone_size": 1,
+     "cone_dla_dimension": 3,
+     "variance": 3.976896622666939e-33
+    }
+   ]
+  }
+ ],
+ "seconds": 38.20326256752014
+}

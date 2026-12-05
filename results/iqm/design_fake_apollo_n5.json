@@ -1,0 +1,253 @@
+{
+  "kind": "cmt-design-set",
+  "device_native": true,
+  "backend": "IQMFakeApolloBackend",
+  "backend_spec": "fake:apollo",
+  "layout": [
+    9,
+    4,
+    1,
+    0,
+    3
+  ],
+  "layout_is_path": true,
+  "allowed_logical_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "n_qubits": 5,
+  "n_layers": 2,
+  "cone_depth": 2,
+  "cone_budget": 2,
+  "readout": [
+    0
+  ],
+  "readout_physical": 9,
+  "dataset": "breastmnist",
+  "data_source": "synthetic",
+  "seed": 0,
+  "designs": {
+    "cone_sparse": {
+      "name": "cone_sparse",
+      "n_qubits": 5,
+      "depth": 2,
+      "readout": [
+        0
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "n_edges": 3,
+      "dense_edges": 10,
+      "gate_reduction": 0.7,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 78,
+      "dense_dla_dimension": 1023,
+      "cluster_sizes": [
+        3,
+        2
+      ],
+      "proved_cone_bound": 32,
+      "n_layers": 2,
+      "cone_depth": 2,
+      "eccentricity": 1,
+      "entangling_gates_total": 6,
+      "single_qubit_gates_total": 35,
+      "off_cone_qubits": [
+        2,
+        3,
+        4
+      ],
+      "depolarising_sites": 22
+    },
+    "device_all": {
+      "name": "device_all",
+      "n_qubits": 5,
+      "depth": 2,
+      "readout": [
+        0
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "n_edges": 5,
+      "dense_edges": 10,
+      "gate_reduction": 0.5,
+      "cone": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "cone_size": 4,
+      "cone_dla_dimension": 255,
+      "global_dla_dimension": 1023,
+      "dense_dla_dimension": 1023,
+      "cluster_sizes": [
+        5
+      ],
+      "proved_cone_bound": 512,
+      "n_layers": 2,
+      "cone_depth": 2,
+      "eccentricity": 3,
+      "entangling_gates_total": 10,
+      "single_qubit_gates_total": 35,
+      "off_cone_qubits": [
+        3
+      ],
+      "depolarising_sites": 30
+    },
+    "chain": {
+      "name": "chain",
+      "n_qubits": 5,
+      "depth": 2,
+      "readout": [
+        0
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "n_edges": 4,
+      "dense_edges": 10,
+      "gate_reduction": 0.6,
+      "cone": [
+        0,
+        1,
+        2
+      ],
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1023,
+      "dense_dla_dimension": 1023,
+      "cluster_sizes": [
+        5
+      ],
+      "proved_cone_bound": 128,
+      "n_layers": 2,
+      "cone_depth": 2,
+      "eccentricity": 4,
+      "entangling_gates_total": 8,
+      "single_qubit_gates_total": 35,
+      "off_cone_qubits": [
+        3,
+        4
+      ],
+      "depolarising_sites": 26
+    },
+    "pairs": {
+      "name": "pairs",
+      "n_qubits": 5,
+      "depth": 2,
+      "readout": [
+        0
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n_edges": 2,
+      "dense_edges": 10,
+      "gate_reduction": 0.8,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 33,
+      "dense_dla_dimension": 1023,
+      "cluster_sizes": [
+        2,
+        2,
+        1
+      ],
+      "proved_cone_bound": 32,
+      "n_layers": 2,
+      "cone_depth": 2,
+      "eccentricity": 1,
+      "entangling_gates_total": 4,
+      "single_qubit_gates_total": 35,
+      "off_cone_qubits": [
+        2,
+        3,
+        4
+      ],
+      "depolarising_sites": 18
+    }
+  },
+  "families_not_realisable": []
+}

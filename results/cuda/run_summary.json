@@ -1,0 +1,90 @@
+{
+  "experiment": "cuda/run_all",
+  "arguments": {
+    "outdir": "results/cuda",
+    "n": 8,
+    "layers": 4,
+    "readout": [
+      0
+    ],
+    "dataset": "breastmnist",
+    "samples": 25,
+    "widths": [
+      6,
+      8,
+      10,
+      12
+    ],
+    "epochs": 6,
+    "noise": [
+      0.0,
+      0.05
+    ],
+    "trajectories": 8,
+    "seed": 0,
+    "require_gpu": false,
+    "device": null,
+    "quick": false,
+    "skip": []
+  },
+  "steps": {
+    "validate": {
+      "status": "ok",
+      "file": "results/cuda/g5_validation.json",
+      "seconds": 16.302570701999684
+    },
+    "bench": {
+      "status": "ok",
+      "file": "results/cuda/g0_bench.json",
+      "seconds": 1.8910316379997312
+    },
+    "offcone": {
+      "status": "ok",
+      "file": "results/cuda/g1_offcone.json",
+      "seconds": 67.15508151899985
+    },
+    "variance": {
+      "status": "ok",
+      "file": "results/cuda/g2_variance.json",
+      "seconds": 1701.5794647100001
+    },
+    "scaling": {
+      "status": "ok",
+      "file": "results/cuda/g3_scaling.json",
+      "seconds": 5.417032651000227
+    },
+    "training": {
+      "status": "ok",
+      "file": "results/cuda/g4_training.json",
+      "seconds": 132.2562033639997
+    }
+  },
+  "design_file": "results/cuda/design_n8_L4.json",
+  "_environment": {
+    "timestamp_utc": "2026-09-22T17:23:46+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/cuda/run_all.py --outdir results/cuda --samples 25 --widths 6 8 10 12 --noise 0.0 0.05 --epochs 6 --trajectories 8",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

@@ -1,0 +1,33 @@
+# NVIDIA CUDA stack for `python -m cmt_exp.cuda.*`
+#
+# Tested layout: CUDA 12.x driver, compute capability >= 7.0 (Volta or newer), Python 3.10-3.12.
+# The suite runs without any of the GPU packages below — it falls back to lightning.qubit on the
+# CPU and says so in every results file — so install the base set first and check
+# `python -m cmt_exp.cuda.backends`, then add the GPU wheels.
+
+# base (required)
+numpy>=1.24
+scipy>=1.10
+pennylane>=0.38
+pennylane-lightning>=0.38        # CPU statevector, adjoint gradients
+matplotlib>=3.7                  # figures only
+
+# data (optional: the deterministic synthetic fallback is used when these are absent)
+medmnist>=3.0
+scikit-image>=0.21
+
+# GPU: cuStateVec through PennyLane-Lightning-GPU (part of NVIDIA cuQuantum)
+#   pip install pennylane-lightning[gpu]
+# which pulls
+pennylane-lightning-gpu>=0.38
+custatevec-cu12>=1.6
+
+# GPU alternative: Kokkos with the CUDA backend (useful on cards cuStateVec does not support)
+# pennylane-lightning-kokkos>=0.38
+
+# GPU density-matrix mode (`default.mixed` through the Torch interface on CUDA tensors)
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch>=2.2
+
+# optional: multi-GPU / tensor-network contraction for the widest circuits
+# cuquantum-python-cu12>=24.3

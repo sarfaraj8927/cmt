@@ -1,0 +1,228 @@
+[
+  {
+    "n_qubits": 4,
+    "n_layers": 2,
+    "noise": 0.05,
+    "n_samples": 500,
+    "seed": 0,
+    "match_noise": true,
+    "noise_plan": {
+      "dense_channels_per_layer": 16,
+      "sparse_channels_per_layer": 8,
+      "padding_channels_per_layer": 8,
+      "sparse_channels_after_padding": 16
+    },
+    "n_edges_sparse": 2,
+    "n_edges_dense": 6,
+    "variance_dense": 0.002904983866696657,
+    "variance_sparse": 0.008182721485841456,
+    "ratio": 2.816787239216674,
+    "ratio_ci95": [
+      2.660829338453354,
+      2.9785470582363804
+    ],
+    "ratio_significant": true,
+    "mean_gradient_dense": -1.867623001554969e-05,
+    "mean_gradient_sparse": 0.0005430603804077046,
+    "single_component_variance_dense": 0.011833855452762615,
+    "single_component_variance_sparse": 0.032342142558694484,
+    "component_spread_relative_variance": 23.765204685950177,
+    "seconds": 33.62262558937073,
+    "topology": {
+      "n_qubits": 4,
+      "n_edges": 2,
+      "n_edges_dense": 6,
+      "sparsity": 0.6666666666666667,
+      "n_clusters": 2,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2
+      ],
+      "dla_upper_bound": 64,
+      "dense_dla_lower_bound": 255,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "n_qubits": 4,
+    "n_layers": 2,
+    "noise": 0.05,
+    "n_samples": 500,
+    "seed": 0,
+    "match_noise": false,
+    "noise_plan": {
+      "dense_channels_per_layer": 16,
+      "sparse_channels_per_layer": 8,
+      "padding_channels_per_layer": 8,
+      "sparse_channels_after_padding": 16
+    },
+    "n_edges_sparse": 2,
+    "n_edges_dense": 6,
+    "variance_dense": 0.002904983866696657,
+    "variance_sparse": 0.0170448496206338,
+    "ratio": 5.867450699482197,
+    "ratio_ci95": [
+      5.5229904407800525,
+      6.21891456590913
+    ],
+    "ratio_significant": true,
+    "mean_gradient_dense": -1.867623001554969e-05,
+    "mean_gradient_sparse": 0.0008326784574369895,
+    "single_component_variance_dense": 0.011833855452762615,
+    "single_component_variance_sparse": 0.06834718058049372,
+    "component_spread_relative_variance": 100.99582328570843,
+    "seconds": 31.372036695480347,
+    "topology": {
+      "n_qubits": 4,
+      "n_edges": 2,
+      "n_edges_dense": 6,
+      "sparsity": 0.6666666666666667,
+      "n_clusters": 2,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2
+      ],
+      "dla_upper_bound": 64,
+      "dense_dla_lower_bound": 255,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "n_qubits": 6,
+    "n_layers": 2,
+    "noise": 0.05,
+    "n_samples": 500,
+    "seed": 0,
+    "match_noise": true,
+    "noise_plan": {
+      "dense_channels_per_layer": 36,
+      "sparse_channels_per_layer": 12,
+      "padding_channels_per_layer": 24,
+      "sparse_channels_after_padding": 36
+    },
+    "n_edges_sparse": 3,
+    "n_edges_dense": 15,
+    "variance_dense": 0.0007448504068854306,
+    "variance_sparse": 0.00278859758576645,
+    "ratio": 3.7438357554597923,
+    "ratio_ci95": [
+      3.4989903756301133,
+      4.015281673986253
+    ],
+    "ratio_significant": true,
+    "mean_gradient_dense": -0.0001262159894498538,
+    "mean_gradient_sparse": -0.00011558076830036288,
+    "single_component_variance_dense": 0.006292701382807382,
+    "single_component_variance_sparse": 0.014862638172709747,
+    "component_spread_relative_variance": 73.75010022666801,
+    "seconds": 153.542072057724,
+    "topology": {
+      "n_qubits": 6,
+      "n_edges": 3,
+      "n_edges_dense": 15,
+      "sparsity": 0.8,
+      "n_clusters": 3,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2,
+        2
+      ],
+      "dla_upper_bound": 96,
+      "dense_dla_lower_bound": 4095,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  },
+  {
+    "n_qubits": 6,
+    "n_layers": 2,
+    "noise": 0.05,
+    "n_samples": 500,
+    "seed": 0,
+    "match_noise": false,
+    "noise_plan": {
+      "dense_channels_per_layer": 36,
+      "sparse_channels_per_layer": 12,
+      "padding_channels_per_layer": 24,
+      "sparse_channels_after_padding": 36
+    },
+    "n_edges_sparse": 3,
+    "n_edges_dense": 15,
+    "variance_dense": 0.0007448504068854306,
+    "variance_sparse": 0.011845970002478811,
+    "ratio": 15.903824302133868,
+    "ratio_ci95": [
+      14.737922834910579,
+      17.16839167954121
+    ],
+    "ratio_significant": true,
+    "mean_gradient_dense": -0.0001262159894498538,
+    "mean_gradient_sparse": -0.0002611885457292098,
+    "single_component_variance_dense": 0.006292701382807382,
+    "single_component_variance_sparse": 0.06409414032547259,
+    "component_spread_relative_variance": 1262.8779413166699,
+    "seconds": 118.226557970047,
+    "topology": {
+      "n_qubits": 6,
+      "n_edges": 3,
+      "n_edges_dense": 15,
+      "sparsity": 0.8,
+      "n_clusters": 3,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2,
+        2
+      ],
+      "dla_upper_bound": 96,
+      "dense_dla_lower_bound": 4095,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  }
+]

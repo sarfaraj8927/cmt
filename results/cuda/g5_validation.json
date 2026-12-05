@@ -1,0 +1,87 @@
+{
+  "experiment": "cuda/G5-validation",
+  "n_qubits": 4,
+  "n_layers": 2,
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "noise": 0.1,
+  "checks": {
+    "adjoint_vs_parameter_shift": {
+      "device": "lightning.qubit",
+      "max_abs_difference": 4.440892098500626e-16,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    "trajectory_vs_density_matrix": {
+      "noise": 0.1,
+      "n_trajectories": 8000,
+      "density_matrix_value": -0.03950594984330941,
+      "trajectory_estimate": -0.04176056188967655,
+      "absolute_deviation": 0.0022546120463671424,
+      "monte_carlo_standard_error": 0.011180339887498949,
+      "deviation_in_sigma": 0.20165863194267353,
+      "pass": true
+    },
+    "devices_agree": {
+      "devices": [
+        "lightning.qubit",
+        "default.qubit"
+      ],
+      "expectation_values": {
+        "lightning.qubit": 0.0104255570545723,
+        "default.qubit": 0.010425557054572598
+      },
+      "max_expectation_spread": 2.983724378680108e-16,
+      "max_gradient_spread": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "pass": true
+    },
+    "zero_noise_consistency": {
+      "statevector": 0.010425557054572293,
+      "density_matrix": 0.01042555705457271,
+      "absolute_difference": 4.163336342344337e-16,
+      "tolerance": 1e-10,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "_environment": {
+    "timestamp_utc": "2026-09-22T16:51:57+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/cuda/run_all.py --outdir results/cuda --samples 25 --widths 6 8 10 12 --noise 0.0 0.05 --epochs 6 --trajectories 8",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

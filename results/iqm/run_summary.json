@@ -1,0 +1,96 @@
+{
+  "experiment": "iqm/run_all",
+  "arguments": {
+    "backend": "fake:apollo",
+    "url": null,
+    "token": null,
+    "outdir": "results/iqm",
+    "n": 5,
+    "layers": 2,
+    "cone_budget": 2,
+    "readout_physical": null,
+    "dataset": "breastmnist",
+    "families": [
+      "cone_sparse",
+      "device_all",
+      "chain",
+      "pairs"
+    ],
+    "baseline": "device_all",
+    "shots": 4096,
+    "draws": 24,
+    "iterations": 15,
+    "batch": 8,
+    "max_batch": 100,
+    "seed": 0,
+    "dry_run": false,
+    "quick": false,
+    "skip": []
+  },
+  "steps": {
+    "device": {
+      "status": "ok",
+      "file": "results/iqm/h0_device.json",
+      "seconds": 10.304342897999959,
+      "circuits": 2,
+      "shots": 8192
+    },
+    "offcone": {
+      "status": "ok",
+      "file": "results/iqm/h1_offcone.json",
+      "seconds": 13.05378148300042,
+      "circuits": 362,
+      "shots": 1490944
+    },
+    "variance": {
+      "status": "ok",
+      "file": "results/iqm/h2_variance.json",
+      "seconds": 6.659547758999906,
+      "circuits": 386,
+      "shots": 1581056
+    },
+    "crosscheck": {
+      "status": "ok",
+      "file": "results/iqm/h4_crosscheck.json",
+      "seconds": 5.402038887000344,
+      "circuits": 98,
+      "shots": 401408
+    },
+    "training": {
+      "status": "ok",
+      "file": "results/iqm/h3_training.json",
+      "seconds": 23.84432653299973,
+      "circuits": 502,
+      "shots": 2056192
+    }
+  },
+  "total_circuits": 1350,
+  "total_shots": 5537792,
+  "_environment": {
+    "timestamp_utc": "2026-09-22T17:14:20+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/iqm/run_all.py --backend fake:apollo --outdir results/iqm --shots 4096 --draws 24 --iterations 15",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

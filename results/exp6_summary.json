@@ -1,0 +1,4206 @@
+{
+ "n_configurations": 72,
+ "pooled_cone_fit": {
+  "n_points": 276,
+  "slope": -0.20947098290333005
+ },
+ "pooled_global_fit": {
+  "n_points": 276,
+  "slope": -0.15350552966375997
+ },
+ "per_parameter_cone_fit": {
+  "n_points": 9033,
+  "slope": -0.1870071917216945
+ },
+ "concordance_cone": {
+  "concordant": 316,
+  "discordant": 0,
+  "ties": 110,
+  "ties_consistent": 89,
+  "fraction": 1.0
+ },
+ "concordance_global": {
+  "concordant": 123,
+  "discordant": 99,
+  "ties": 204,
+  "ties_consistent": 54,
+  "fraction": 0.5540540540540541
+ },
+ "within_configuration_cone_fit": {
+  "n_points": 258,
+  "slope": -0.1939613267387158,
+  "r2": 0.6874456340168766
+ },
+ "within_configuration_global_fit": {
+  "n_points": 168,
+  "slope": -0.09635864247431036,
+  "r2": 0.12834009951072922
+ },
+ "max_variance_out_of_cone": 3.1820584118819696e-29,
+ "matching_over_star_ratio": {
+  "L2_z0_edges-n/2": [
+   [
+    4,
+    1.8043010851447174
+   ],
+   [
+    6,
+    3.197328829919591
+   ],
+   [
+    8,
+    4.253894364134497
+   ],
+   [
+    10,
+    5.4972277274753445
+   ],
+   [
+    12,
+    5.864003267352107
+   ],
+   [
+    14,
+    6.461877742190832
+   ]
+  ],
+  "L2_zlast_edges-n/2": [
+   [
+    4,
+    0.7912718610115818
+   ],
+   [
+    6,
+    0.7628443131840597
+   ],
+   [
+    8,
+    0.7545953608253785
+   ],
+   [
+    10,
+    0.7561658784594845
+   ],
+   [
+    12,
+    0.747407440576195
+   ],
+   [
+    14,
+    0.7730945340125017
+   ]
+  ],
+  "L4_z0_edges-n/2": [
+   [
+    4,
+    1.3424626571302432
+   ],
+   [
+    6,
+    2.1266255529989926
+   ],
+   [
+    8,
+    3.1361288965033323
+   ],
+   [
+    10,
+    5.9297814040488275
+   ],
+   [
+    12,
+    9.198609880009275
+   ],
+   [
+    14,
+    17.31480081311835
+   ]
+  ],
+  "L4_zlast_edges-n/2": [
+   [
+    4,
+    0.8909077641449559
+   ],
+   [
+    6,
+    0.9023673133084917
+   ],
+   [
+    8,
+    0.9098006495015687
+   ],
+   [
+    10,
+    0.8928123057483727
+   ],
+   [
+    12,
+    0.9488868986613564
+   ],
+   [
+    14,
+    0.9009317195589617
+   ]
+  ],
+  "L6_z0_edges-n/2": [
+   [
+    4,
+    1.3056283267845072
+   ],
+   [
+    6,
+    1.9194993106935854
+   ],
+   [
+    8,
+    2.8490579682996042
+   ],
+   [
+    10,
+    4.926669153397733
+   ],
+   [
+    12,
+    8.87486321503352
+   ],
+   [
+    14,
+    14.880724142444757
+   ]
+  ],
+  "L6_zlast_edges-n/2": [
+   [
+    4,
+    0.9098011009401955
+   ],
+   [
+    6,
+    0.9372412641822014
+   ],
+   [
+    8,
+    0.8993189696828446
+   ],
+   [
+    10,
+    0.9479844027756622
+   ],
+   [
+    12,
+    0.9541082000272665
+   ],
+   [
+    14,
+    0.9808082192189609
+   ]
+  ]
+ },
+ "configurations": [
+  {
+   "n_qubits": 10,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 5,
+   "topologies": [
+    "far_path",
+    "matching",
+    "path",
+    "mixed",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    63,
+    4095
+   ],
+   "global_dims": [
+    4107,
+    75,
+    4107,
+    111,
+    4107
+   ],
+   "variances": [
+    0.018832604812178026,
+    0.01438728156580797,
+    0.011188996862534311,
+    0.01118899686253431,
+    0.002617188568321413
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.28021785065707816,
+   "slope_global": -0.11695775526055849,
+   "max_variance_out_of_cone": 1.663412036227245e-30
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 9,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    1048575
+   ],
+   "global_dims": [
+    1048575,
+    1048575,
+    1048575
+   ],
+   "variances": [
+    0.011188996862534311,
+    0.011188996862534311,
+    0.002087403448812473
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.17274106234487097,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.5662910851816104e-31
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    63
+   ],
+   "global_dims": [
+    4107,
+    4107,
+    111,
+    75,
+    4107
+   ],
+   "variances": [
+    0.019743963379703838,
+    0.019743963379703838,
+    0.01974396337970384,
+    0.014929711413285644,
+    0.011173919078018324
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1850474005450329,
+   "slope_global": -0.009941814246824306,
+   "max_variance_out_of_cone": 1.7919779000646732e-30
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 9,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    1048575
+   ],
+   "global_dims": [
+    1048575,
+    1048575,
+    1048575
+   ],
+   "variances": [
+    0.011173919078018325,
+    0.011173919078018325,
+    0.00723617686229795
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.044701438842012414,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 3.251655369786358e-31
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 5,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    1023,
+    4095
+   ],
+   "global_dims": [
+    4107,
+    75,
+    111,
+    4107,
+    4107
+   ],
+   "variances": [
+    0.019457495850706663,
+    0.0191657739991661,
+    0.01272569581657982,
+    0.008710899530918914,
+    0.003232121505538096
+   ],
+   "cone": {
+    "concordant": 10,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 0,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.23244957271468225,
+   "slope_global": -0.17364156591685465,
+   "max_variance_out_of_cone": 1.855076173243525e-30
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 9,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    1048575
+   ],
+   "global_dims": [
+    1048575,
+    1048575,
+    1048575
+   ],
+   "variances": [
+    0.00871089953091891,
+    0.00871089953091891,
+    0.00045778000213378785
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.4249496948574875,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 2.1872278724335463e-32
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    1023
+   ],
+   "global_dims": [
+    4107,
+    4107,
+    111,
+    75,
+    4107
+   ],
+   "variances": [
+    0.0209385736610768,
+    0.0209385736610768,
+    0.0209385736610768,
+    0.018694216229428122,
+    0.008534489879754033
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 5,
+    "concordance": 0.2857142857142857,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1532540416728033,
+   "slope_global": -0.06213902302710575,
+   "max_variance_out_of_cone": 1.8651380345775072e-30
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 9,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    1048575
+   ],
+   "global_dims": [
+    1048575,
+    1048575,
+    1048575
+   ],
+   "variances": [
+    0.008534489879754033,
+    0.008534489879754033,
+    0.0028175227334458785
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1598652551296733,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 5.078793207065951e-32
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 5,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    4095,
+    4095
+   ],
+   "global_dims": [
+    4107,
+    75,
+    111,
+    4107,
+    4107
+   ],
+   "variances": [
+    0.020701435993681492,
+    0.018648061685660695,
+    0.013192893769434293,
+    0.005985594757591735,
+    0.0037851256305286604
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.21808596834638724,
+   "slope_global": -0.18760241917702408,
+   "max_variance_out_of_cone": 2.203726386143365e-30
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 9,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    1048575
+   ],
+   "global_dims": [
+    1048575,
+    1048575,
+    1048575
+   ],
+   "variances": [
+    0.005818996357627766,
+    0.005818996357627766,
+    0.000436076920820316
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.6230102992913261,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.7712690599427051e-32
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    4095
+   ],
+   "global_dims": [
+    4107,
+    4107,
+    111,
+    75,
+    4107
+   ],
+   "variances": [
+    0.02070737891292169,
+    0.02070737891292169,
+    0.0207073789129217,
+    0.01963027223181541,
+    0.0065853353790125925
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1595073623764819,
+   "slope_global": -0.09228634738795899,
+   "max_variance_out_of_cone": 2.0901306717914823e-30
+  },
+  {
+   "n_qubits": 10,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 9,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    1048575
+   ],
+   "global_dims": [
+    1048575,
+    1048575,
+    1048575
+   ],
+   "variances": [
+    0.0064316018209510765,
+    0.0064316018209510765,
+    0.0010443199525472311
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.43709607000680034,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.3727229232119323e-32
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 11,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    16777215
+   ],
+   "global_dims": [
+    16777215,
+    16777215,
+    16777215
+   ],
+   "variances": [
+    0.009098578285424357,
+    0.009098578285424357,
+    0.0018153119848448144
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.12902733982035453,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 2.0932379879801627e-30
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 6,
+   "topologies": [
+    "far_path",
+    "matching",
+    "path",
+    "mixed",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    63,
+    16383
+   ],
+   "global_dims": [
+    16398,
+    90,
+    16398,
+    126,
+    16398
+   ],
+   "variances": [
+    0.015761772008661884,
+    0.012006942290795138,
+    0.009098578285424357,
+    0.009098578285424359,
+    0.0020475674625974206
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.243253696877163,
+   "slope_global": -0.0912368377230435,
+   "max_variance_out_of_cone": 2.4361795428492813e-29
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 11,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    16777215
+   ],
+   "global_dims": [
+    16777215,
+    16777215,
+    16777215
+   ],
+   "variances": [
+    0.008834369883331361,
+    0.008834369883331361,
+    0.006128277044051713
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.02927669731760037,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 7.072114697830971e-30
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 6,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    63
+   ],
+   "global_dims": [
+    16398,
+    16398,
+    126,
+    90,
+    16398
+   ],
+   "variances": [
+    0.015958760316653428,
+    0.015958760316653428,
+    0.015958760316653425,
+    0.011927696203038886,
+    0.008834369883331361
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 5,
+    "concordance": 0.2857142857142857,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.19230137095374436,
+   "slope_global": -0.00860903692637003,
+   "max_variance_out_of_cone": 3.052876214916965e-29
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 11,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    16777215
+   ],
+   "global_dims": [
+    16777215,
+    16777215,
+    16777215
+   ],
+   "variances": [
+    0.0072111918505538926,
+    0.0072111918505538926,
+    0.00020337123748705676
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.3676808517154986,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 9.225283584771979e-32
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 6,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    1023,
+    16383
+   ],
+   "global_dims": [
+    16398,
+    90,
+    126,
+    16398,
+    16398
+   ],
+   "variances": [
+    0.016232866481245473,
+    0.015234200440362246,
+    0.01032619096159416,
+    0.0072111918505538926,
+    0.0016561415952066536
+   ],
+   "cone": {
+    "concordant": 10,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 0,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.2566666565647864,
+   "slope_global": -0.15540614880139145,
+   "max_variance_out_of_cone": 3.065657241189982e-29
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 11,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    16777215
+   ],
+   "global_dims": [
+    16777215,
+    16777215,
+    16777215
+   ],
+   "variances": [
+    0.00712862607384492,
+    0.00712862607384492,
+    0.0021516287704334168
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.12343006355163305,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 5.231792028551214e-31
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 6,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    1023
+   ],
+   "global_dims": [
+    16398,
+    16398,
+    126,
+    90,
+    16398
+   ],
+   "variances": [
+    0.016635174760026596,
+    0.016635174760026593,
+    0.016635174760026593,
+    0.015784899386731308,
+    0.00712862607384492
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 5,
+    "concordance": 0.2857142857142857,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.14444379308999936,
+   "slope_global": -0.05048790500360427,
+   "max_variance_out_of_cone": 2.979756857076193e-29
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 11,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    16777215
+   ],
+   "global_dims": [
+    16777215,
+    16777215,
+    16777215
+   ],
+   "variances": [
+    0.004746643205653954,
+    0.004746643205653954,
+    0.00011195953081379158
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.5405810802568455,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 6.673021760050669e-32
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 6,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    16383,
+    16383
+   ],
+   "global_dims": [
+    16398,
+    90,
+    126,
+    16398,
+    16398
+   ],
+   "variances": [
+    0.017999794566136044,
+    0.016367511253910495,
+    0.011420764344751786,
+    0.004746643205653954,
+    0.0018442550445380216
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.22403810627156592,
+   "slope_global": -0.18603135257456546,
+   "max_variance_out_of_cone": 2.8819883453864886e-29
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 11,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    16777215
+   ],
+   "global_dims": [
+    16777215,
+    16777215,
+    16777215
+   ],
+   "variances": [
+    0.004838978833618497,
+    0.004838978833618497,
+    0.0008128856478799494
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.2573555667068845,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.8048919882167803e-31
+  },
+  {
+   "n_qubits": 12,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 6,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    16383
+   ],
+   "global_dims": [
+    16398,
+    16398,
+    126,
+    90,
+    16398
+   ],
+   "variances": [
+    0.017648259533162538,
+    0.017648259533162538,
+    0.017648259533162534,
+    0.016838349136799755,
+    0.004838978833618497
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 5,
+    "concordance": 0.2857142857142857,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.15187906742785215,
+   "slope_global": -0.08055798343845115,
+   "max_variance_out_of_cone": 3.1820584118819696e-29
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 13,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    268435455
+   ],
+   "global_dims": [
+    268435455,
+    268435455,
+    268435455
+   ],
+   "variances": [
+    0.007752972295966894,
+    0.007752972295966894,
+    0.0014864070867158913
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.10820281131620481,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.938225917688327e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 7,
+   "topologies": [
+    "far_path",
+    "matching",
+    "path",
+    "mixed",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    63,
+    65535
+   ],
+   "global_dims": [
+    65553,
+    105,
+    65553,
+    141,
+    65553
+   ],
+   "variances": [
+    0.013736186980378177,
+    0.010092964969650965,
+    0.0077529722959668946,
+    0.007752972295966896,
+    0.0015619244703056006
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.22050961397456764,
+   "slope_global": -0.07631958316352953,
+   "max_variance_out_of_cone": 3.707145487309746e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 13,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    268435455
+   ],
+   "global_dims": [
+    268435455,
+    268435455,
+    268435455
+   ],
+   "variances": [
+    0.0077992144435010445,
+    0.0077992144435010445,
+    0.004995718980558896
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.02918061405087381,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 9.393339397660563e-32
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    63
+   ],
+   "global_dims": [
+    65553,
+    65553,
+    141,
+    105,
+    65553
+   ],
+   "variances": [
+    0.013602672693609914,
+    0.013602672693609914,
+    0.013602672693609914,
+    0.010516151907390938,
+    0.007799214443501042
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 5,
+    "concordance": 0.2857142857142857,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.17939471247244712,
+   "slope_global": -0.008214626162385507,
+   "max_variance_out_of_cone": 1.6305175850875347e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 13,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    268435455
+   ],
+   "global_dims": [
+    268435455,
+    268435455,
+    268435455
+   ],
+   "variances": [
+    0.006001171732973724,
+    0.006001171732973724,
+    0.00012167400616796685
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.31242838508339815,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.0959538793182308e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 7,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    1023,
+    65535
+   ],
+   "global_dims": [
+    65553,
+    105,
+    141,
+    65553,
+    65553
+   ],
+   "variances": [
+    0.01536321474906667,
+    0.012813539184453744,
+    0.009082552319549792,
+    0.006001171732973724,
+    0.0007400338775335909
+   ],
+   "cone": {
+    "concordant": 10,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 0,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.29936053352085473,
+   "slope_global": -0.1552858747499166,
+   "max_variance_out_of_cone": 3.5719724427253055e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 13,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    268435455
+   ],
+   "global_dims": [
+    268435455,
+    268435455,
+    268435455
+   ],
+   "variances": [
+    0.005961877150376935,
+    0.005961877150376935,
+    0.0018162658219824967
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.09525872270498933,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 2.590283360705406e-32
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    1023
+   ],
+   "global_dims": [
+    65553,
+    65553,
+    141,
+    105,
+    65553
+   ],
+   "variances": [
+    0.014226890857319006,
+    0.01422689085731901,
+    0.01422689085731901,
+    0.012817457244062086,
+    0.005961877150376935
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 3,
+    "discordant": 4,
+    "concordance": 0.42857142857142855,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1484926682190604,
+   "slope_global": -0.03744484121979549,
+   "max_variance_out_of_cone": 1.6605970824544286e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 13,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    268435455
+   ],
+   "global_dims": [
+    268435455,
+    268435455,
+    268435455
+   ],
+   "variances": [
+    0.004154758475692765,
+    0.004154758475692765,
+    3.255049238277497e-05
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.49970695966147327,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 3.4176849591680164e-32
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 7,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    16383,
+    65535
+   ],
+   "global_dims": [
+    65553,
+    105,
+    141,
+    65553,
+    65553
+   ],
+   "variances": [
+    0.014715855507480193,
+    0.013855143533378737,
+    0.009705508625761129,
+    0.004154758475692765,
+    0.0009310799260003266
+   ],
+   "cone": {
+    "concordant": 10,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 0,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.24341315020366955,
+   "slope_global": -0.17638898110459406,
+   "max_variance_out_of_cone": 4.041864806928672e-31
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 13,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    268435455
+   ],
+   "global_dims": [
+    268435455,
+    268435455,
+    268435455
+   ],
+   "variances": [
+    0.004218627509779856,
+    0.004218627509779856,
+    0.0006167335872714906
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.19814549559701486,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.1192433087663342e-32
+  },
+  {
+   "n_qubits": 14,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    16383
+   ],
+   "global_dims": [
+    65553,
+    65553,
+    141,
+    105,
+    65553
+   ],
+   "variances": [
+    0.014421743200614965,
+    0.014421743200614965,
+    0.014421743200614966,
+    0.014144964266628321,
+    0.004218627509779856
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.14448025548712493,
+   "slope_global": -0.06349070786841357,
+   "max_variance_out_of_cone": 2.264225141382424e-31
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 2,
+   "topologies": [
+    "matching",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    15,
+    63,
+    63
+   ],
+   "global_dims": [
+    30,
+    66,
+    66
+   ],
+   "variances": [
+    0.03712392194143535,
+    0.028074819449590102,
+    0.020575236720238272
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.3029653583171228,
+   "slope_global": -0.5514323529414042,
+   "max_variance_out_of_cone": 8.636930688716196e-33
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    255
+   ],
+   "global_dims": [
+    255,
+    255,
+    255
+   ],
+   "variances": [
+    0.028074819449590106,
+    0.028074819449590106,
+    0.01247755976559758
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.5800189842995317,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 5.8643269805110886e-33
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 2,
+   "topologies": [
+    "path",
+    "star",
+    "matching"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    15
+   ],
+   "global_dims": [
+    66,
+    66,
+    30
+   ],
+   "variances": [
+    0.04679625276181224,
+    0.04679625276181224,
+    0.037028558011207545
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 2,
+    "concordance": 0.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.14546300646085944,
+   "slope_global": 0.2969262375159912,
+   "max_variance_out_of_cone": 1.031356336480766e-32
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    255
+   ],
+   "global_dims": [
+    255,
+    255,
+    255
+   ],
+   "variances": [
+    0.027491324091546265,
+    0.027491324091546265,
+    0.023795778900963033
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.10325390445612347,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 8.410959352482744e-33
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 2,
+   "topologies": [
+    "matching",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    15,
+    63,
+    63
+   ],
+   "global_dims": [
+    30,
+    66,
+    66
+   ],
+   "variances": [
+    0.044295759820070245,
+    0.031663726352886064,
+    0.03299589719296956
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.21957694154263094,
+   "slope_global": -0.3996556906674136,
+   "max_variance_out_of_cone": 1.395641060581894e-32
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "far_path"
+   ],
+   "cone_dims": [
+    255,
+    255,
+    255
+   ],
+   "global_dims": [
+    255,
+    255,
+    255
+   ],
+   "variances": [
+    0.02308703805143514,
+    0.02033538392340117,
+    0.02308703805143514
+   ],
+   "cone": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": NaN,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.049832258600795e-32
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 2,
+   "topologies": [
+    "path",
+    "star",
+    "matching"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    15
+   ],
+   "global_dims": [
+    66,
+    66,
+    30
+   ],
+   "variances": [
+    0.052213329130866605,
+    0.052213329130866605,
+    0.04651726031454506
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 2,
+    "concordance": 0.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.07177311746888056,
+   "slope_global": 0.146506814641992,
+   "max_variance_out_of_cone": 1.758566958086175e-32
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "far_path"
+   ],
+   "cone_dims": [
+    255,
+    255,
+    255
+   ],
+   "global_dims": [
+    255,
+    255,
+    255
+   ],
+   "variances": [
+    0.02457939500334977,
+    0.020059740007022975,
+    0.02457939500334977
+   ],
+   "cone": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": NaN,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 9.494066476008199e-33
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 2,
+   "topologies": [
+    "matching",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    15,
+    63,
+    63
+   ],
+   "global_dims": [
+    30,
+    66,
+    66
+   ],
+   "variances": [
+    0.04866073796159884,
+    0.03465654001127286,
+    0.03726997719285103
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.2111619353624989,
+   "slope_global": -0.3843393961454852,
+   "max_variance_out_of_cone": 2.1500926931178807e-32
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "far_path"
+   ],
+   "cone_dims": [
+    255,
+    255,
+    255
+   ],
+   "global_dims": [
+    255,
+    255,
+    255
+   ],
+   "variances": [
+    0.022372383377105367,
+    0.02493412359925619,
+    0.022372383377105367
+   ],
+   "cone": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": NaN,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 7.568161106762819e-33
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 2,
+   "topologies": [
+    "path",
+    "star",
+    "matching"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    15
+   ],
+   "global_dims": [
+    66,
+    66,
+    30
+   ],
+   "variances": [
+    0.05172829572078999,
+    0.05172829572078999,
+    0.047062460396534736
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 2,
+    "concordance": 0.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.05873434012353786,
+   "slope_global": 0.11989142153856987,
+   "max_variance_out_of_cone": 2.847139160652213e-32
+  },
+  {
+   "n_qubits": 4,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "far_path"
+   ],
+   "cone_dims": [
+    255,
+    255,
+    255
+   ],
+   "global_dims": [
+    255,
+    255,
+    255
+   ],
+   "variances": [
+    0.022792705593433066,
+    0.021893739985219436,
+    0.022792705593433066
+   ],
+   "cone": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": NaN,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.1240762427845072e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 3,
+   "topologies": [
+    "far_path",
+    "matching",
+    "path",
+    "mixed",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    63,
+    255
+   ],
+   "global_dims": [
+    261,
+    45,
+    261,
+    81,
+    261
+   ],
+   "variances": [
+    0.03070979243489813,
+    0.026261771089654155,
+    0.01941260584201931,
+    0.019412605842019308,
+    0.008213659741189212
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.2717627243661026,
+   "slope_global": -0.214730017911272,
+   "max_variance_out_of_cone": 1.4002920348742534e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    4095
+   ],
+   "global_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "variances": [
+    0.019412605842019308,
+    0.019412605842019308,
+    0.004467953162164474
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.35190607568117094,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 5.2602095181825604e-33
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    63
+   ],
+   "global_dims": [
+    261,
+    261,
+    81,
+    45,
+    261
+   ],
+   "variances": [
+    0.03263389608286491,
+    0.03263389608286491,
+    0.03263389608286492,
+    0.02489458204385306,
+    0.01886208553723033
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.17833883698927674,
+   "slope_global": -0.0013412582768777953,
+   "max_variance_out_of_cone": 1.364813068563659e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    4095
+   ],
+   "global_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "variances": [
+    0.01886208553723033,
+    0.01886208553723033,
+    0.01333667285628407
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.0830388342744818,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 6.443401890227863e-33
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 3,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    255,
+    255
+   ],
+   "global_dims": [
+    261,
+    45,
+    81,
+    261,
+    261
+   ],
+   "variances": [
+    0.033849643836127034,
+    0.030393901358114213,
+    0.02141975013011893,
+    0.01638736902581178,
+    0.014292079447297327
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.19016736128389605,
+   "slope_global": -0.19529149860063266,
+   "max_variance_out_of_cone": 1.899202723790618e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    4095
+   ],
+   "global_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "variances": [
+    0.015014334103240342,
+    0.015014334103240342,
+    0.005335757088717153
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.7458934796542546,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 6.369670839228806e-33
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    255
+   ],
+   "global_dims": [
+    261,
+    261,
+    81,
+    45,
+    261
+   ],
+   "variances": [
+    0.03548299121190873,
+    0.03548299121190874,
+    0.03548299121190874,
+    0.03201869144803891,
+    0.015274920121087788
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 3,
+    "discordant": 4,
+    "concordance": 0.42857142857142855,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.18432699794849516,
+   "slope_global": -0.13594956714498543,
+   "max_variance_out_of_cone": 1.7805789386355762e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    4095
+   ],
+   "global_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "variances": [
+    0.013856553138941784,
+    0.013856553138941784,
+    0.00779050364348175
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.415170480151124,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 7.598040841509904e-33
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 3,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    255,
+    255
+   ],
+   "global_dims": [
+    261,
+    45,
+    81,
+    261,
+    261
+   ],
+   "variances": [
+    0.03617326884385673,
+    0.03208160846782038,
+    0.02275560299346199,
+    0.015008039650236471,
+    0.016713529559032828
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.19696865316372142,
+   "slope_global": -0.20245778265683637,
+   "max_variance_out_of_cone": 1.8310903483685732e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "star",
+    "far_path"
+   ],
+   "cone_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "global_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "variances": [
+    0.009933754338996618,
+    0.006070007087508415,
+    0.009933754338996618
+   ],
+   "cone": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": NaN,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 7.019839686900588e-33
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 3,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    255
+   ],
+   "global_dims": [
+    261,
+    261,
+    81,
+    45,
+    261
+   ],
+   "variances": [
+    0.03443751413652748,
+    0.03443751413652748,
+    0.034437514136527486,
+    0.03227625928461145,
+    0.015429267071396935
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 4,
+    "discordant": 3,
+    "concordance": 0.5714285714285714,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1747086541554165,
+   "slope_global": -0.14361958809728,
+   "max_variance_out_of_cone": 2.581361551370291e-32
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 5,
+   "topologies": [
+    "path",
+    "star",
+    "far_path"
+   ],
+   "cone_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "global_dims": [
+    4095,
+    4095,
+    4095
+   ],
+   "variances": [
+    0.010004586565332837,
+    0.006241948643854539,
+    0.010004586565332837
+   ],
+   "cone": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": NaN,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 6.109116912858617e-33
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 4,
+   "topologies": [
+    "far_path",
+    "matching",
+    "path",
+    "mixed",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    63,
+    1023
+   ],
+   "global_dims": [
+    1032,
+    60,
+    1032,
+    96,
+    1032
+   ],
+   "variances": [
+    0.024207238471465175,
+    0.01823822862942216,
+    0.013832903051388725,
+    0.013832903051388727,
+    0.004287419260617426
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.2957575286028899,
+   "slope_global": -0.1371936038274296,
+   "max_variance_out_of_cone": 1.0676289615565264e-31
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 2,
+   "observable": "z0",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    65535
+   ],
+   "global_dims": [
+    65535,
+    65535,
+    65535
+   ],
+   "variances": [
+    0.013832903051388729,
+    0.013832903051388729,
+    0.002872639323580455
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.22625197083518103,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 1.3456739765004164e-32
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 4,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    63
+   ],
+   "global_dims": [
+    1032,
+    1032,
+    96,
+    60,
+    1032
+   ],
+   "variances": [
+    0.024105894767720668,
+    0.024105894767720668,
+    0.024105894767720664,
+    0.01819019636026678,
+    0.013852709646361103
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 2,
+    "discordant": 5,
+    "concordance": 0.2857142857142857,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.18094146224426028,
+   "slope_global": -0.008598217396405209,
+   "max_variance_out_of_cone": 1.4206461482641577e-31
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 2,
+   "observable": "zlast",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    63,
+    63,
+    65535
+   ],
+   "global_dims": [
+    65535,
+    65535,
+    65535
+   ],
+   "variances": [
+    0.013852709646361107,
+    0.013852709646361107,
+    0.009864871184962034
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.048868685886897474,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 3.807982919935996e-32
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 4,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    1023,
+    1023
+   ],
+   "global_dims": [
+    1032,
+    60,
+    96,
+    1032,
+    1032
+   ],
+   "variances": [
+    0.02660530312291846,
+    0.022106233575579615,
+    0.016020411622811728,
+    0.010738539026314393,
+    0.007048891899892012
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.19994473328962126,
+   "slope_global": -0.15994508660280266,
+   "max_variance_out_of_cone": 1.3625125419631743e-31
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "observable": "z0",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    65535
+   ],
+   "global_dims": [
+    65535,
+    65535,
+    65535
+   ],
+   "variances": [
+    0.010738539026314395,
+    0.010738539026314395,
+    0.0015510320601654097
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.4651419842199727,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 6.840924489780695e-33
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 4,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    1023
+   ],
+   "global_dims": [
+    1032,
+    1032,
+    96,
+    60,
+    1032
+   ],
+   "variances": [
+    0.025725134308676973,
+    0.025725134308676966,
+    0.025725134308676973,
+    0.02340474390254939,
+    0.010723390576178637
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 3,
+    "discordant": 4,
+    "concordance": 0.42857142857142855,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.14934676259604693,
+   "slope_global": -0.08971901116658798,
+   "max_variance_out_of_cone": 1.1771464354400047e-31
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "observable": "zlast",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    1023,
+    1023,
+    65535
+   ],
+   "global_dims": [
+    65535,
+    65535,
+    65535
+   ],
+   "variances": [
+    0.010723390576178637,
+    0.010723390576178637,
+    0.004326643537695118
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.21818970261234472,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 6.866999878676419e-33
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 4,
+   "topologies": [
+    "far_path",
+    "matching",
+    "mixed",
+    "path",
+    "star"
+   ],
+   "cone_dims": [
+    3,
+    15,
+    63,
+    1023,
+    1023
+   ],
+   "global_dims": [
+    1032,
+    60,
+    96,
+    1032,
+    1032
+   ],
+   "variances": [
+    0.02613216229455068,
+    0.02335288748933582,
+    0.016756113390549457,
+    0.008691541040008811,
+    0.00819670492814629
+   ],
+   "cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "slope_cone": -0.2073705334479517,
+   "slope_global": -0.188985882886254,
+   "max_variance_out_of_cone": 1.362011238470759e-31
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 6,
+   "observable": "z0",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    65535
+   ],
+   "global_dims": [
+    65535,
+    65535,
+    65535
+   ],
+   "variances": [
+    0.007402788278381435,
+    0.007402788278381435,
+    0.0016415309924118426
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -1.0864775120232395,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 5.252529566493495e-33
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 4,
+   "topologies": [
+    "path",
+    "star",
+    "mixed",
+    "matching",
+    "far_path"
+   ],
+   "cone_dims": [
+    3,
+    3,
+    3,
+    15,
+    1023
+   ],
+   "global_dims": [
+    1032,
+    1032,
+    96,
+    60,
+    1032
+   ],
+   "variances": [
+    0.026484013261482215,
+    0.026484013261482222,
+    0.026484013261482222,
+    0.023817575519382985,
+    0.008851207042094678
+   ],
+   "cone": {
+    "concordant": 7,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 3,
+    "ties_consistent": 3
+   },
+   "global": {
+    "concordant": 3,
+    "discordant": 4,
+    "concordance": 0.42857142857142855,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.1869982579368512,
+   "slope_global": -0.11504264307881759,
+   "max_variance_out_of_cone": 1.090092381880504e-31
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 6,
+   "observable": "zlast",
+   "n_edges": 7,
+   "topologies": [
+    "path",
+    "far_path",
+    "star"
+   ],
+   "cone_dims": [
+    16383,
+    16383,
+    65535
+   ],
+   "global_dims": [
+    65535,
+    65535,
+    65535
+   ],
+   "variances": [
+    0.007715284141758694,
+    0.007715284141758694,
+    0.002231282885132541
+   ],
+   "cone": {
+    "concordant": 2,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 1
+   },
+   "global": {
+    "concordant": 0,
+    "discordant": 0,
+    "concordance": NaN,
+    "ties": 3,
+    "ties_consistent": 1
+   },
+   "slope_cone": -0.8948933778486635,
+   "slope_global": NaN,
+   "max_variance_out_of_cone": 5.4131905783844445e-33
+  }
+ ],
+ "ratio_growth": {
+  "L2_z0_edges-n/2": {
+   "log_ratio_slope_per_qubit": 0.12078132345342524,
+   "factor_per_two_qubits": 1.2732372167924022,
+   "n_points": 6
+  },
+  "L2_zlast_edges-n/2": {
+   "log_ratio_slope_per_qubit": -0.0025064670925451903,
+   "factor_per_two_qubits": 0.9949996096003382,
+   "n_points": 6
+  },
+  "L4_z0_edges-n/2": {
+   "log_ratio_slope_per_qubit": 0.2545117935768617,
+   "factor_per_two_qubits": 1.6636659768014082,
+   "n_points": 6
+  },
+  "L4_zlast_edges-n/2": {
+   "log_ratio_slope_per_qubit": 0.002684251045870275,
+   "factor_per_two_qubits": 1.0053829383211763,
+   "n_points": 6
+  },
+  "L6_z0_edges-n/2": {
+   "log_ratio_slope_per_qubit": 0.24725802615161502,
+   "factor_per_two_qubits": 1.6397045157884622,
+   "n_points": 6
+  },
+  "L6_zlast_edges-n/2": {
+   "log_ratio_slope_per_qubit": 0.006885200215418349,
+   "factor_per_two_qubits": 1.0138656490967732,
+   "n_points": 6
+  }
+ },
+ "noise_checks": [
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "noise_model": "amplitude_damping",
+   "noise": 0.02,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.028929599074324987
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.022879664450786968
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.013720434565840297
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.01071299610052112
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.007201577702794946
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "noise_model": "amplitude_damping",
+   "noise": 0.05,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.024044586355510416
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.014614685114974872
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.0076988414464472426
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.005830446513846787
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.002913038577017823
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "noise_model": "depolarizing",
+   "noise": 0.02,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.02633400659555953
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.01623643528595027
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.008821042636265252
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.006793511690663106
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.003118496804821901
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 4,
+   "noise_model": "depolarizing",
+   "noise": 0.05,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.018824280219438924
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.00603437657608334
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.002553073148313685
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.0019104564810169822
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.00032806864417027153
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "noise_model": "amplitude_damping",
+   "noise": 0.02,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.030792170531134106
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.02033081878961001
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.011481451853034999
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.0069557381957077126
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.005728572436739578
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "noise_model": "amplitude_damping",
+   "noise": 0.05,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.023738835520618125
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.01016891069740381
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.0043467481296394425
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.002415747231772029
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.0014057768407424304
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "noise_model": "depolarizing",
+   "noise": 0.02,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.026442017600144925
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.012135475301297783
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.0054793224186113106
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.0030970262412889607
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.0017145795450702328
+    }
+   ]
+  },
+  {
+   "n_qubits": 6,
+   "n_layers": 6,
+   "noise_model": "depolarizing",
+   "noise": 0.05,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.015980734955867156
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 45,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.002676859402665647
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 81,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.0006988189500598811
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 0.0003703885923875568
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 261,
+     "cone_dla_dimension": 255,
+     "variance_mean": 6.0368837667324436e-05
+    }
+   ]
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "noise_model": "amplitude_damping",
+   "noise": 0.02,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.024197230348059356
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 60,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.016625513472203094
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 96,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.010941652387773648
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.007182135622334212
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.003118994565158996
+    }
+   ]
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "noise_model": "amplitude_damping",
+   "noise": 0.05,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.020103885893612203
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 60,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.010635982362236902
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 96,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.006232602858896108
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.0040860987361774825
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.0012396471090792664
+    }
+   ]
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "noise_model": "depolarizing",
+   "noise": 0.02,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.022024468987654106
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 60,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.011832497816711121
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 96,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.006967609196764357
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.004590277545775063
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.001070241471531906
+    }
+   ]
+  },
+  {
+   "n_qubits": 8,
+   "n_layers": 4,
+   "noise_model": "depolarizing",
+   "noise": 0.05,
+   "cone_order_monotone": true,
+   "concordance_cone": {
+    "concordant": 9,
+    "discordant": 0,
+    "concordance": 1.0,
+    "ties": 1,
+    "ties_consistent": 0
+   },
+   "concordance_global": {
+    "concordant": 5,
+    "discordant": 2,
+    "concordance": 0.7142857142857143,
+    "ties": 3,
+    "ties_consistent": 0
+   },
+   "rows": [
+    {
+     "name": "far_path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 3,
+     "variance_mean": 0.015743702896233457
+    },
+    {
+     "name": "matching",
+     "global_dla_dimension": 60,
+     "cone_dla_dimension": 15,
+     "variance_mean": 0.004434807912570769
+    },
+    {
+     "name": "mixed",
+     "global_dla_dimension": 96,
+     "cone_dla_dimension": 63,
+     "variance_mean": 0.002032150882152085
+    },
+    {
+     "name": "path",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 0.0013675951800005944
+    },
+    {
+     "name": "star",
+     "global_dla_dimension": 1032,
+     "cone_dla_dimension": 1023,
+     "variance_mean": 6.986179180033435e-05
+    }
+   ]
+  }
+ ]
+}

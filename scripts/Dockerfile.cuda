@@ -1,0 +1,33 @@
+# Reproducible CUDA image for the CMT-QNN experiments.
+#
+#   docker build -f scripts/Dockerfile.cuda -t cmt-cuda .
+#   docker run --gpus all -v "$PWD":/work -w /work cmt-cuda \
+#       python -m cmt_exp.cuda.run_all --require-gpu
+#
+# The base image carries the CUDA 12.4 runtime; the driver comes from the host, so the host driver
+# must be at least the one CUDA 12.4 requires.  cuStateVec is pulled in by
+# pennylane-lightning[gpu].
+
+FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3 python3-pip python3-venv git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -sf /usr/bin/python3 /usr/local/bin/python
+
+COPY cmt_exp/requirements-cuda.txt /tmp/requirements-cuda.txt
+COPY cmt_exp/requirements-iqm.txt /tmp/requirements-iqm.txt
+
+RUN pip install --upgrade pip \
+ && pip install torch --index-url https://download.pytorch.org/whl/cu124 \
+ && pip install -r /tmp/requirements-cuda.txt \
+ && pip install "pennylane-lightning[gpu]" \
+ && pip install -r /tmp/requirements-iqm.txt
+
+WORKDIR /work
+CMD ["python", "-m", "cmt_exp.selftest"]

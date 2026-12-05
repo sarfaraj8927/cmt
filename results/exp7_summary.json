@@ -1,0 +1,224 @@
+{
+ "experiment": "capacity_sweep_summary",
+ "configurations": [
+  {
+   "file": "exp7_capacity_n8_L4.json",
+   "dataset": "breastmnist",
+   "n_qubits": 8,
+   "n_layers": 4,
+   "epochs": 150,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "majority_rate": 0.7307692307692307,
+   "logistic_accuracy": 0.7371794871794872,
+   "best_accuracy": 0.7777777777777778,
+   "best_accuracy_model": "b=4 + bridges",
+   "all_beat_majority": true,
+   "any_beats_logistic": true,
+   "accuracy_spread": 0.017094017094017144,
+   "variance_ratio_best_over_dense": 14.213823651034522,
+   "clustered_variance_over_dense": 14.213823651034522,
+   "spearman_variance_vs_cone": -1.0,
+   "spearman_variance_vs_global": -1.0,
+   "spearman_accuracy_vs_cone": -0.14285714285714285,
+   "rows": [
+    {
+     "name": "b=1 (product)",
+     "n_edges": 0,
+     "cluster_sizes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "global_dla_dimension": 24,
+     "cone_dla_dimension": 3,
+     "gradient_variance": 0.02734089156665295,
+     "test_accuracy_mean": 0.7735042735042734,
+     "test_accuracy_std": 0.009791828408025324
+    },
+    {
+     "name": "b=2 (data-derived)",
+     "n_edges": 4,
+     "cluster_sizes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "global_dla_dimension": 60,
+     "cone_dla_dimension": 15,
+     "gradient_variance": 0.022450212292289332,
+     "test_accuracy_mean": 0.767094017094017,
+     "test_accuracy_std": 0.009791828408025324
+    },
+    {
+     "name": "b=2 + bridges",
+     "n_edges": 7,
+     "cluster_sizes": [
+      8
+     ],
+     "global_dla_dimension": 65535,
+     "cone_dla_dimension": 65535,
+     "gradient_variance": 0.004342686393062887,
+     "test_accuracy_mean": 0.7735042735042734,
+     "test_accuracy_std": 0.009791828408025324
+    },
+    {
+     "name": "b=4 (data-derived)",
+     "n_edges": 7,
+     "cluster_sizes": [
+      3,
+      3,
+      2
+     ],
+     "global_dla_dimension": 141,
+     "cone_dla_dimension": 63,
+     "gradient_variance": 0.017546804976631126,
+     "test_accuracy_mean": 0.7735042735042735,
+     "test_accuracy_std": 0.0037009632640360494
+    },
+    {
+     "name": "b=4 + bridges",
+     "n_edges": 9,
+     "cluster_sizes": [
+      8
+     ],
+     "global_dla_dimension": 65535,
+     "cone_dla_dimension": 65535,
+     "gradient_variance": 0.0031089749427048257,
+     "test_accuracy_mean": 0.7777777777777778,
+     "test_accuracy_std": 0.0037009632640360494
+    },
+    {
+     "name": "dense (HEA)",
+     "n_edges": 28,
+     "cluster_sizes": [
+      8
+     ],
+     "global_dla_dimension": 65535,
+     "cone_dla_dimension": 65535,
+     "gradient_variance": 0.001923542337227675,
+     "test_accuracy_mean": 0.7606837606837606,
+     "test_accuracy_std": 0.007401926528072162
+    }
+   ]
+  },
+  {
+   "file": "exp7_capacity_n8_L4_pneumoniamnist.json",
+   "dataset": "pneumoniamnist",
+   "n_qubits": 8,
+   "n_layers": 4,
+   "epochs": 150,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "majority_rate": 0.6266666666666667,
+   "logistic_accuracy": 0.645,
+   "best_accuracy": 0.8616666666666667,
+   "best_accuracy_model": "b=4 (data-derived)",
+   "all_beat_majority": true,
+   "any_beats_logistic": true,
+   "accuracy_spread": 0.02833333333333332,
+   "variance_ratio_best_over_dense": 14.213823651034522,
+   "clustered_variance_over_dense": 14.213823651034522,
+   "spearman_variance_vs_cone": -1.0,
+   "spearman_variance_vs_global": -1.0,
+   "spearman_accuracy_vs_cone": 0.3142857142857143,
+   "rows": [
+    {
+     "name": "b=1 (product)",
+     "n_edges": 0,
+     "cluster_sizes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "global_dla_dimension": 24,
+     "cone_dla_dimension": 3,
+     "gradient_variance": 0.02734089156665295,
+     "test_accuracy_mean": 0.8333333333333334,
+     "test_accuracy_std": 0.00440958551844096
+    },
+    {
+     "name": "b=2 (data-derived)",
+     "n_edges": 4,
+     "cluster_sizes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "global_dla_dimension": 60,
+     "cone_dla_dimension": 15,
+     "gradient_variance": 0.02316314415251273,
+     "test_accuracy_mean": 0.861111111111111,
+     "test_accuracy_std": 0.005091750772173165
+    },
+    {
+     "name": "b=2 + bridges",
+     "n_edges": 7,
+     "cluster_sizes": [
+      8
+     ],
+     "global_dla_dimension": 65535,
+     "cone_dla_dimension": 65535,
+     "gradient_variance": 0.004154821192935477,
+     "test_accuracy_mean": 0.8605555555555555,
+     "test_accuracy_std": 0.002545875386086576
+    },
+    {
+     "name": "b=4 (data-derived)",
+     "n_edges": 12,
+     "cluster_sizes": [
+      4,
+      4
+     ],
+     "global_dla_dimension": 510,
+     "cone_dla_dimension": 255,
+     "gradient_variance": 0.011678920264919386,
+     "test_accuracy_mean": 0.8616666666666667,
+     "test_accuracy_std": 0.00763762615825968
+    },
+    {
+     "name": "b=4 + bridges",
+     "n_edges": 13,
+     "cluster_sizes": [
+      8
+     ],
+     "global_dla_dimension": 65535,
+     "cone_dla_dimension": 65535,
+     "gradient_variance": 0.0021638151571869847,
+     "test_accuracy_mean": 0.8577777777777778,
+     "test_accuracy_std": 0.0025458753860865763
+    },
+    {
+     "name": "dense (HEA)",
+     "n_edges": 28,
+     "cluster_sizes": [
+      8
+     ],
+     "global_dla_dimension": 65535,
+     "cone_dla_dimension": 65535,
+     "gradient_variance": 0.001923542337227675,
+     "test_accuracy_mean": 0.861111111111111,
+     "test_accuracy_std": 0.010715167512214348
+    }
+   ]
+  }
+ ]
+}

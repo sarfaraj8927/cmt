@@ -1,0 +1,147 @@
+{
+  "6": {
+    "experiment": "isoresource",
+    "n_qubits": 6,
+    "n_layers": 4,
+    "noise": 0.05,
+    "n_samples": 300,
+    "seed": 0,
+    "reference": "path",
+    "n_edges_common": 3,
+    "channels_per_layer_common": 12,
+    "dense_dla_lower_bound": 4095,
+    "rows": [
+      {
+        "name": "matching",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "n_edges": 3,
+        "channels_per_layer": 12,
+        "cluster_sizes": [
+          2,
+          2,
+          2
+        ],
+        "dla_dimension_exact": 45,
+        "variance": 0.005983346964984961,
+        "ratio_to_reference": 3.107854595513799,
+        "ratio_ci95": [
+          2.9216754183699027,
+          3.3059460324248247
+        ],
+        "significant": true
+      },
+      {
+        "name": "mixed",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "n_edges": 3,
+        "channels_per_layer": 12,
+        "cluster_sizes": [
+          3,
+          2,
+          1
+        ],
+        "dla_dimension_exact": 81,
+        "variance": 0.0026391015992181816,
+        "ratio_to_reference": 1.3707953226106546,
+        "ratio_ci95": [
+          1.316770398421931,
+          1.4294149723140515
+        ],
+        "significant": true
+      },
+      {
+        "name": "path",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "n_edges": 3,
+        "channels_per_layer": 12,
+        "cluster_sizes": [
+          4,
+          1,
+          1
+        ],
+        "dla_dimension_exact": 261,
+        "variance": 0.0019252338811545262,
+        "ratio_to_reference": 1.0,
+        "ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "significant": false
+      },
+      {
+        "name": "star",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "n_edges": 3,
+        "channels_per_layer": 12,
+        "cluster_sizes": [
+          4,
+          1,
+          1
+        ],
+        "dla_dimension_exact": 261,
+        "variance": 0.0003454350133545525,
+        "ratio_to_reference": 0.17942496064291247,
+        "ratio_ci95": [
+          0.16744698005309433,
+          0.1917591597754581
+        ],
+        "significant": true
+      }
+    ],
+    "seconds": 275.2760512828827,
+    "log_log_slope": -1.1049460327971639,
+    "spearman_like_monotone": true
+  }
+}

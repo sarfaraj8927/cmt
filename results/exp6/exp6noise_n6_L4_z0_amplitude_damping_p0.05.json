@@ -1,0 +1,114 @@
+{
+ "experiment": "noise_ordering_check",
+ "n_qubits": 6,
+ "n_layers": 4,
+ "observable": "z0",
+ "noise": 0.05,
+ "noise_model": "amplitude_damping",
+ "n_samples": 150,
+ "seed": 0,
+ "rows": [
+  {
+   "name": "far_path",
+   "edges": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "global_dla_dimension": 261,
+   "cone_dla_dimension": 3,
+   "variance_mean": 0.024044586355510416
+  },
+  {
+   "name": "matching",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "global_dla_dimension": 45,
+   "cone_dla_dimension": 15,
+   "variance_mean": 0.014614685114974872
+  },
+  {
+   "name": "mixed",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "global_dla_dimension": 81,
+   "cone_dla_dimension": 63,
+   "variance_mean": 0.0076988414464472426
+  },
+  {
+   "name": "path",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "global_dla_dimension": 261,
+   "cone_dla_dimension": 255,
+   "variance_mean": 0.005830446513846787
+  },
+  {
+   "name": "star",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "global_dla_dimension": 261,
+   "cone_dla_dimension": 255,
+   "variance_mean": 0.002913038577017823
+  }
+ ],
+ "cone_order_monotone": true,
+ "seconds": 186.5115897655487
+}

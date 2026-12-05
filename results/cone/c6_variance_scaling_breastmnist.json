@@ -1,0 +1,119 @@
+{
+  "experiment": "C6_variance_scaling",
+  "n_layers": 4,
+  "cone_budget": 2,
+  "n_samples": 200,
+  "dataset": "breastmnist",
+  "noise": 0.0,
+  "rows": [
+    {
+      "n_qubits": 4,
+      "n_edges_cone_design": 2,
+      "n_edges_dense": 6,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 30,
+      "variance_dense": 0.022687498444602924,
+      "variance_cone_design": 0.04583652276202918,
+      "ratio": 2.020342739590716,
+      "ratio_ci95": [
+        1.881413103173845,
+        2.1688980942614715
+      ]
+    },
+    {
+      "n_qubits": 6,
+      "n_edges_cone_design": 7,
+      "n_edges_dense": 15,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 270,
+      "variance_dense": 0.006120092980963114,
+      "variance_cone_design": 0.03183388163485882,
+      "ratio": 5.2015356194554325,
+      "ratio_ci95": [
+        4.827142014298978,
+        5.572276261618646
+      ]
+    },
+    {
+      "n_qubits": 8,
+      "n_edges_cone_design": 16,
+      "n_edges_dense": 28,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "variance_dense": 0.0019409819474814091,
+      "variance_cone_design": 0.023207716696860597,
+      "ratio": 11.95668858588541,
+      "ratio_ci95": [
+        10.891698010825177,
+        13.06758572194845
+      ]
+    },
+    {
+      "n_qubits": 10,
+      "n_edges_cone_design": 29,
+      "n_edges_dense": 45,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 65550,
+      "variance_dense": 0.000620242500450692,
+      "variance_cone_design": 0.01866015676457203,
+      "ratio": 30.085259799212157,
+      "ratio_ci95": [
+        26.714625340466505,
+        33.68119185019218
+      ]
+    },
+    {
+      "n_qubits": 12,
+      "n_edges_cone_design": 46,
+      "n_edges_dense": 66,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1048590,
+      "variance_dense": 0.00023428150038472777,
+      "variance_cone_design": 0.015533973413522383,
+      "ratio": 66.30473762551934,
+      "ratio_ci95": [
+        56.630836607645264,
+        78.58660412251903
+      ]
+    },
+    {
+      "n_qubits": 14,
+      "n_edges_cone_design": 67,
+      "n_edges_dense": 91,
+      "cone": [
+        0,
+        1
+      ],
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 16777230,
+      "variance_dense": 0.0001541873170283939,
+      "variance_cone_design": 0.01335403478297207,
+      "ratio": 86.60916501006952,
+      "ratio_ci95": [
+        69.19657034240431,
+        111.54841360563263
+      ]
+    }
+  ],
+  "seconds": 124.79576897621155
+}

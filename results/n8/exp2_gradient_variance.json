@@ -1,0 +1,124 @@
+[
+  {
+    "n_qubits": 8,
+    "n_layers": 2,
+    "noise": 0.05,
+    "n_samples": 200,
+    "seed": 0,
+    "match_noise": true,
+    "noise_plan": {
+      "dense_channels_per_layer": 64,
+      "sparse_channels_per_layer": 14,
+      "padding_channels_per_layer": 50,
+      "sparse_channels_after_padding": 64
+    },
+    "n_edges_sparse": 3,
+    "n_edges_dense": 28,
+    "variance_dense": 0.00030608673664983034,
+    "variance_sparse": 0.0007192954053741041,
+    "ratio": 2.3499724726621958,
+    "ratio_ci95": [
+      2.1329935456275666,
+      2.622231524255308
+    ],
+    "ratio_significant": true,
+    "mean_gradient_dense": 0.00021910261111829908,
+    "mean_gradient_sparse": 7.439480731571625e-05,
+    "single_component_variance_dense": 0.0031762381266290966,
+    "single_component_variance_sparse": 0.005192045220677791,
+    "component_spread_relative_variance": 41.7075687390078,
+    "seconds": 1001.8940289020538,
+    "topology": {
+      "n_qubits": 8,
+      "n_edges": 3,
+      "n_edges_dense": 28,
+      "sparsity": 0.8928571428571429,
+      "n_clusters": 5,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "dla_upper_bound": 160,
+      "dense_dla_lower_bound": 65535,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "n_qubits": 8,
+    "n_layers": 2,
+    "noise": 0.05,
+    "n_samples": 200,
+    "seed": 0,
+    "match_noise": false,
+    "noise_plan": {
+      "dense_channels_per_layer": 64,
+      "sparse_channels_per_layer": 14,
+      "padding_channels_per_layer": 50,
+      "sparse_channels_after_padding": 64
+    },
+    "n_edges_sparse": 3,
+    "n_edges_dense": 28,
+    "variance_dense": 0.00030608673664983034,
+    "variance_sparse": 0.008622954642007474,
+    "ratio": 28.171605004473992,
+    "ratio_ci95": [
+      25.051279953666707,
+      32.06705111737565
+    ],
+    "ratio_significant": true,
+    "mean_gradient_dense": 0.00021910261111829908,
+    "mean_gradient_sparse": -0.00013694018858500896,
+    "single_component_variance_dense": 0.0031762381266290966,
+    "single_component_variance_sparse": 0.06663533182696332,
+    "component_spread_relative_variance": 5251.759984393242,
+    "seconds": 602.7211804389954,
+    "topology": {
+      "n_qubits": 8,
+      "n_edges": 3,
+      "n_edges_dense": 28,
+      "sparsity": 0.8928571428571429,
+      "n_clusters": 5,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "dla_upper_bound": 160,
+      "dense_dla_lower_bound": 65535,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    }
+  }
+]

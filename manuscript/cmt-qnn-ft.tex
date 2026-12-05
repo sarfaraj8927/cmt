@@ -1,0 +1,686 @@
+% Follow-up manuscript to the CMT-QNN paper (manuscript/cmt-qnn.tex).
+%
+% Working title:
+%   Spacetime Locality of Gradients under Protection
+%
+% Every theorem in Parts I and II carries the name of the Lean 4 / Mathlib declaration that
+% proves it (files RequestProject/Channels.lean, RequestProject/Adaptive.lean,
+% RequestProject/ProtectionBudget.lean).  Statements that are *not* yet proved are marked
+% explicitly as conjectures or as programme items; none of them is used to support a claim.
+%
+% Build with:  tectonic manuscript/cmt-qnn-ft.tex   (or pdflatex, twice)
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{designrule}[theorem]{Design rule}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{programme}[theorem]{Programme item}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+\newcommand{\lean}[1]{\par\vspace{2pt}{\raggedright\noindent\textit{\small Machine-checked:}\ \texttt{\small #1}\par}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cone}{\mathcal{C}}
+\newcommand{\ffcone}{\mathcal{C}^{+}}
+\newcommand{\pauli}[1]{\mathcal{P}(#1)}
+\newcommand{\pauliOff}[1]{\mathcal{P}^{\perp}(#1)}
+\newcommand{\ball}{B}
+\newcommand{\id}{\mathbb{1}}
+
+\title{\bf Spacetime Locality of Gradients under Protection:\\
+Off-Cone Noise Insensitivity and the Feedforward Cone\\
+\large A machine-checked extension of the CMT-QNN causal-cone results}
+\author{CMT-QNN project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\small\textbf{Status of this document.}  This is a research manuscript \emph{frame}: Parts I
+and II contain complete, machine-checked mathematics; Part III is an explicitly labelled
+research programme with conjectures and proposed experiments, none of which is claimed as a
+result.  Numerical claims quoted from the preceding paper are cited as such and are not
+re-derived here.
+\end{minipage}}
+\end{center}
+
+\begin{abstract}
+\sloppy
+The preceding paper of this project proved a spacetime-locality property of variational
+gradients: in a depth-$L$ circuit whose entangling gates lie on the edges of an interaction
+graph, a parameter whose generator acts outside the depth-$L$ backward cone of the readout has
+\emph{identically} zero gradient, and the gradient-variance lower bound is governed by the size
+of that cone rather than by the algebra of the whole device.  This paper asks how far that
+statement survives when the circuit is \emph{protected}, i.e.\ when noise, error correction and
+syndrome extraction are added to the model, and answers two of the resulting questions in full.
+
+\textbf{Part I (which errors can be ignored).}  We lift the cone theorem from generators to
+channels.  An arbitrary trace-preserving channel whose Kraus operators act only on qubits
+outside the cone leaves every cone observable \emph{exactly} invariant, hence leaves the loss and
+every gradient exactly unchanged; this holds with no assumption of weakness, unitality or Pauli
+structure, and it holds for such channels interleaved anywhere in the circuit, not only at its
+end.  Combined with a Moore-type bound on the cone, at most $|A|(d{+}1)^{L}$ qubits of a
+degree-$d$ device need protection at all: error-correction resources may be allocated
+non-uniformly, full distance inside the cone and none outside, and the fraction of a device that
+is provably irrelevant to training is $1-|A|(d{+}1)^{L}/n$.
+
+\textbf{Part II (does the bound survive syndrome extraction).}  It does not, verbatim.  We
+exhibit a two-qubit adaptive circuit with \emph{no} entangling edges --- so the cone of the
+readout is the readout qubit itself, at every depth --- in which one round of measure-and-
+feedforward maps the readout $Z_{0}$ to $Z_{0}Z_{1}$, and a parameter outside the cone has
+nonzero gradient in an explicit density matrix.  Classical feedforward is not light-cone bounded,
+and the naive bound fails by an amount that no constant can absorb.  We then give the replacement
+notion: the \emph{feedforward cone}, the ball in the interaction graph \emph{augmented} by a
+classical edge from every measured qubit to every target of a correction it controls.  With that
+single change the entire argument goes through --- one layer moves the observable by at most one
+augmented edge, depth-$L$ confinement holds, and parameters outside the depth-$L$ feedforward cone
+again have exactly zero gradient.  Spacetime locality of the gradient is therefore not destroyed
+by classical fan-out; it is measured in a different metric, and the design question becomes how
+much syndrome extraction enlarges that metric.
+
+All statements in Parts I and II are formalised and machine-checked in Lean 4 with Mathlib; the
+declaration names are attached to the statements.  Part III sets out the remaining questions ---
+a trainability-threshold trade-off, cone-preserving encodings, cone-aware mitigation overhead,
+and a cone-violation hardware diagnostic --- together with the honest obstruction that shrinking
+the cone until the bound is strong may shrink it until the circuit is classically simulable.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+
+\subsection{Where the previous paper stops}
+
+The preceding paper (\texttt{manuscript/cmt-qnn.tex}) makes three claims that matter here.
+
+\begin{enumerate}
+\item \textbf{Cone confinement.}  In the Heisenberg picture a depth-$L$ circuit whose entangling
+generators sit on the edges of a graph $E$ moves the support of an observable by at most one edge
+per layer; after $L$ layers the evolved observable is supported inside the ball $\ball_E(A,L)$
+around the readout support $A$.
+\item \textbf{Exactly zero off-cone gradients.}  A parameter whose generator acts trivially on
+every qubit of $\ball_E(A,L)$ commutes with the entire cone algebra, so its gradient
+$\partial_\theta \langle O\rangle = \Tr\!\big(\rho\, i[G,O]\big)$ vanishes identically --- in every
+state, at every parameter value, at machine precision in the numerics.
+\item \textbf{No noise immunity.}  The contraction bound used to argue that a sparser topology
+resists noise-induced barren plateaus stays exponential in $n$ at linear depth; sparsification
+changes the base of the exponential, not its character.
+\end{enumerate}
+
+Claims 1 and 2 are statements about \emph{unitary} layers.  Claim 3 is a statement about
+\emph{unital contraction}.  Neither vocabulary contains a mid-circuit measurement, a classically
+conditioned gate, or an encoded logical qubit.  Yet the moment one asks the natural engineering
+question --- \emph{which errors can I afford not to correct?} --- one is asking a question about
+channels and about syndrome extraction, and the existing statements are not of the right type to
+answer it.
+
+\subsection{Why the cone and error correction speak the same language}
+
+A code distance says how far an error must spread before it becomes logical.  A light cone says
+how far an operator spreads before it reaches the readout.  Both are statements about spacetime
+locality, and the purpose of this paper is to put them in the same inequality.  Two questions are
+answered here in full:
+
+\begin{itemize}
+\item[(Q1)] \emph{Exact insensitivity to off-cone noise.}  Does an arbitrary noise channel acting
+only on qubits outside the backward cone of the readout leave the loss and every gradient
+unchanged?  If so, what fraction of a device's error budget is provably irrelevant to training,
+and can error-correction resources be allocated non-uniformly?
+\item[(Q2)] \emph{Does the cone bound survive syndrome extraction?}  Syndrome extraction is
+mid-circuit measurement plus classically conditioned correction, and a classical bit can be
+broadcast anywhere.  Does a causal-cone trainability guarantee survive in adaptive circuits, and
+what is the right replacement notion?
+\end{itemize}
+
+The answers are: (Q1) yes, exactly, with no hypotheses on the noise beyond its support; and (Q2)
+no for the naive bound, yes for a cone that includes classical fan-out.  Both answers are
+machine-checked.
+
+\subsection{The regime this paper is about}
+
+Full fault tolerance largely dissolves the noise-induced-plateau problem by brute force: if every
+qubit is protected below threshold, the effective error rate is whatever one pays for.  The
+interesting window is therefore \emph{partial} protection --- early fault tolerance, where one
+cannot afford to protect everything and must choose.  Part I is precisely a rule for choosing;
+Part II is the statement of what that rule must become once the protection machinery itself uses
+measurement and feedforward.  We state this framing explicitly because a reader with a
+fault-tolerance background will otherwise, correctly, observe that error correction already
+solves the problem in the asymptotic regime.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+\item A channel-level formulation of the cone algebra: the local Pauli algebra $\pauli{S}$ of a
+qubit set, its off-support companion $\pauliOff{S}$, and the elementary but load-bearing fact
+that the two commute (Section~\ref{sec:algebra}).
+\item \textbf{Exact off-cone channel invariance} (Theorem~\ref{thm:offcone}): arbitrary CPTP maps
+supported off the cone act as the identity on cone observables.  Corollaries: unchanged loss,
+unchanged gradients, invariance under arbitrarily long off-cone noise processes.
+\item \textbf{Off-cone noise deletion} (Theorem~\ref{thm:deletion}): off-cone instructions may be
+deleted from \emph{anywhere} in the circuit; the noisy device and the device with all off-cone
+noise switched off have literally the same loss and the same gradients.
+\item \textbf{A protection budget} (Theorem~\ref{thm:budget}): at most $|A|(d{+}1)^{L}$ qubits
+need protection in a degree-$d$ topology, so a fraction $1-|A|(d{+}1)^{L}/n$ of the device may be
+left unprotected without changing training at all.
+\item \textbf{Failure of the naive cone bound under feedforward}
+(Theorem~\ref{thm:ffcounterexample}): an explicit two-qubit adaptive circuit, a trace-preserving
+measure-and-feedforward instruction, an off-cone parameter, and a genuine density matrix in which
+its gradient is nonzero.
+\item \textbf{The feedforward cone and the corrected design rule}
+(Definition~\ref{def:ffcone}, Theorems~\ref{thm:layer}--\ref{thm:ffrule}): the augmented graph,
+one-augmented-edge-per-layer confinement, and exactly zero gradients outside the depth-$L$
+feedforward cone for circuits containing unitaries, measurements, feedforward corrections and
+noise.
+\item A research programme (Part III) for the remaining questions, with the simulability
+objection stated as a constraint rather than hidden.
+\end{enumerate}
+
+%======================================================================
+\section{Setting}\label{sec:setting}
+
+We keep the concrete matrix model of the previous paper.  The register is $n$ qubits with
+computational basis indexed by bit strings $u\in\mathbb{F}_2^{\,n}$; operators are matrices
+$\mathcal{O}_n$ in that basis.  A Pauli string is described by a symplectic label
+$p\in(\mathbb{F}_2\times\mathbb{F}_2)^{n}$ recording an $X$-exponent and a $Z$-exponent per
+qubit, with associated Weyl operator $W_p$ satisfying
+\[
+  W_p W_q = (-1)^{z(q)\cdot x(p)}\,W_{p+q},
+  \qquad
+  W_p^{\dagger} = (-1)^{z(p)\cdot x(p)}\,W_p ,
+  \qquad
+  W_p^{\dagger}W_p = \id .
+\]
+Write $\operatorname{supp}(p)=\{j : p_j\neq 0\}$.  For a qubit set $S$ we say $p$ is
+\emph{supported in} $S$ when $\operatorname{supp}(p)\subseteq S$, and \emph{supported off} $S$
+when $\operatorname{supp}(p)\cap S=\emptyset$.
+
+Given an interaction graph $E$ on the qubits and a readout support $A$, $\ball_E(A,r)$ denotes the
+ball of radius $r$ around $A$ in $E$.  The gradient of the expectation of an observable $O$ in a
+state $\rho$ with respect to a parameter with generator $G$ is, in the Heisenberg picture,
+\[
+  \partial(\rho,G,O) \;=\; \Tr\!\big(\rho\, i[G,O]\big),
+\]
+which is the quantity the parameter-shift rule estimates.  All statements below are statements
+about this quantity, so they apply verbatim to the measured gradient.
+
+\begin{remark}[what is inherited]
+From the previous paper we use only: cone confinement, the identity
+$\partial(\rho,G,O)=0$ whenever $[G,O]=0$, the Moore-type bound
+$|\ball_E(A,r)| \le |A|\,(d{+}1)^{r}$ for graphs of maximum degree $d$, and the fact that a
+generator anticommuting with the evolved observable has a nonzero commutator with it.  Everything
+else in this paper is new.
+\end{remark}
+
+%======================================================================
+\part*{Part I --- Which errors can be ignored}
+\addcontentsline{toc}{section}{Part I --- Which errors can be ignored}
+
+\section{The local algebras and their commutant}\label{sec:algebra}
+
+\begin{definition}[local Pauli algebras]\label{def:pauli}
+For $S$ a set of qubits let
+\[
+  \pauli{S} \;=\; \operatorname{span}_{\mathbb C}\{\,W_p \;:\; \operatorname{supp}(p)\subseteq S\,\},
+  \qquad
+  \pauliOff{S} \;=\; \operatorname{span}_{\mathbb C}\{\,W_g \;:\; \operatorname{supp}(g)\cap S=\emptyset\,\}.
+\]
+\lean{CMT.Cone.pauliAlg, CMT.Cone.pauliAlgOff}
+\end{definition}
+
+\begin{lemma}[$\pauli{S}$ is a $*$-algebra]\label{lem:staralg}
+$\pauli{S}$ contains $\id$, is closed under products and under the adjoint, and is monotone in
+$S$.  The same holds for $\pauliOff{S}$ with respect to the adjoint.
+\lean{CMT.Cone.pauliAlg\_mul\_mem, CMT.Cone.conjTranspose\_mem\_pauliAlg,
+CMT.Cone.conjTranspose\_mem\_pauliAlgOff, CMT.Cone.pauliAlg\_mono}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Products: $W_pW_q$ is a phase times $W_{p+q}$, and $\operatorname{supp}(p+q)\subseteq
+\operatorname{supp}(p)\cup\operatorname{supp}(q)$.  Adjoints: $W_p^{\dagger}=\pm W_p$.  Both
+extend from generators to the span by linearity.
+\end{proof}
+
+\begin{lemma}[spacetime locality, algebraically]\label{lem:commute}
+If $x\in\pauliOff{S}$ and $y\in\pauli{S}$ then $xy=yx$.
+\lean{CMT.Cone.commute\_of\_mem\_off\_mem\_in}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Two Pauli strings whose supports are disjoint have vanishing symplectic form, hence commute;
+extend bilinearly.
+\end{proof}
+
+Lemma~\ref{lem:commute} is the whole mechanism of Part~I.  Everything else is bookkeeping about
+Kraus operators.
+
+\section{Exact insensitivity to off-cone noise}
+
+\begin{definition}[channels in Kraus form]
+A channel is given by Kraus operators $K_1,\dots,K_m$ with $\sum_i K_i^{\dagger}K_i=\id$; its
+Heisenberg action is $\Phi^{\dagger}(O)=\sum_i K_i^{\dagger} O K_i$.  We call the channel
+\emph{supported off $S$} when every $K_i\in\pauliOff{S}$, and \emph{supported in $T$} when every
+$K_i\in\pauli{T}$.
+\lean{CMT.Cone.krausAdj, CMT.Cone.IsTP}
+\end{definition}
+
+\begin{theorem}[off-cone channels act trivially]\label{thm:offcone}
+Let $\Phi$ be a trace-preserving channel supported off $S$ and let $O\in\pauli{S}$.  Then
+\[
+  \Phi^{\dagger}(O)\;=\;O .
+\]
+No assumption is made on the strength, unitality, or Pauli structure of $\Phi$.
+\lean{CMT.Cone.krausAdj\_eq\_self\_of\_off}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:staralg}, $K_i^{\dagger}\in\pauliOff{S}$, so by Lemma~\ref{lem:commute}
+$K_i^{\dagger}O = O K_i^{\dagger}$.  Hence
+$\sum_i K_i^{\dagger}OK_i=O\sum_i K_i^{\dagger}K_i=O$.
+\end{proof}
+
+\begin{corollary}[loss and gradients are exactly unchanged]\label{cor:lossgrad}
+For every state $\rho$, every generator $G$ and every $O\in\pauli{S}$,
+\[
+  \Tr\!\big(\rho\,\Phi^{\dagger}(O)\big)=\Tr(\rho O),
+  \qquad
+  \partial\big(\rho,G,\Phi^{\dagger}(O)\big)=\partial(\rho,G,O).
+\]
+\lean{CMT.Cone.trace\_krausAdj\_eq\_of\_off, CMT.Cone.heisGrad\_krausAdj\_eq\_of\_off}
+\end{corollary}
+
+\begin{corollary}[an entire off-cone noise process is invisible]\label{cor:process}
+Let $\Phi_1,\dots,\Phi_N$ be arbitrary trace-preserving channels, each supported off $S$.  Then
+$\Phi_N^{\dagger}\circ\cdots\circ\Phi_1^{\dagger}$ is the identity on $\pauli{S}$, so the loss and
+every gradient of the noisy circuit equal those of the noiseless one.
+\lean{CMT.Cone.runAdjOff\_eq\_self, CMT.Cone.heisGrad\_runAdjOff\_eq}
+\end{corollary}
+
+Specialising $S=\ball_E(A,L)$ and using cone confinement gives the statement in the form in which
+it will be used:
+
+\begin{corollary}[off-cone noise is irrelevant to training]\label{cor:conenoise}
+Let $p$ be any Pauli string reachable by the depth-$L$ Heisenberg evolution of a readout supported
+on $A$.  Then for an arbitrary noise process supported off $\ball_E(A,L)$, the loss
+$\Tr(\rho W_p)$ and every gradient $\partial(\rho,G,W_p)$ are exactly unchanged.
+\lean{CMT.Cone.cone\_noise\_irrelevant}
+\end{corollary}
+
+\begin{remark}[what makes this stronger than a perturbative statement]
+The usual way to say ``distant noise does not matter'' is a Lieb--Robinson-type bound with an
+exponentially small remainder.  Here the remainder is zero: the algebraic support structure, not a
+decay estimate, is doing the work.  The price is that the hypothesis is exact too --- the channel
+must act only on qubits outside the cone.  Section~\ref{sec:limits} discusses what happens when
+that hypothesis is only approximately true.
+\end{remark}
+
+\section{Off-cone noise can be deleted from anywhere in the circuit}
+
+Corollary~\ref{cor:process} composes off-cone channels with each other.  A device does something
+more awkward: it interleaves off-cone noise with the in-cone gates of the circuit.  The following
+statement covers that case, and is the form an experimentalist should read.
+
+We model a circuit as a list of \emph{instructions}.  An instruction is a trace-preserving Kraus
+family together with the set of qubits it touches, with every Kraus operator supported on that
+set.  Unitary gates, measurements, classically conditioned corrections and noise channels are all
+instructions.
+
+\begin{theorem}[off-cone deletion]\label{thm:deletion}
+Let $C$ be a circuit each of whose instructions either acts inside a region $S$ or misses $S$
+entirely, and let $O\in\pauli{S}$.  Then running $C$ in the Heisenberg picture gives exactly the
+same operator as running only the instructions that act inside $S$:
+\[
+  C^{\dagger}(O) \;=\; \big(C|_{S}\big)^{\dagger}(O),
+  \qquad C|_S=\text{the sublist of instructions supported in }S .
+\]
+Consequently the loss and every gradient of the device with off-cone noise coincide exactly with
+those of the device in which all off-cone noise has been switched off.
+\lean{CMT.Cone.runInstrs\_filter\_eq, CMT.Cone.trace\_runInstrs\_filter\_eq,
+CMT.Cone.heisGrad\_runInstrs\_filter\_eq}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Induct along the circuit.  An in-region instruction maps $\pauli{S}$ to $\pauli{S}$
+(Lemma~\ref{lem:staralg} applied to $S\cup\operatorname{supp}=S$), preserving the invariant; an
+off-region instruction acts as the identity by Theorem~\ref{thm:offcone} and may therefore be
+dropped without changing the operator.
+\end{proof}
+
+\section{A protection budget}
+
+\begin{theorem}[non-uniform protection]\label{thm:budget}
+Fix a readout supported on $A$, a depth $L$, and an interaction graph of maximum degree $d$.  Let
+$\cone=\ball_E(A,L)$ be the cone.  Then
+\begin{enumerate}
+\item $|\cone| \le |A|\,(d+1)^{L}$, independently of the register size $n$; and
+\item an arbitrary noise process on the complement of $\cone$ --- of any strength, at any point of
+the circuit --- leaves the loss and every gradient exactly unchanged.
+\end{enumerate}
+Hence at least $n-|A|(d{+}1)^{L}$ qubits, a fraction at least $1-|A|(d{+}1)^{L}/n$ of the device,
+may be left completely unprotected without changing the training dynamics at all.
+\lean{CMT.Cone.nonuniform\_protection, CMT.Cone.card\_protected\_le,
+CMT.Cone.card\_unprotected\_ge, CMT.Cone.unprotected\_fraction\_ge}
+\end{theorem}
+
+\begin{designrule}[allocate distance by cone membership]
+For a local readout on a bounded-degree device at depth $L$: assign full code distance to the
+qubits of $\ball_E(A,L)$ and none outside it.  The training dynamics of the resulting partially
+protected device are \emph{identical} --- not approximately identical --- to those of the fully
+protected one, provided the unprotected noise acts only on unprotected qubits.
+\end{designrule}
+
+\begin{remark}[reading the budget honestly]
+Three caveats belong next to Theorem~\ref{thm:budget}.  (i) The bound $|A|(d{+}1)^L$ saturates at
+$n$ once $L$ reaches the eccentricity of $A$: the budget is a statement about the shallow-depth
+regime, and it degrades to vacuity at linear depth --- exactly the regime in which the previous
+paper shows there is no noise immunity.  (ii) It is a statement about \emph{one} readout; a
+circuit with many readouts must protect the union of the cones.  (iii) It says nothing about
+whether the \emph{unprotected} qubits can be used for anything: they can be arbitrarily corrupted,
+which is fine for the trained parameters but not for a subsequent measurement of a different
+observable.
+\end{remark}
+
+%======================================================================
+\part*{Part II --- Does the bound survive syndrome extraction?}
+\addcontentsline{toc}{section}{Part II --- Does the bound survive syndrome extraction?}
+
+\section{The obstruction}
+
+Syndrome extraction is not a unitary layer.  It is: measure an ancilla, obtain a classical bit,
+and apply a correction conditioned on that bit.  The correction may act on a qubit arbitrarily far
+away from the ancilla in the interaction graph, because classical information is not constrained
+by the graph.  If the cone bound were still true verbatim, one would be asserting that a
+classically controlled operation cannot move operator support --- which is false, and the failure
+is not marginal.
+
+\begin{definition}[measure-and-feedforward instruction]
+For a measured qubit $m$ and a Pauli correction $c$ let $P_{0},P_{1}$ be the projectors onto the
+$\pm1$ eigenspaces of $Z_m$ and set
+\[
+  K_{0}=P_{0}, \qquad K_{1}=W_{c}P_{1} .
+\]
+This is the Kraus family of ``measure $Z$ on $m$; if the outcome is $-1$, apply $W_c$''.  It is
+trace preserving.
+\lean{CMT.Cone.ffKraus, CMT.Cone.ffKraus\_isTP}
+\end{definition}
+
+\begin{lemma}[feedforward spreads support onto the measured qubit]\label{lem:ffspread}
+Let $O=W_o$ commute with $Z_m$ and anticommute with the correction $W_c$.  Then
+\[
+  \Phi^{\dagger}_{\mathrm{ff}}(W_o) \;=\; \pm\,W_{o}\,Z_{m}.
+\]
+\lean{CMT.Cone.krausAdj\_ffKraus}
+\end{lemma}
+
+\begin{proof}
+$P_0 W_o P_0 = W_o P_0$ and $P_1 W_c^{\dagger}W_oW_c P_1 = -W_o P_1$, so the sum is
+$W_o(P_0-P_1)=W_oZ_m$ up to the Weyl phase.
+\end{proof}
+
+The measured qubit $m$ need not be adjacent to $\operatorname{supp}(o)$; it need not be connected
+to it at all.  That is the whole failure, and the following theorem states it in the strongest
+form we can: with a genuine density matrix, a genuinely trace-preserving instruction, and an
+interaction graph with no edges whatsoever.
+
+\begin{theorem}[the unitary cone bound fails for adaptive circuits]\label{thm:ffcounterexample}
+There exist: a two-qubit interaction graph with no edges (so that $\ball_E(\{0\},L)=\{0\}$ for
+every $L$), a trace-preserving measure-and-feedforward instruction $\Phi$, a readout $Z_0$
+supported on $A=\{0\}$, a parameter with generator $X_1$ supported entirely outside the cone, and
+a positive semidefinite unit-trace state $\rho$, such that
+\[
+  \partial\big(\rho,\;X_{1},\;\Phi^{\dagger}(Z_{0})\big)\;\neq\;0 .
+\]
+Moreover $\Phi^{\dagger}(Z_0)=Z_0Z_1\notin\pauli{\ball_E(\{0\},L)}$ for every $L$: the Heisenberg
+image leaves the cone algebra.
+\lean{CMT.Cone.adaptive\_cone\_bound\_fails, CMT.Cone.adaptive\_image\_not\_in\_cone}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Take $m=1$, $c=X_0$.  Lemma~\ref{lem:ffspread} gives $\Phi^{\dagger}(Z_0)=Z_0Z_1$.  The generator
+$X_1$ anticommutes with $Z_0Z_1$, so the commutator is a nonzero multiple of a Weyl operator; a
+state witnessing a nonzero gradient is then constructed explicitly as
+$\rho=2^{-n}(\id+H)$ with $H$ the Hermitian representative ($W_t$ or $iW_t$, whichever is
+Hermitian) of that Weyl operator.  $\rho$ is positive semidefinite because
+$\tfrac12(\id+H)$ is a Hermitian idempotent, and $\Tr\rho=1$ because traceless Paulis are
+traceless.
+\lean{CMT.Cone.exists\_state\_heisGrad\_ne\_zero}
+\end{proof}
+
+\begin{remark}[what exactly broke]
+Nothing in Part~I broke.  Theorem~\ref{thm:offcone} still holds, because its hypothesis is about
+the \emph{support of the Kraus operators}, and the Kraus operators of the feedforward instruction
+are supported on $\{m\}\cup\operatorname{supp}(c)$, which is not off the cone --- it straddles it.
+What broke is the identification of ``the region the circuit can touch in $L$ layers'' with ``the
+ball of radius $L$ in the interaction graph''.  The correct region is larger, and the next section
+says by how much.
+\end{remark}
+
+\section{The replacement notion: the feedforward cone}
+
+\begin{definition}[augmented graph and feedforward cone]\label{def:ffcone}
+Let $E$ be the physical interaction relation and let $F$ be the \emph{classical fan-out relation}:
+$F(u,v)$ holds when $u$ is measured and some correction conditioned on that measurement may act on
+$v$.  The augmented relation is $E^{+}=E\cup F$, and the depth-$L$ \emph{feedforward cone} of a
+readout on $A$ is
+\[
+  \ffcone_{E,F}(A,L) \;=\; \ball_{E^{+}}(A,L).
+\]
+\lean{CMT.Cone.augAdj, CMT.Cone.ffCone}
+\end{definition}
+
+\begin{definition}[local layer]
+A layer is a list of instructions such that (i) each instruction's support is a clique of $E^{+}$
+--- a one- or two-qubit gate, or a measurement together with the targets of the correction it
+controls --- and (ii) distinct instructions of the layer touch disjoint qubits.
+\lean{CMT.Cone.IsLayer}
+\end{definition}
+
+\begin{theorem}[one layer, one augmented edge]\label{thm:layer}
+If $O\in\pauli{\ball_{G}(A,r)}$ and $l$ is a local layer for $G$, then the Heisenberg image of $O$
+under $l$ lies in $\pauli{\ball_{G}(A,r+1)}$.
+\lean{CMT.Cone.layerAdj\_mem\_ball\_succ}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Process the instructions of the layer in order, maintaining the invariant that the current
+observable is supported in a set $T$ with $\ball_G(A,r)\subseteq T\subseteq \ball_G(A,r+1)$ and
+that the unprocessed instructions are disjoint from $T\setminus \ball_G(A,r)$.  An instruction
+disjoint from $\ball_G(A,r)$ is then disjoint from $T$ and acts as the identity
+(Theorem~\ref{thm:offcone}); an instruction meeting $\ball_G(A,r)$ has its whole support inside
+$\ball_G(A,r+1)$ because its support is a clique containing a point of $\ball_G(A,r)$, and the
+invariant is restored with $T\cup\operatorname{supp}$.  Disjointness of the layer's instructions is
+what prevents chaining several edges within one layer.
+\end{proof}
+
+\begin{theorem}[depth-$L$ confinement in the augmented graph]\label{thm:confine}
+An adaptive circuit of $L$ local layers keeps the Heisenberg image of a readout supported on $A$
+inside $\pauli{\ball_{E^{+}}(A,L)}$.
+\lean{CMT.Cone.runLayers\_mem\_pauliAlg}
+\end{theorem}
+
+\begin{theorem}[the corrected design rule]\label{thm:ffrule}
+For an adaptive circuit of $L$ local layers --- unitary gates, mid-circuit measurements,
+classically conditioned corrections and noise alike --- every parameter whose generator acts only
+on qubits outside the depth-$L$ feedforward cone $\ffcone_{E,F}(A,L)$ has \emph{exactly} zero
+gradient, in every state and at every parameter value.
+\lean{CMT.Cone.heisGrad\_eq\_zero\_of\_off\_ffCone}
+\end{theorem}
+
+There is also a depth-free version, which is the cleanest thing to check in practice: it suffices
+that the instructions never leave a region.
+
+\begin{theorem}[region form]\label{thm:region}
+If every instruction of an adaptive circuit touches only qubits of a region $S$ and the readout is
+supported in $S$, then the Heisenberg image stays in $\pauli{S}$, and every parameter supported off
+$S$ has exactly zero gradient.
+\lean{CMT.Cone.runInstrs\_mem\_pauliAlg, CMT.Cone.heisGrad\_eq\_zero\_of\_off\_region}
+\end{theorem}
+
+\begin{remark}[so is the news good or bad?]
+Both.  The \emph{qualitative} guarantee survives intact: gradients are still exactly zero outside a
+cone, and the cone is still computed by a ball-growth argument in a graph.  The
+\emph{quantitative} guarantee is now hostage to the classical fan-out relation $F$.  A code whose
+corrections are applied locally --- for instance, corrections tracked in software within a patch,
+or transversal operations --- adds short classical edges and enlarges the cone by a constant
+factor.  A scheme that broadcasts a syndrome globally adds a star to the graph and can make
+$\ffcone$ the whole device in one layer.  The design question is therefore not ``does locality
+survive?'' but ``which fault-tolerance schemes have small $F$?'', which is exactly question (Q4)
+of Part III.
+\end{remark}
+
+\begin{remark}[relation to the naive bound]
+Taking $F=\emptyset$ recovers the previous paper's statement, so Theorem~\ref{thm:ffrule} is a
+strict generalisation; and Theorem~\ref{thm:ffcounterexample} shows the generalisation is
+necessary, since with $F=\emptyset$ but feedforward present the conclusion is false.
+\end{remark}
+
+%======================================================================
+\part*{Part III --- Programme}
+\addcontentsline{toc}{section}{Part III --- Programme}
+
+\section{Open questions, in the order we would attack them}
+
+The following are \emph{not} results.  Each is stated as a question with the specific ingredient
+that is missing, so that a reader can see the distance between Parts I--II and the claim.
+
+\begin{programme}[trainability threshold]\label{prog:threshold}
+Below the code threshold the effective logical error rate falls exponentially in the distance $d$,
+while the depth cost of $d$ rounds of syndrome extraction grows polynomially in $d$.  Since
+Theorem~\ref{thm:layer} charges one augmented edge per layer, extra rounds enlarge the cone, and
+the cone size enters the gradient-variance lower bound of the previous paper as
+$\mathrm{Var}\gtrsim C/4^{|\cone|}$.  \emph{Question:} what distance $d(n,L,\text{shots})$ is
+exactly sufficient to keep the variance lower bound above shot noise, and does the depth overhead
+of syndrome extraction re-enlarge the cone faster than the noise suppression buys back?  Missing
+ingredient: a threshold theorem (external), plus a model of how many augmented edges one round of
+extraction contributes.
+\end{programme}
+
+\begin{programme}[cone-preserving encodings]\label{prog:encoding}
+Call an encoding \emph{cone-preserving} if the Heisenberg evolution of a logical readout stays
+inside the encoded image of the logical cone.  In the vocabulary of Part~II this is the statement
+that $F$ stays inside the code blocks.  \emph{Question:} which code-and-gate-set combinations are
+cone-preserving?  Transversal gates plausibly are; lattice surgery and magic-state injection
+plausibly are not, since both involve measurements whose outcomes steer operations on other
+patches.  Missing ingredient: an encoded version of $\pauli{S}$ --- the image of the local algebra
+under an encoding map --- and a definition of the logical cone in terms of it.  Both are definable
+in the present algebraic setting; this is the most immediately formalisable item on the list.
+\end{programme}
+
+\begin{programme}[cone-aware mitigation overhead]
+Probabilistic error cancellation and zero-noise extrapolation carry a sampling overhead
+exponential in the number of noisy operations that matter.  Theorem~\ref{thm:deletion} says that,
+for a local readout, off-cone noisy operations do not matter \emph{at all}.  \emph{Question:} is
+the mitigation overhead therefore governed by the number of gates in the cone rather than the
+total gate count?  Missing ingredient: the mitigation cost model itself, and a careful comparison
+with the existing locality-of-mitigation literature before any novelty is claimed.
+\end{programme}
+
+\begin{programme}[cone violation as a hardware diagnostic]
+The prediction that off-cone gradients vanish exactly is falsifiable, and the previous paper
+reports measuring them at machine precision.  \emph{Question:} can a measured nonzero off-cone
+gradient serve as a cheap witness of crosstalk, leakage, or mis-specified connectivity?  This is a
+protocol, not a theorem: sweep parameters outside the nominal cone, estimate their gradients, and
+test against the shot-noise floor.  Part~II adds a wrinkle worth stating in any such protocol: on
+a device that performs mid-circuit measurement and feedforward, a nonzero off-cone gradient may be
+a correct consequence of classical fan-out rather than a fault, so the test must be run against
+$\ffcone$, not against $\cone$.
+\end{programme}
+
+\section{The simulability constraint}\label{sec:limits}
+
+Shrinking the cone strengthens the guarantee and weakens the circuit.  If $|\cone|=O(\log n)$ then
+the readout's Heisenberg evolution is supported on $O(\log n)$ qubits and the expectation can be
+computed classically in polynomial time; a trainability guarantee in that regime is a guarantee
+about a classically simulable model.  The interesting statement is therefore not ``make the cone
+small'' but:
+
+\begin{conjecture}[a useful window]\label{conj:window}
+There is a range of cone sizes --- superlogarithmic, so that direct classical simulation of the
+cone is not polynomial, yet small enough that $C/4^{|\cone|}$ stays above the shot-noise floor for
+a realistic shot budget --- in which the circuit is neither classically simulable by the obvious
+cone argument nor untrainable.  Partial error correction widens this window, because it permits a
+larger $L$ (hence a larger cone) at fixed effective noise.
+\end{conjecture}
+
+We flag two honest difficulties.  First, ``not simulable by the obvious cone argument'' is much
+weaker than ``not simulable'': a cone of size $n^{\epsilon}$ may still be simulable by other means.
+Second, the variance lower bound is a lower bound; a large cone does not \emph{imply} small
+gradients, so the two sides of the window are not tight against each other.  Making
+Conjecture~\ref{conj:window} precise enough to be provable or refutable is, in our view, the most
+valuable single thing that could be done next.
+
+\section{Limitations}
+
+\begin{enumerate}
+\item \textbf{Exact support hypotheses.}  Theorem~\ref{thm:offcone} needs the noise to act
+\emph{only} outside the cone.  Real crosstalk has small matrix elements everywhere; the honest
+statement for that case is a perturbative one, with the error controlled by the weight of the
+Kraus operators inside the cone.  We have not proved it, and it does not follow from anything
+here.
+\item \textbf{Layer structure.}  Theorems~\ref{thm:layer}--\ref{thm:ffrule} assume each layer's
+instructions touch pairwise disjoint qubit sets and each instruction's support is a clique of
+$E^{+}$.  Both are standard for hardware-scheduled circuits, but a scheduler that overlaps
+instructions within a ``layer'' violates the first, and the confinement rate then degrades to one
+augmented edge per instruction rather than per layer.  Theorem~\ref{thm:region} has no such
+hypothesis and should be used when scheduling is unknown.
+\item \textbf{Encoded circuits are not in the model.}  Everything here is about bare qubits.
+Programme item~\ref{prog:encoding} is real work, not a corollary.
+\item \textbf{Nothing here contradicts noise-induced barren plateaus.}  The previous paper's
+negative result stands: at linear depth with a fixed effective noise rate the contraction bound is
+exponential in $n$.  Part~I removes a class of noise from consideration; it does not remove the
+plateau.
+\end{enumerate}
+
+%======================================================================
+\section{Summary of formal statements}
+
+Every statement in Parts I and II is machine-checked in Lean 4 with Mathlib, in the files
+\texttt{RequestProject/Channels.lean}, \texttt{RequestProject/Adaptive.lean} and
+\texttt{RequestProject/ProtectionBudget.lean}.  None of them uses \texttt{sorry} or any axiom
+beyond Lean's standard three.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{Statement} & \textbf{Lean declaration} \\
+\midrule
+Local Pauli algebras & \texttt{CMT.Cone.pauliAlg}, \texttt{CMT.Cone.pauliAlgOff} \\
+$\pauli{S}$ is a $*$-algebra & \texttt{pauliAlg\_mul\_mem}, \texttt{conjTranspose\_mem\_pauliAlg} \\
+Off-support operators commute & \texttt{commute\_of\_mem\_off\_mem\_in} \\
+Off-cone channels act trivially (Thm~\ref{thm:offcone}) & \texttt{krausAdj\_eq\_self\_of\_off} \\
+Loss / gradients unchanged (Cor~\ref{cor:lossgrad}) & \texttt{trace\_krausAdj\_eq\_of\_off}, \texttt{heisGrad\_krausAdj\_eq\_of\_off} \\
+Whole noise process invisible (Cor~\ref{cor:process}) & \texttt{runAdjOff\_eq\_self} \\
+Cone specialisation (Cor~\ref{cor:conenoise}) & \texttt{cone\_noise\_irrelevant} \\
+Off-cone deletion (Thm~\ref{thm:deletion}) & \texttt{runInstrs\_filter\_eq} \\
+Protection budget (Thm~\ref{thm:budget}) & \texttt{nonuniform\_protection}, \texttt{unprotected\_fraction\_ge} \\
+Feedforward Kraus family & \texttt{ffKraus}, \texttt{ffKraus\_isTP} \\
+Feedforward spreads support (Lem~\ref{lem:ffspread}) & \texttt{krausAdj\_ffKraus} \\
+State witnessing a nonzero gradient & \texttt{exists\_state\_heisGrad\_ne\_zero} \\
+Naive bound fails (Thm~\ref{thm:ffcounterexample}) & \texttt{adaptive\_cone\_bound\_fails}, \texttt{adaptive\_image\_not\_in\_cone} \\
+Augmented graph, feedforward cone (Def~\ref{def:ffcone}) & \texttt{augAdj}, \texttt{ffCone}, \texttt{IsLayer} \\
+One layer, one augmented edge (Thm~\ref{thm:layer}) & \texttt{layerAdj\_mem\_ball\_succ} \\
+Depth-$L$ confinement (Thm~\ref{thm:confine}) & \texttt{runLayers\_mem\_pauliAlg} \\
+Corrected design rule (Thm~\ref{thm:ffrule}) & \texttt{heisGrad\_eq\_zero\_of\_off\_ffCone} \\
+Region form (Thm~\ref{thm:region}) & \texttt{heisGrad\_eq\_zero\_of\_off\_region} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

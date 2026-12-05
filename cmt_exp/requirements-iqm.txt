@@ -1,0 +1,24 @@
+# IQM hardware stack for `python -m cmt_exp.iqm.*`
+#
+# The Qiskit adapter, the fake backends and the client all live in `iqm-client[qiskit]` from
+# version 30 onwards; the older standalone `qiskit-iqm` package refuses to import against IQM
+# Resonance and server software 4.0 or newer, so do not install it.
+#
+#   pip install -r cmt_exp/requirements-iqm.txt
+#   export IQM_TOKEN=<your IQM Resonance API token>        # or set IQM_TOKENS_FILE
+#   python -m cmt_exp.iqm.run_all --backend iqm:garnet --dry-run
+
+numpy>=1.24
+qiskit>=1.2,<2
+qiskit-aer>=0.15                 # offline shot-noise-only reference backend
+iqm-client[qiskit]>=35.0
+
+# needed only by the cross-check experiment, which compares the device against the exact simulator
+pennylane>=0.38
+
+# data (optional: the deterministic synthetic fallback is used when these are absent)
+medmnist>=3.0
+scikit-image>=0.21
+
+# optional: GPU Aer, for a large noisy reference simulation next to the hardware run
+# qiskit-aer-gpu>=0.15

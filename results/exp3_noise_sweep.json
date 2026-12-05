@@ -1,0 +1,215 @@
+{
+  "6": {
+    "topology": {
+      "n_qubits": 6,
+      "n_edges": 3,
+      "n_edges_dense": 15,
+      "sparsity": 0.8,
+      "n_clusters": 3,
+      "max_cluster_size": 2,
+      "cluster_sizes": [
+        2,
+        2,
+        2
+      ],
+      "dla_upper_bound": 96,
+      "dense_dla_lower_bound": 4095,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    "sweep": [
+      {
+        "n_qubits": 6,
+        "n_layers": 2,
+        "noise": 0.0,
+        "n_samples": 300,
+        "seed": 0,
+        "match_noise": true,
+        "noise_plan": {
+          "dense_channels_per_layer": 36,
+          "sparse_channels_per_layer": 12,
+          "padding_channels_per_layer": 24,
+          "sparse_channels_after_padding": 36
+        },
+        "n_edges_sparse": 3,
+        "n_edges_dense": 15,
+        "variance_dense": 0.005570864313936893,
+        "variance_sparse": 0.02590249904583471,
+        "ratio": 4.6496373966662965,
+        "ratio_ci95": [
+          4.2683893525417815,
+          5.066137954321338
+        ],
+        "ratio_significant": true,
+        "mean_gradient_dense": -0.001318745671120016,
+        "mean_gradient_sparse": -0.001502562473507795,
+        "single_component_variance_dense": 0.037769807717275915,
+        "single_component_variance_sparse": 0.14918468107790067,
+        "component_spread_relative_variance": 107.92315662074323,
+        "seconds": 34.973894357681274
+      },
+      {
+        "n_qubits": 6,
+        "n_layers": 2,
+        "noise": 0.01,
+        "n_samples": 300,
+        "seed": 1,
+        "match_noise": true,
+        "noise_plan": {
+          "dense_channels_per_layer": 36,
+          "sparse_channels_per_layer": 12,
+          "padding_channels_per_layer": 24,
+          "sparse_channels_after_padding": 36
+        },
+        "n_edges_sparse": 3,
+        "n_edges_dense": 15,
+        "variance_dense": 0.0034579061718986305,
+        "variance_sparse": 0.0154949709637741,
+        "ratio": 4.481027012733051,
+        "ratio_ci95": [
+          4.106228306940405,
+          4.954187157015668
+        ],
+        "ratio_significant": true,
+        "mean_gradient_dense": -0.00028045909216942107,
+        "mean_gradient_sparse": -0.0008350973134612649,
+        "single_component_variance_dense": 0.023456176858540945,
+        "single_component_variance_sparse": 0.08727165562520028,
+        "component_spread_relative_variance": 98.12801574455277,
+        "seconds": 91.15596413612366
+      },
+      {
+        "n_qubits": 6,
+        "n_layers": 2,
+        "noise": 0.03,
+        "n_samples": 300,
+        "seed": 2,
+        "match_noise": true,
+        "noise_plan": {
+          "dense_channels_per_layer": 36,
+          "sparse_channels_per_layer": 12,
+          "padding_channels_per_layer": 24,
+          "sparse_channels_after_padding": 36
+        },
+        "n_edges_sparse": 3,
+        "n_edges_dense": 15,
+        "variance_dense": 0.0015775248902722997,
+        "variance_sparse": 0.006792872661240799,
+        "ratio": 4.3060320018584735,
+        "ratio_ci95": [
+          3.968275759963031,
+          4.690524815191874
+        ],
+        "ratio_significant": true,
+        "mean_gradient_dense": -0.00042201899536136004,
+        "mean_gradient_sparse": 0.0008197407935246452,
+        "single_component_variance_dense": 0.011433185213260125,
+        "single_component_variance_sparse": 0.03727916284773417,
+        "component_spread_relative_variance": 89.70969720647167,
+        "seconds": 89.80440521240234
+      },
+      {
+        "n_qubits": 6,
+        "n_layers": 2,
+        "noise": 0.05,
+        "n_samples": 300,
+        "seed": 3,
+        "match_noise": true,
+        "noise_plan": {
+          "dense_channels_per_layer": 36,
+          "sparse_channels_per_layer": 12,
+          "padding_channels_per_layer": 24,
+          "sparse_channels_after_padding": 36
+        },
+        "n_edges_sparse": 3,
+        "n_edges_dense": 15,
+        "variance_dense": 0.0006791142860834475,
+        "variance_sparse": 0.002592890814479768,
+        "ratio": 3.818047812590356,
+        "ratio_ci95": [
+          3.4884241391553643,
+          4.168920448956214
+        ],
+        "ratio_significant": true,
+        "mean_gradient_dense": -0.00015336774023738648,
+        "mean_gradient_sparse": 5.8025479414891826e-05,
+        "single_component_variance_dense": 0.00537746778476769,
+        "single_component_variance_sparse": 0.014873408380163886,
+        "component_spread_relative_variance": 71.2483947270283,
+        "seconds": 90.66966319084167
+      },
+      {
+        "n_qubits": 6,
+        "n_layers": 2,
+        "noise": 0.07,
+        "n_samples": 300,
+        "seed": 4,
+        "match_noise": true,
+        "noise_plan": {
+          "dense_channels_per_layer": 36,
+          "sparse_channels_per_layer": 12,
+          "padding_channels_per_layer": 24,
+          "sparse_channels_after_padding": 36
+        },
+        "n_edges_sparse": 3,
+        "n_edges_dense": 15,
+        "variance_dense": 0.0003604018468773848,
+        "variance_sparse": 0.0011220352311063844,
+        "ratio": 3.1132893486201283,
+        "ratio_ci95": [
+          2.8720927504284504,
+          3.3817271562318187
+        ],
+        "ratio_significant": true,
+        "mean_gradient_dense": -0.0003428402482229304,
+        "mean_gradient_sparse": -0.00023917465533973732,
+        "single_component_variance_dense": 0.003380245590594862,
+        "single_component_variance_sparse": 0.006442135849125679,
+        "component_spread_relative_variance": 51.12192742244532,
+        "seconds": 90.05029606819153
+      },
+      {
+        "n_qubits": 6,
+        "n_layers": 2,
+        "noise": 0.1,
+        "n_samples": 300,
+        "seed": 5,
+        "match_noise": true,
+        "noise_plan": {
+          "dense_channels_per_layer": 36,
+          "sparse_channels_per_layer": 12,
+          "padding_channels_per_layer": 24,
+          "sparse_channels_after_padding": 36
+        },
+        "n_edges_sparse": 3,
+        "n_edges_dense": 15,
+        "variance_dense": 0.00011959036633985359,
+        "variance_sparse": 0.0003066190766479616,
+        "ratio": 2.563911174722947,
+        "ratio_ci95": [
+          2.396128206336415,
+          2.7581103085313705
+        ],
+        "ratio_significant": true,
+        "mean_gradient_dense": -5.550349104149269e-05,
+        "mean_gradient_sparse": -0.000128957192670079,
+        "single_component_variance_dense": 0.0011637071562209745,
+        "single_component_variance_sparse": 0.00168583662580925,
+        "component_spread_relative_variance": 39.469409010628816,
+        "seconds": 89.57974672317505
+      }
+    ]
+  }
+}

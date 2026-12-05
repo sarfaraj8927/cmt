@@ -1,0 +1,1554 @@
+% Revised manuscript for the CMT-QNN project.
+% Every theorem carries the name of the Lean 4 / Mathlib declaration that proves it
+% (directory RequestProject/), and every number carries the results file it comes from
+% (directory results/).  Build with:  tectonic manuscript/cmt-qnn-revised.tex
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{protocolrule}[theorem]{Protocol}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+% Tag attached to every formally verified statement.
+\newcommand{\lean}[1]{\par\vspace{2pt}{\raggedright\noindent\textit{\small Machine-checked:}\ \texttt{\small #1}\par}}
+\newcommand{\gcmt}{\mathfrak{g}_{\mathrm{CMT}}}
+\newcommand{\ghea}{\mathfrak{g}_{\mathrm{HEA}}}
+\newcommand{\EA}{E_{A}}
+\newcommand{\var}{\delta[\partial_\theta L]}
+\DeclareMathOperator{\dime}{dim}
+\DeclareMathOperator{\su}{\mathfrak{su}}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{\bf Correlation-Mapped Topologies for Quantum Neural Networks:\\
+Cluster Constraints, Machine-Checked Guarantees,\\ and a Controlled Empirical Study}
+\author{CMT-QNN project\thanks{Revision of the manuscript \emph{``Mitigating Noise-Induced
+Barren Plateaus in Quantum Neural Networks via Correlation-Mapped Topology''}.  Author list
+unchanged from that draft.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\small\textbf{Internal working document --- not the paper, and not for circulation or citation.}
+This document is organised as a point-by-point revision of an earlier internal draft.  That draft
+is not published research, so it cannot serve as the reference point of a scientific narrative.
+The paper is \texttt{manuscript/cmt-qnn.tex}: it contains the same theorems, proofs and
+experiments, presented as a single body of work in which every criticism of a structural design
+proxy is directed at that proxy as it appears in the published literature, with the citation
+given.  The present file is retained only as an internal record of how the statements reached
+their present form.
+\end{minipage}}
+\end{center}
+
+\begin{abstract}
+\sloppy
+Sparsifying the entangling layer of a variational ansatz according to the correlation structure
+of the data is an attractive way to keep gradients large in the presence of hardware noise.  The
+earlier draft of this work supported that idea with three claims: that a \emph{bounded-degree}
+data-derived topology bounds the dynamical Lie algebra (DLA) polynomially, that the resulting
+ansatz is \emph{immune} to noise-induced barren plateaus, and that the measured gradient variance
+of the sparse ansatz exceeds that of a dense hardware-efficient ansatz by up to $35\times$.  None
+of the three survives scrutiny, and we say so precisely: a degree-two chain already generates all
+of $\su(2^{n})$, so bounded degree bounds nothing; the contraction bound used for the noise claim
+is exponential in $n$ at linear depth for \emph{every} positive effective noise rate; and the
+reported factors were obtained with unmatched gate counts, a single gradient component and
+$15$--$50$ unpaired samples.
+
+This paper reframes the contribution around what can be proved and what the corrected experiments
+actually show.  The criterion that works is \emph{bounded cluster size}: if the active edge set
+leaves the qubits partitioned into clusters of at most $b$ qubits, then
+$\dime_{\mathbb{R}} \gcmt \le 2 K 4^{b}$ with $K$ the number of clusters, and this is sharp --- any
+connected topology, of any degree, gives the full $4^{n}-1$.  We give a capacity-constrained
+extractor that produces such a topology from the centred correlation matrix of the data with the
+cluster bound guaranteed by construction, and we derive from it an explicit variance bound
+$\var \ge C_{\min}/(2(n+1)4^{b})$ and a shot count $O(n^{2}\log(1/\delta))$ under the Lie-algebraic
+decomposition.  For the noise part we replace ``immunity'' by two quantified statements: a lower
+effective rate multiplies the usable depth by a constant factor, and the ratio of the two
+contraction bounds grows past any target factor with depth.  All theorems in this paper --- 
+including the counterexamples --- are formalized in Lean~4 with Mathlib and compile with no
+\texttt{sorry} and only the standard axioms; each is tagged with the name of its formal
+counterpart.
+
+Empirically, on BreastMNIST with a corrected protocol (official splits, topology fitted on the
+training split only, matched depolarizing budget, variance averaged over all $3nL$ parameters with
+$\mathrm{ddof}=1$, paired draws and bootstrap intervals), the capacity-constrained topology at
+$n=16$ has eight clusters of two qubits and a proved $\dime \gcmt \le 256$ against $4^{16}-1$,
+whereas the $80\%$-sparse thresholded graph is connected and its bound is vacuous.  With matched
+budgets the gradient-variance advantage is $2.35$--$3.74\times$ at $n=4,6,8$ (intervals excluding
+one) and does not grow over that range; without matching it is $5.9$--$28.2\times$, i.e.\ mostly a
+gate-count effect.  The advantage \emph{decreases} monotonically with the noise level, so it is
+not noise-induced.  A new iso-resource experiment --- topologies with identical qubit number, edge
+count, depth, parameter count and noise channels, differing only in cluster structure --- isolates
+the algebraic mechanism, and shows that two topologies of \emph{equal} DLA dimension can differ by
+$7.3\times$.  That gap is what the second half of the paper repairs.
+
+We prove an \emph{observable-aware} refinement: the algebra that a depth-$L$ circuit can bring to
+bear on an observable supported on $A$ is confined to the causal cone $\mathcal{B}_{L}(A)$, giving
+$\var \ge C_{\min}/(2\sum_{c}4^{|\mathcal{B}_{L}(A) \cap B^{-1}(c)|})$ --- clusters counted inside
+the cone --- together with a depth-conditionality theorem (edges outside the cone are provably
+invisible), a depth-only guarantee on the chain that is uniform in $n$, and an unconditional form
+of the connectivity theorem.  A cut-size relaxation of the cluster constraint is proved to restore
+the full $4^{n}-1$, so the cone bound, not the global one, is what degrades gracefully.  An
+iso-resource sweep of $72$ configurations up to $n=14$, $L=6$ and $9033$ measured parameters finds
+that the cone predictor orders the measured variances correctly in $316/316$ comparisons against
+$55.4\%$ for the global dimension, that out-of-cone parameters have machine-zero variance, and
+that with a local observable the iso-resource separation grows by $1.66\times$ per two qubits
+($1.34\times$ at $n=4$ to $17.3\times$ at $n=14$) --- while for a distant observable it stays flat,
+as the cone bound and not the global bound predicts.  Finally, an eight-qubit capacity sweep on
+two binary MedMNIST tasks learns above both the majority rate and a logistic baseline for every
+cluster budget; on PneumoniaMNIST the entangling layer is worth $2.8$ points over a product
+ansatz and the smallest admissible cluster budget $b=2$ captures all of it, matching the complete
+graph in accuracy at $12\times$ its gradient variance.  We do not claim the $1/\dime$ \emph{rate}:
+the measured log-log slope is $-0.19$, and we report that against ourselves.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{Context}
+
+Variational quantum algorithms optimize a parameterized quantum circuit against a classical cost
+function \cite{cerezo2021vqa}.  Their trainability is limited by barren plateaus: when the circuit
+ensemble approaches a unitary $2$-design, the variance of every partial derivative of the cost
+decays exponentially with the qubit number \cite{mcclean2018bp,holmes2022expressibility}, and
+under local noise at linear depth the state contracts towards the maximally mixed state, which
+flattens the landscape irrespective of the initialization \cite{wang2021nibp}.  A Lie-algebraic
+account of the noiseless phenomenon expresses the variance in terms of the dynamical Lie algebra
+(DLA) generated by the circuit's generators \cite{fontana2024lie,larocca2022diagnosing}, which
+makes the dimension of that algebra the natural design target for an ansatz.
+
+The idea behind CMT-QNN is to choose the entangling edges from the data: compute a correlation
+statistic of the classical features, keep the strongest pairs, and place two-qubit gates only
+there.  This is intuitively appealing (it introduces an inductive bias and reduces gate count at
+the same time), and this paper keeps the idea.  What it changes is the mathematics used to justify
+it and the protocol used to test it.
+
+\subsection{What was claimed before, and what is claimed here}
+
+Table~\ref{tab:claims} lists the differences.  The earlier draft asserted a polynomial DLA bound
+from bounded degree, immunity to noise-induced barren plateaus, a variance advantage ``up to
+$35\times$'', and a ``$4.6\times$ faster convergence''.  We retract all four and replace them by
+statements that are proved or measured under a controlled protocol.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.30\textwidth}p{0.30\textwidth}p{0.32\textwidth}}
+\toprule
+\textbf{Earlier claim} & \textbf{Status} & \textbf{Replacement} \\
+\midrule
+Bounded degree $d_{\max}\in O(1)$ implies $\dime \gcmt \in O(n^{d_{\max}})$ (Lemma 4.1)
+& \textbf{False}; the degree-$2$ chain has $\dime \gcmt \ge 4^{n}-1$ (Thm.~\ref{thm:chain})
+& Bounded \emph{cluster size}: $\dime\gcmt \le 2K4^{b}$ (Thm.~\ref{thm:blockcount}) \\
+$80\%$ edge sparsity bounds the algebra
+& \textbf{Not implied}; the thresholded BreastMNIST graph is connected, hence full DLA
+& Capacity-constrained extraction, cluster sizes reported (\S\ref{sec:extractor},
+Table~\ref{tab:exp1}) \\
+Immunity to noise-induced barren plateaus (Lemma 4.2)
+& \textbf{Not available}; the bound is exponential in $n$ at linear depth for every rate
+(Thm.~\ref{thm:noexp})
+& Constant-factor depth gain and an unboundedly growing ratio of bounds
+(Thms.~\ref{thm:depthgain}--\ref{thm:ratiounbounded}) \\
+Gradient variance up to $35\times$ larger than HEA
+& \textbf{Not reproduced}; unmatched gate counts, one component, $15$--$50$ unpaired draws
+& $2.35$--$3.74\times$ with matched budgets, intervals excluding one (Table~\ref{tab:exp2}) \\
+$4.6\times$ faster convergence
+& \textbf{Not a convergence statistic}; it is the quotient of two percentage loss reductions
+& Final test loss over five seeds; inconclusive at $n=4$ (Table~\ref{tab:exp4}); at $n=8$ with a proper budget every topology learns and none is better (Table~\ref{tab:exp7}) \\
+Bounded degree/cluster size is the design target
+& \textbf{Incomplete}; equal-algebra topologies differ by $7.3\times$ (\S\ref{sec:exp5})
+& The causal cone of the observable, not the whole algebra (\S\ref{sec:cone}, \S\ref{sec:exp6}) \\
+\bottomrule
+\end{tabular}
+\caption{The revision at a glance.  Every ``false''/``not available'' verdict is a formal theorem
+of \S\ref{sec:whyfails} and \S\ref{sec:noise}; every replacement number is produced by the
+pipeline of \S\ref{sec:protocol}.}
+\label{tab:claims}
+\end{table}
+
+\subsection{Contributions}
+
+\begin{enumerate}
+\item \textbf{A sharp algebraic criterion.}  The DLA of the ansatz is polynomially bounded exactly
+when the entangling graph decomposes into small clusters, and is the full $\su(2^{n})$ as soon as
+the graph is connected --- whatever its degree or edge count
+(Theorems~\ref{thm:chain}--\ref{thm:dichotomy}).
+\item \textbf{An extractor that meets the criterion by construction.}  Edges are taken in
+decreasing order of centred correlation and kept only while the merged cluster respects a budget
+$b$; the cluster bound then holds for the produced graph, and no edge is dropped unless keeping it
+would exceed the budget (\S\ref{sec:extractor}).
+\item \textbf{Explicit trainability consequences.}  Under the Lie-algebraic variance
+decomposition with nonnegative projections, the cluster bound yields
+$\var \ge C_{\min}/(2(n+1)4^{b})$ and a shot count quadratic in $n$
+(Theorems~\ref{thm:variance}--\ref{thm:shots}).
+\item \textbf{An honest noise statement.}  No ansatz escapes the exponential contraction at linear
+depth; what sparsity buys is a multiplicative gain in usable depth and a bound ratio that grows
+past any factor (\S\ref{sec:noise}).
+\item \textbf{A measurement protocol with proved properties} --- unbiased variance, parameter
+averaging, pairing, bootstrap intervals, matched noise budgets, and the sample size the target
+effect requires (\S\ref{sec:protocol}).
+\item \textbf{An observable-aware theory.}  The bound above is blind to what is measured, and the
+experiments show that this is a real defect.  \S\ref{sec:cone} proves the repair: causal-cone
+confinement, the cone dimension bound, the common refinement in which clusters are counted only
+inside the cone, a depth-only guarantee on the chain that is uniform in the qubit number, and a
+depth-conditionality theorem making precise that the algebra cannot matter before the light cone
+reaches it.
+\item \textbf{Unconditional connectivity, and the cost of relaxing the constraint.}  The
+connectivity theorem is proved with no hypothesis on the numbering of the qubits, and a cut-size
+relaxation of the cluster budget is proved to restore the full $4^{n}-1$
+(Theorems~\ref{thm:connected}, \ref{thm:component}, \ref{thm:cutbudget}).
+\item \textbf{Seven experiments}, including an iso-resource experiment that separates the
+algebraic mechanism from the gate-count mechanism, a $72$-configuration scaling sweep to $n=14$
+under two noise models that compares the two predictors head to head, and a capacity sweep that
+measures the expressivity cost of the guarantee (\S\ref{sec:experiments}).
+\item \textbf{A machine-checked development.}  Every theorem in this paper is a Lean~4 theorem in
+the accompanying repository; the index is Appendix~\ref{app:index}.
+\end{enumerate}
+
+\section{Setting}
+\label{sec:setting}
+
+\subsection{Ansatz, cost and noise model}
+
+Let $n$ be the number of qubits and let $x \in [0,1]^{n}$ be a feature vector.  The circuit is the
+one of the original draft, unchanged:
+\begin{equation}
+U(\theta,x) \;=\; \prod_{\ell=1}^{L}\Bigl[\;\bigotimes_{q=1}^{n}
+R_{Z}(\theta_{\ell q3})R_{Y}(\theta_{\ell q2})R_{X}(\theta_{\ell q1})
+\prod_{(j,k)\in \EA} \mathrm{CZ}_{jk}\Bigr]\;\bigotimes_{q=1}^{n} R_{Y}(x_{q}),
+\label{eq:ansatz}
+\end{equation}
+with $3nL$ real parameters.  The dense hardware-efficient ansatz (HEA) is the case
+$\EA = \{(j,k): j<k\}$; the CMT ansatz is the case in which $\EA$ is extracted from the data as in
+\S\ref{sec:extractor}.  Noise is single-qubit depolarizing with probability $p$ after every CZ
+gate (on both wires) and after every single-qubit rotation block, so that a layer applies
+\begin{equation}
+\mathrm{ch}(n,|\EA|) \;=\; 2|\EA| + n
+\label{eq:channels}
+\end{equation}
+channels.  The cost is a local observable; the gradient statistics below use
+$L(\theta) = \langle Z_{0}\rangle$ and the training experiment uses
+$\frac1n\sum_{q}\langle Z_{q}\rangle$ against a $\pm1$ label.
+
+\subsection{The dynamical Lie algebra}
+
+The generators of \eqref{eq:ansatz} are the single-qubit Paulis on every qubit together with
+$Z_{j}Z_{k}$ for every active edge (the generator of CZ up to single-qubit terms and a phase).
+
+\begin{definition}[DLA of the ansatz]
+\label{def:dla}
+For a topology $E \subseteq \{(j,k)\}$ put
+\[
+G_{E} \;=\; \{\,i X_{j},\, i Y_{j},\, i Z_{j} \;:\; j \in [n]\,\}
+\;\cup\;\{\, i Z_{j}Z_{k} \;:\; (j,k) \in E \,\},
+\qquad
+\mathfrak{g}_{E} \;=\; \langle G_{E}\rangle_{\mathrm{Lie}},
+\]
+the real Lie subalgebra of operators generated by $G_{E}$.  We write $\gcmt = \mathfrak{g}_{\EA}$
+and $\ghea = \mathfrak{g}_{\text{all pairs}}$.
+\lean{CMT.cmtGenerators, CMT.cmtDLA}
+\end{definition}
+
+The formalization represents Pauli strings as Weyl operators indexed by
+$(\mathbb{Z}_{2}\times\mathbb{Z}_{2})^{n}$, with the multiplication law and trace-orthogonality
+proved, so that ``the $4^{n}-1$ nonzero Pauli strings are linearly independent'' is available as a
+theorem rather than as folklore
+(\texttt{CMT.W}, \texttt{CMT.linearIndependent\_W}).
+
+\begin{definition}[Backward-connected topology]
+\label{def:backconn}
+$E$ is \emph{backward connected} when every qubit $m>0$ is joined by an edge to some qubit of
+strictly smaller index.  A connected graph becomes backward connected after renumbering its
+vertices along a spanning tree; chains, stars and the complete graph are all of this form, and so
+is every thresholded topology reported below, in the numbering in which it is simulated.  We state
+the theorems for this hypothesis because it is the one the formalization verifies directly: the
+step from ``connected'' to ``backward connected'' uses a relabeling of the qubits, under which the
+DLA dimension is invariant for the obvious reason, but that invariance is not itself part of the
+machine-checked development.
+\lean{CMT.BackwardConnected}
+\end{definition}
+
+\section{Why the bounded-degree criterion fails}
+\label{sec:whyfails}
+
+\begin{theorem}[A sparse, bounded-degree ansatz can be maximally expressive]
+\label{thm:chain}
+Let $P_{n}$ be the nearest-neighbour chain $0-1-\cdots-(n-1)$.  Then every vertex has degree at
+most $2$, and
+\[
+4^{n}-1 \;\le\; \dime_{\mathbb{R}} \mathfrak{g}_{P_{n}} .
+\]
+The DLA is the whole of $\su(2^{n})$, although the graph has $n-1$ edges out of $\binom{n}{2}$.
+\lean{CMT.pathE\_degree\_le\_two, CMT.finrank\_cmtDLA\_path\_ge}
+\end{theorem}
+
+\begin{theorem}[Connectivity, not sparsity, is what matters]
+\label{thm:connected}
+If $E$ is connected then $4^{n}-1 \le \dime_{\mathbb{R}} \mathfrak{g}_{E}$.  No hypothesis on the
+degree, the edge count, or the numbering of the qubits is needed.  In particular this holds for
+the all-to-all topology, confirming $\dime \ghea = 4^{n}-1$ as a lower bound.
+\lean{CMT.Conn.finrank\_cmtDLA\_ge\_of\_connected, CMT.finrank\_cmtDLA\_complete\_ge}
+\end{theorem}
+
+\begin{remark}[The renumbering hypothesis is discharged]
+An earlier version of the statement assumed the topology to be \emph{backward connected}, i.e.\
+connected after a relabelling of the qubits in which every vertex has a neighbour of smaller
+index (\texttt{CMT.finrank\_cmtDLA\_ge\_of\_backwardConnected}).  That the algebra is invariant
+under such a relabelling is obvious but was not itself checked, so the theorem was conditional in
+a way its informal reading did not suggest.  Theorem~\ref{thm:connected} closes the gap by
+proving the general statement directly, through a chain-building induction on subsets
+(\texttt{CMT.Conn.ChainBuilt}) that needs no ordering at all.
+\end{remark}
+
+\begin{theorem}[Every connected part contributes in full]
+\label{thm:component}
+If $S$ is a set of $s$ qubits connected by active edges, then
+$4^{s}-1 \le \dime_{\mathbb{R}}\mathfrak{g}_{E}$.  Both Theorem~\ref{thm:connected} and the
+sharpness statements below are instances.
+\lean{CMT.Conn.finrank\_cmtDLA\_ge\_of\_chainBuilt}
+\end{theorem}
+
+\begin{corollary}[No polynomial bound]
+\label{cor:nopoly}
+For every $c \in \mathbb{R}$ and $k \in \mathbb{N}$ there is an $n$ with
+$\dime_{\mathbb{R}} \mathfrak{g}_{P_{n}} > c\,n^{k}$.
+\lean{CMT.dim\_not\_polynomially\_bounded}
+\end{corollary}
+
+The mechanism is the standard control-theoretic one: single-qubit rotations everywhere plus
+\emph{any} connected set of two-qubit couplings generate everything.  The commutators displayed in
+the earlier draft, $[Z_{j}Z_{k},X_{k}] = 2i Z_{j}Y_{k}$ and
+$[Z_{j}Y_{k},Z_{k}Z_{m}] = 2i Z_{j}X_{k}Z_{m}$, are exactly the moves that propagate operator
+support along a sparse chain; they do not need all-to-all connectivity.  In the formalization, the
+reachability of every nonzero Pauli string is proved by induction along the spanning structure
+(\texttt{CMT.reach\_of\_backwardConnected}), each reached string is transferred into the algebra
+(\texttt{CMT.InDLA\_of\_reach}), and independence gives the dimension count.
+
+\begin{remark}[Where the earlier proof breaks]
+Its counting step bounds the DLA by the number of Pauli strings supported on connected subgraphs
+with at most $\mathrm{diam}(G)+1$ vertices and then calls the sum $O(n^{d_{\max}})$.  That sum is
+polynomial only if $\mathrm{diam}(G)$ is bounded; but a graph with bounded degree \emph{and}
+bounded diameter has boundedly many vertices, so the two hypotheses are incompatible for growing
+$n$.  For the chain, $\mathrm{diam}(G)=n-1$ and the counting step itself returns an exponential
+bound.
+\end{remark}
+
+\section{The criterion that works: bounded cluster size}
+\label{sec:cluster}
+
+Write $B:[n]\to \mathcal{C}$ for a partition of the qubits into clusters such that every active
+edge stays inside a cluster.  Such a $B$ exists for any $E$ (take connected components); the
+content of the hypothesis is the \emph{size} of its classes.
+
+\begin{theorem}[Cluster bound]
+\label{thm:blocksize}
+If every edge of $E$ stays inside a class of $B$ and every class has at most $b$ qubits, then
+\[
+\dime_{\mathbb{R}} \mathfrak{g}_{E} \;\le\; 2\,(n+1)\,4^{b},
+\]
+which is linear in $n$ for constant $b$.
+\lean{CMT.finrank\_cmtDLA\_le\_of\_block\_size}
+\end{theorem}
+
+\begin{theorem}[Sharper: count the clusters]
+\label{thm:blockcount}
+Under the same hypothesis, with $K$ the number of clusters and $n\ge1$,
+\[
+\dime_{\mathbb{R}} \mathfrak{g}_{E} \;\le\;
+2 \sum_{c \in \mathcal{C}} 4^{|B^{-1}(c)|} \;\le\; 2\,K\,4^{b}.
+\]
+\lean{CMT.finrank\_cmtDLA\_le\_sum\_blocks, CMT.finrank\_cmtDLA\_le\_of\_block\_count}
+\end{theorem}
+
+\begin{proof}[Proof sketch of Theorems~\ref{thm:blocksize} and \ref{thm:blockcount}]
+Every generator in $G_{E}$ is (i times) a Pauli string supported inside a single class of $B$: the
+single-qubit generators trivially, and $Z_{j}Z_{k}$ because the edge $(j,k)$ stays inside a class.
+The product of two Pauli strings supported in one class each is supported in the union of the two
+classes, and their commutator vanishes unless the strings anticommute, in which case it is
+proportional to their product; if the two classes are distinct the strings commute, so the
+commutator is zero.  Hence the real span of $\{W_{p}, iW_{p}\}$ over the labels $p$ supported
+inside one class is a Lie subalgebra containing $G_{E}$, and it contains $\mathfrak{g}_{E}$.  Its
+dimension is at most twice the number of such labels; there are $4^{|B^{-1}(c)|}$ labels supported
+inside the class $c$, so the count is at most $\sum_{c} 4^{|B^{-1}(c)|}$ (the identity label being
+counted once per class), and at most $K4^{b}$ when there are $K$ classes of size at most $b$; the
+coarser count $(n+1)4^{b}$ of Theorem~\ref{thm:blocksize} uses that $B$ takes at most $n$ values
+on the qubits plus the identity label.
+\end{proof}
+
+Theorem~\ref{thm:blockcount} is the version that is numerically useful.  At $n=16$ with eight
+clusters of two qubits it gives $\dime\gcmt \le 2\cdot 8\cdot 16 = 256$ against
+$4^{16}-1 = 4\,294\,967\,295$; the coarser Theorem~\ref{thm:blocksize} would give
+$2\cdot17\cdot16 = 544$, still small here but vacuous in other regimes (at $n=8$ with $b=6$ it
+returns $73\,728 > 4^{8}-1$).
+
+\begin{theorem}[Sharpness and dichotomy]
+\label{thm:dichotomy}
+One cluster containing all $n$ qubits already gives $\dime \ge 4^{n}-1$.  Consequently the
+criterion is a dichotomy: cut into clusters of size $\le b$ gives a bound linear in $n$; contain a
+chain --- however few edges --- and the algebra is everything.
+\lean{CMT.finrank\_cmtDLA\_cluster\_self\_ge, CMT.dla\_cluster\_dichotomy}
+\end{theorem}
+
+\begin{proposition}[The price]
+\label{prop:price}
+With no entangling gates at all, $\dime \mathfrak{g}_{\emptyset} \le 2(4n+1)$.  More generally a
+clustered circuit cannot create correlations between clusters: the trainability guarantee is
+bought with expressivity, and the choice of clusters is exactly where the data must enter.
+\lean{CMT.finrank\_cmtDLA\_edgeless\_le}
+\end{proposition}
+
+\begin{theorem}[A cut budget buys back no bound]
+\label{thm:cutbudget}
+Relaxing the hard cluster constraint to a \emph{cut budget} --- clusters of size $b$ joined in a
+chain by one bridge edge per boundary, i.e.\ $K-1$ inter-cluster edges in total --- restores the
+full algebra: $4^{n}-1 \le \dime_{\mathbb{R}}\mathfrak{g}$.  At the level of the global algebra
+there is therefore \emph{no intermediate regime} between clustered and fully expressive, however
+small the cut.
+\lean{CMT.Conn.clusterBridgeE, CMT.Conn.cut\_edges\_restore\_full\_algebra}
+\end{theorem}
+
+This is a genuinely negative answer to the obvious repair of Proposition~\ref{prop:price}, and it
+is the reason \S\ref{sec:cone} is needed: the quantity that \emph{does} degrade gracefully under
+a cut budget is not the global algebra but the algebra inside the causal cone of the observable
+(Theorem~\ref{thm:depthcond}).  \S\ref{sec:exp7} measures the trade-off that remains.
+
+\begin{observation}[The topology simulated in the earlier draft]
+The variance experiments of the earlier draft did not use a data-derived graph at all: the
+``CMT'' edge set was the lexicographic prefix \texttt{hea\_edges[:20\%]} of the complete edge
+list, i.e.\ a star at qubit $0$ --- one edge at $n=4$, three at $n=6$, five at $n=8$ with qubits
+$6,7$ left unentangled, and at $n=2$ literally the same circuit as the HEA.  At the simulated
+sizes that star does reduce the algebra ($\le 64$, $\le 1024$, $\le 16\,384$ at $n=4,6,8$), but
+from $n=10$ on it is connected and its DLA is the full $4^{n}-1$, so no cluster decomposition with
+$b<n$ exists.
+\lean{CMT.Impl.cmtEdges\_eight, CMT.Impl.qubits\_six\_seven\_isolated,
+CMT.Impl.cmt\_eq\_hea\_two, CMT.Impl.finrank\_cmtDLA\_impl\_four\_le,
+CMT.Impl.finrank\_cmtDLA\_impl\_eight\_le, CMT.Impl.finrank\_cmtDLA\_impl\_ge,
+CMT.Impl.impl\_block\_size\_ge}
+\end{observation}
+
+\section{Extracting a topology that satisfies the criterion}
+\label{sec:extractor}
+
+\subsection{The statistic: centred correlation, not uncentred co-occurrence}
+
+The earlier pipeline built the matrix $\sigma(X)^{\!\top}\sigma(X)/M$ with $\sigma$ the logistic
+function and $X\in[0,1]^{M\times n}$ the pooled pixel values, and thresholded it.  This is an
+uncentred second moment, and centring is not cosmetic.
+
+\begin{proposition}[Centring removes exactly the rank-one brightness term]
+\label{prop:centring}
+For all features $j,k$,
+$\;\mathrm{cov}(j,k) = \frac1M\sum_{i}s_{ij}s_{ik} - \bar{s}_{j}\bar{s}_{k}$.
+\lean{CMT.Corr.cov\_eq\_cooc\_sub\_mean\_mul}
+\end{proposition}
+
+\begin{proposition}[The uncentred statistic ranks pairs wrongly]
+\label{prop:ranking}
+There are data on which the uncentred matrix ranks a pair of \emph{constant} (hence
+uninformative) features above a pair of perfectly correlated ones, while the covariance ranks them
+the other way round and assigns the constant pair the value $0$.
+\lean{CMT.Corr.cooc\_ranking\_differs\_from\_cov}
+\end{proposition}
+
+\begin{proposition}[Scale invariance]
+\label{prop:affine}
+$\mathrm{cov}$ transforms as $\mathrm{cov}(a s + t) = a^{2}\,\mathrm{cov}(s)$ under an affine
+renormalization of the pixel values, so thresholding at $a^{2}\tau$ selects the same edges as
+thresholding at $\tau$.  The sigmoid co-occurrence statistic has no such property.
+\lean{CMT.Corr.cov\_affine, CMT.Corr.threshold\_scale\_invariant}
+\end{proposition}
+
+\begin{proposition}[Why the earlier matrix produced a star]
+\label{prop:rankone}
+If the raw features lie in $[0,1]$ and are passed through the logistic function without centring,
+every entry of the resulting matrix is within $1/32$ of the rank-one matrix $m_{j}m_{k}$ of
+feature means.  Let $C$ be within $\varepsilon$ of such a rank-one matrix, let feature $0$ be a
+brightest one ($m_{j}\le m_{0}$ for all $j$), and suppose every other feature carries at least one
+edge at threshold $\tau$.  Then at the threshold $\tau - 2\varepsilon$ the topology is a connected
+star centred at feature $0$, hence has DLA dimension $\ge 4^{n}-1$.  Thresholding a nearly
+rank-one matrix therefore removes no algebra dimension, however many edges it deletes.
+\lean{CMT.Impl.cooc\_sigmoid\_sub\_rankOne\_abs\_le, CMT.Impl.finrank\_cmtDLA\_cooc\_ge}
+\end{proposition}
+
+\subsection{Capacity-constrained extraction}
+
+Plain percentile thresholding gives no control on cluster size.  We therefore process candidate
+pairs in decreasing order of correlation and accept a pair only when the resulting merge respects
+a capacity $b$.
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Algorithm (capacity-constrained correlation-mapped topology).}\\
+\textbf{Input:} training features $X \in \mathbb{R}^{M\times n}$, capacity $b\ge1$, optional
+percentile $\pi$.\\
+\textbf{1.} $C \leftarrow$ centred Pearson correlation of the columns of $X$
+(training split only).\\
+\textbf{2.} Candidate list: all pairs with $C_{jk}$ above the $\pi$-th percentile, sorted by
+decreasing $C_{jk}$.\\
+\textbf{3.} Clusters $\leftarrow$ singletons.  For each candidate $(j,k)$: if $j,k$ are already in
+one cluster, accept the edge; else if $|{\rm cl}(j)| + |{\rm cl}(k)| \le b$, merge and accept;
+else reject.\\
+\textbf{Output:} the accepted edge set $\EA$ and the cluster partition.
+\end{minipage}}
+\end{center}
+
+\begin{theorem}[The extractor keeps its promise]
+\label{thm:extractor}
+Every cluster produced by the algorithm has at most $b$ qubits; consequently the extracted
+topology satisfies
+$\dime_{\mathbb{R}} \gcmt \le 2(n+1)4^{b}$, and $\le 2K4^{b}$ with $K$ the number of clusters.
+Moreover an edge is rejected only when accepting it would exceed the capacity.
+\lean{CMT.Cluster.cluster\_sizeLe, CMT.Cluster.finrank\_cmtDLA\_accepted\_le,
+CMT.Cluster.finrank\_cmtDLA\_accepted\_le\_count, CMT.Cluster.accepted\_of\_step}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The capacity is an invariant of the fold: it holds for the initial partition into singletons, and
+a step either leaves the partition unchanged or merges two classes whose sizes sum to at most $b$,
+so it holds after every step and hence for the output.  Theorem~\ref{thm:blockcount} then applies
+with $B$ the output partition, since an accepted edge has both endpoints in one class by
+definition.  The last statement is immediate from the acceptance test.
+\end{proof}
+
+\begin{proposition}[Worked example]
+\label{prop:worked}
+On data with two independent, perfectly correlated feature pairs, thresholding the covariance at
+$\tau = 1/10$ selects $(0,1)$ and $(2,3)$ and rejects $(0,2)$; the resulting DLA obeys
+$\dime \le 64$ (exact value $30$), against $\ge 255$ for a connected four-qubit topology.
+\lean{CMT.Corr.blockE\_edges, CMT.Corr.finrank\_cmtDLA\_blockData\_le,
+CMT.Cluster.accepted\_example}
+\end{proposition}
+
+\section{Trainability consequences}
+\label{sec:trainability}
+
+We keep the Lie-algebraic decomposition of the variance as a hypothesis, in the form used by the
+earlier draft: for a $2$-design over the group generated by the ansatz,
+$\var = \sum_{j} C_{j}/\dime \mathfrak{g}_{j}$ with projections $C_{j}$ of the input state and the
+observable onto the simple components.  Two conditions are needed and were left implicit.
+
+\begin{lemma}[The variance-sum step needs nonnegativity]
+\label{lem:nonneg}
+If $C_{j}\ge 0$, $C_{j}\ge C_{\min}$ and $0 < \dime\mathfrak{g}_{j} \le D$ for all $j$, then
+$\sum_{j}C_{j}/\dime\mathfrak{g}_{j} \ge C_{\min}/D$.  Without $C_{j}\ge0$ the step is false, and a
+numerical counterexample is formalized.
+\lean{CMT.variance\_sum\_lower\_bound, CMT.variance\_sum\_needs\_nonneg}
+\end{lemma}
+
+\begin{theorem}[Explicit variance bound for a clustered topology]
+\label{thm:variance}
+Assume the decomposition above with $0 \le C_{\min} \le C_{j}$ and
+$0 < \dime\mathfrak{g}_{j} \le \dime\gcmt$ for every $j$, and let the topology decompose into
+clusters of at most $b$ qubits.  Then
+\[
+\var \;\ge\; \frac{C_{\min}}{2\,(n+1)\,4^{b}} .
+\]
+\lean{CMT.gradient\_variance\_poly\_lower\_bound,
+CMT.Cluster.gradient\_variance\_lower\_bound\_accepted}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Every summand is nonnegative and $\dime\mathfrak{g}_{j} \le \dime\gcmt \le 2(n+1)4^{b}$ by
+Theorem~\ref{thm:blocksize}, so the sum is at least one of its terms, which is at least
+$C_{\min}/(2(n+1)4^{b})$.
+\end{proof}
+
+\begin{theorem}[Shot complexity, in the right direction]
+\label{thm:shots}
+Resolving a gradient of magnitude $g \ge 1/A$ at precision $\varepsilon = g/2$, for an observable
+of variance at most $1$, costs at most $8A^{2}\log(2/\delta)$ shots.  With
+$A = 2(n+1)4^{b}/C_{\min}$,
+\[
+N_{s} \;\le\; 8\Bigl(\tfrac{2(n+1)4^{b}}{C_{\min}}\Bigr)^{2}\log\tfrac{2}{\delta}
+\;\in\; O\!\left(n^{2}\log\tfrac{1}{\delta}\right).
+\]
+\lean{CMT.shots\_le\_of\_variance\_lower\_bound, CMT.shots\_poly\_of\_block\_topology}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+$2\sigma^{2}\varepsilon^{-2}\log(2/\delta) \le 2(g/2)^{-2}\log(2/\delta) = 8g^{-2}\log(2/\delta)$
+and $1/g \le A$.  The second display substitutes the bound of Theorem~\ref{thm:variance} for $g$.
+\end{proof}
+
+\begin{remark}[The earlier derivation ran backwards]
+Combining $N_{s} \ge 2\sigma^{2}\varepsilon^{-2}\log(2/\delta)$ with a \emph{lower} bound on
+$\sigma^{2}$ yields a lower bound on $N_{s}$, not an upper one; and for a bounded observable
+$\sigma^{2}\le1$, so that expression never carries a $\mathrm{poly}(n)$ factor at fixed
+$\varepsilon$.  The polynomial cost comes from having to resolve a gradient of size
+$1/\mathrm{poly}(n)$, which is what Theorem~\ref{thm:shots} states.
+\lean{CMT.shots\_bound\_monotone\_in\_variance, CMT.shots\_poly\_of\_gradient\_lower\_bound}
+\end{remark}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:variance} is a noiseless $2$-design statement and is useful only when $C_{\min}$
+itself does not decay with $n$ --- an assumption on the state and the observable, not a
+consequence of the topology.  There is also a tension worth stating plainly: the mechanism of the
+method is that the ansatz \emph{fails} to form a $2$-design on the full group, while the theorem
+assumes a $2$-design on the restricted group.
+\end{remark}
+
+\section{The observable is missing from the bound: a cone-aware refinement}
+\label{sec:cone}
+
+Theorem~\ref{thm:variance} sees only $\dime\gcmt$.  Experiment~5 (\S\ref{sec:exp5}) shows that
+this cannot be the whole story: the path and the star have \emph{identical} algebras and
+identical resources, yet their gradients differ by up to $7.3\times$, and at two layers two
+topologies whose algebras differ by a factor of eleven give numerically identical gradients.  A
+bound that is blind to the observable cannot reproduce either fact.  This section repairs the
+theory rather than merely noting the discrepancy.  Everything here is new relative to the earlier
+draft and to \S\ref{sec:cluster}--\ref{sec:trainability}, and all of it is machine-checked.
+
+\subsection{The causal cone}
+
+\begin{definition}[Ball and cone]
+\label{def:cone}
+Let $\mathrm{Adj}(E)$ be the symmetrized adjacency relation of the topology and, for a qubit set
+$A$, let $\mathcal{B}_{r}(A)$ be the ball of radius $r$ around $A$: $\mathcal{B}_{0}(A)=A$ and
+$\mathcal{B}_{r+1}(A) = \mathcal{B}_{r}(A) \cup \{v : \exists u \in \mathcal{B}_{r}(A),\,
+\mathrm{Adj}(E)(u,v)\}$.  Write $\mathrm{ConeReach}(E,A,r)$ for the set of Pauli labels obtainable
+from a label supported on $A$ by at most $r$ rounds of bracketing with one ansatz generator each
+--- the combinatorial shadow of $r$ layers of Heisenberg evolution.
+\lean{CMT.Cone.ball, CMT.Cone.ConeReach}
+\end{definition}
+
+\begin{theorem}[Causal-cone confinement]
+\label{thm:cone-conf}
+Every $p \in \mathrm{ConeReach}(E,A,r)$ is supported inside $\mathcal{B}_{r}(A)$.
+\lean{CMT.Cone.suppIn\_of\_coneReach}
+\end{theorem}
+
+\begin{theorem}[Observable-aware dimension bound]
+\label{thm:cone-dim}
+The \emph{cone algebra} $\mathfrak{c}_{E,A,L}$ --- the real span of the Pauli strings supported
+inside $\mathcal{B}_{L}(A)$, which is a Lie subalgebra containing the whole depth-$L$ evolution
+of the observable --- satisfies
+\[
+\dime_{\mathbb{R}} \mathfrak{c}_{E,A,L} \;\le\; 2 \cdot 4^{|\mathcal{B}_{L}(A)|}.
+\]
+\lean{CMT.Cone.coneSpan, CMT.Cone.coneSpan\_lie\_mem,
+CMT.Cone.W\_mem\_coneSpan\_of\_coneReach, CMT.Cone.finrank\_coneSpan\_le}
+\end{theorem}
+
+\begin{theorem}[Observable-aware variance bound]
+\label{thm:cone-var}
+Under the variance decomposition of \S\ref{sec:trainability}, but with the component dimensions
+bounded by $\dime \mathfrak{c}_{E,A,L}$ rather than by $\dime\gcmt$,
+\[
+\var \;\ge\; \frac{C_{\min}}{2 \cdot 4^{|\mathcal{B}_{L}(A)|}} .
+\]
+\lean{CMT.Cone.gradient\_variance\_cone\_lower\_bound}
+\end{theorem}
+
+This is a strictly different statement from Theorem~\ref{thm:variance}, not a rewording: it is
+finite even when $\dime\gcmt = 4^{n}-1$, it depends on the observable through $A$, and it depends
+on the depth.  The two extremes of Experiment~5 are now theorems.
+
+\begin{corollary}[A depth-only guarantee on the chain]
+\label{cor:pathdepth}
+On the chain topology --- whose DLA is all of $\su(2^{n})$, so that Theorem~\ref{thm:variance} is
+vacuous --- a local observable at depth $L$ obeys
+$\var \ge C_{\min}/(2\cdot 4^{\,L+1})$, \emph{uniformly in $n$}.
+\lean{CMT.Cone.path\_card\_ball\_le, CMT.Cone.path\_variance\_lower\_bound\_depth\_only}
+\end{corollary}
+
+\begin{proposition}[Why the star is different]
+\label{prop:starcone}
+On the star with hub $0$, $\mathcal{B}_{1}(\{0\})$ is already the whole register.  Hence the cone
+bound for $\langle Z_{0}\rangle$ degenerates to the global one after a single layer, while on the
+chain it needs $n-1$ layers.  Two topologies with equal $\dime\mathfrak{g}$ can therefore have
+cone algebras differing by an exponential factor, which is the mechanism behind the $4.2$--$7.3\times$
+gaps of Table~\ref{tab:exp5}.
+\lean{CMT.Cone.star\_ball\_one\_eq\_univ}
+\end{proposition}
+
+\subsection{The common refinement: clusters counted inside the cone}
+
+Theorem~\ref{thm:cone-dim} forgets that the ball may itself fall apart into clusters, and
+Theorem~\ref{thm:blockcount} forgets the observable.  Neither implies the other.  The common
+refinement is the following, and it is exactly the quantity the experiments below use as their
+predictor.
+
+\begin{theorem}[Cone-cluster bound]
+\label{thm:coneblock}
+Let $B$ be a partition of the qubits with every active edge inside a class, and let the observable
+be supported inside a single class.  Then the whole depth-$L$ evolution stays inside the cone
+\emph{and} inside that class, the corresponding algebra $\mathfrak{c}^{B}_{E,A,L}$ is a Lie
+subalgebra, and
+\[
+\dime_{\mathbb{R}}\mathfrak{c}^{B}_{E,A,L}
+ \;\le\; 2\sum_{c}4^{\,|\mathcal{B}_{L}(A)\,\cap\, B^{-1}(c)|},
+\qquad
+\var \;\ge\; \frac{C_{\min}}{2\sum_{c}4^{\,|\mathcal{B}_{L}(A)\,\cap\, B^{-1}(c)|}} .
+\]
+\lean{CMT.Cone.coneBlock\_of\_coneReach, CMT.Cone.finrank\_coneBlockSpan\_le,
+CMT.Cone.gradient\_variance\_coneBlock\_lower\_bound}
+\end{theorem}
+
+Dropping the clusters recovers Theorem~\ref{thm:cone-dim}; taking $L$ past the graph diameter,
+so that the ball saturates, recovers Theorem~\ref{thm:blockcount}.  Operationally the design rule
+becomes: \emph{minimize the cluster decomposition of the causal cone of the observable you
+actually measure}, not the algebra of the whole register.  In the experiments we evaluate this
+quantity exactly, as $\sum_{c} (4^{|c|}-1)$ over the connected components of the sub-topology
+induced on $\mathcal{B}_{L}(A)$; for a single-qubit observable the cone is connected and the
+predictor is simply $4^{|\mathcal{B}_{L}(A)|}-1$.
+
+For a strictly clustered topology the two ingredients collapse into a single statement, and it is
+the strongest form of the guarantee the cluster criterion buys.
+
+\begin{corollary}[A guarantee uniform in $n$ and in $L$]
+\label{cor:clustercone}
+If every active edge stays inside a cluster of at most $b$ qubits and the observable is supported
+inside one cluster, then $\mathcal{B}_{L}(A)$ never leaves that cluster, so
+$|\mathcal{B}_{L}(A)| \le b$ for \emph{every} depth $L$ and
+$\var \ge C_{\min}/(2\cdot 4^{b})$, with no dependence on the qubit number and none on the
+circuit depth.  Contrast Corollary~\ref{cor:pathdepth}, where the bound is independent of $n$ but
+decays with the depth, and Theorem~\ref{thm:variance}, where it is independent of the depth but
+decays with $n$.  The contrast is sharp in the other direction too: on a \emph{connected}
+topology the cone is the whole register by depth $n - |A|$, so the observable-aware bound
+degenerates to the global one --- which, with Theorem~\ref{thm:cutbudget}, is the exact price of
+bridging clusters.
+Composing with Theorem~\ref{thm:shots}, the shot count it implies,
+$8(2\cdot 4^{b}/C_{\min})^{2}\log(2/\delta)$, is likewise a constant.
+\lean{CMT.Cone.ball\_subset\_cluster, CMT.Cone.card\_ball\_le\_of\_cluster,
+CMT.Cone.gradient\_variance\_cluster\_uniform, CMT.Cone.shots\_const\_of\_cluster\_cone,
+CMT.Cone.ball\_eq\_univ\_of\_connected, CMT.Cone.card\_ball\_eq\_of\_connected}
+\end{corollary}
+
+\subsection{Depth-conditionality, quantified}
+
+\begin{theorem}[Edges outside the cone are invisible]
+\label{thm:depthcond}
+If two topologies $E, E'$ agree on every edge with an endpoint in $\mathcal{B}_{r}(A)$, then
+$\mathrm{ConeReach}(E,A,s) = \mathrm{ConeReach}(E',A,s)$ for every $s \le r$.  In particular, if
+$E'$ adds edges to $E$ whose endpoints all lie outside $\mathcal{B}_{r}(A)$, the depth-$s$
+evolution --- and hence the bound of Theorem~\ref{thm:cone-var} --- is unchanged, although the
+global cluster bound may be destroyed.
+\lean{CMT.Cone.ball\_congr\_of\_agree, CMT.Cone.coneReach\_congr\_of\_agree,
+CMT.Cone.cone\_bound\_robust\_to\_far\_edges}
+\end{theorem}
+
+\begin{lemma}[When the algebra starts to matter]
+\label{lem:ecc}
+While the ball is still growing it gains at least one qubit per layer, so
+$|\mathcal{B}_{r}(A)| \ge |A| + r$ until it stabilizes; and once
+$\mathcal{B}_{r+1}(A) = \mathcal{B}_{r}(A)$ the ball never grows again.  Consequently the depth
+at which the global algebra can first influence the gradient is the eccentricity of $A$ in the
+topology graph --- at most $n - |A|$, equal to $1$ for the hub of a star and to $n-1$ for an end
+of a chain.  Below that depth, changes to the algebra outside the light cone have exactly no
+effect, which is Theorem~\ref{thm:depthcond}.
+\lean{CMT.Cone.card\_ball\_ge\_of\_growing, CMT.Cone.ball\_eq\_of\_stable,
+CMT.Cone.exists\_stable\_radius, CMT.Cone.ball\_eq\_of\_ge\_stable, CMT.Cone.path\_ball\_subset}
+\end{lemma}
+
+The prediction that the depth-conditionality theorem makes about individual parameters can be
+sharpened from a bound to an identity.
+
+\begin{theorem}[Off-cone parameters have exactly zero gradient]
+\label{thm:offcone}
+Let the generator of a parameter be $G = c\,W_{g}$ with $g$ acting trivially on every qubit of
+$\mathcal{B}_{L}(A)$.  Then $[G,O] = 0$ for every $O$ in the cone algebra --- in particular for
+every depth-$L$ Heisenberg evolution of the observable --- so the gradient
+$\partial = \operatorname{tr}\!\big(\rho\, i[G,O]\big)$ vanishes for every state $\rho$ and at
+every parameter value, and its sample variance over any number of draws is exactly $0$.
+The mechanism is that Pauli strings acting on disjoint sets of qubits commute; the statement is
+not vacuous, since a generator whose commutator with the evolved observable is nonzero must
+anticommute with it, and therefore must act on a qubit inside the cone.
+\lean{CMT.Cone.W\_mul\_comm\_of\_disjoint, CMT.Cone.lie\_smul\_W\_coneSpan\_eq\_zero,
+CMT.Cone.lie\_W\_coneReach\_eq\_zero, CMT.Cone.heisGrad\_eq\_zero\_of\_suppOff,
+CMT.Cone.heisGrad\_eq\_zero\_of\_coneReach, CMT.Cone.sampleVar\_heisGrad\_eq\_zero,
+CMT.Cone.lie\_W\_ne\_zero\_of\_symp\_one}
+\end{theorem}
+
+This turns the third finding of Experiment~5 from an observation into a theorem, and
+\S\ref{sec:exp6} confirms it numerically: the measured variance of every parameter lying outside
+the causal cone of the observable is zero to machine precision, as Theorem~\ref{thm:offcone}
+requires.
+
+\section{Noise: no immunity, but a quantified gain}
+\label{sec:noise}
+
+\begin{theorem}[No immunity at linear depth]
+\label{thm:noexp}
+For every effective depolarizing rate $q\in(0,1)$ there are $c\in\mathbb{N}$ and $r\in(0,1)$ with
+\[
+(1-q)^{c n}\sqrt{2^{n}} \;=\; r^{n} \qquad \text{for all } n .
+\]
+The contraction bound therefore decays exponentially in $n$ at linear depth however sparse the
+entangling layer is: sparsification changes the base, not the exponential character.
+\lean{CMT.contraction\_bound\_exponential, CMT.contraction\_bound\_ratio}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Pick $c$ with $(1-q)^{c} < 1/\sqrt{2}$, possible because $(1-q)^{c}\to0$, and set
+$r = (1-q)^{c}\sqrt{2} \in (0,1)$; then $(1-q)^{cn}\sqrt{2^{n}} = r^{n}$.
+\end{proof}
+
+\begin{theorem}[Depth gain]
+\label{thm:depthgain}
+If the sparse circuit has effective rate $q_{1}$ and the dense one $q_{2} > q_{1}$, then the
+contraction level reached by the dense circuit at depth $L$ is reached by the sparse circuit only
+at depth $L\cdot\frac{\log(1-q_{2})}{\log(1-q_{1})} > L$.
+\lean{CMT.contraction\_depth\_gain}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+$(1-q_{1})^{L\log(1-q_{2})/\log(1-q_{1})} = \exp\bigl(L\log(1-q_{2})\bigr) = (1-q_{2})^{L}$, and
+the factor exceeds $1$ because both logarithms are negative and $|\log(1-q_{2})| > |\log(1-q_{1})|$.
+\end{proof}
+
+\begin{theorem}[The ratio of the bounds is unbounded in depth]
+\label{thm:ratiounbounded}
+For every target factor $M$ there is a depth $L_{0}$ such that
+$M(1-q_{2})^{L} \le (1-q_{1})^{L}$ for all $L \ge L_{0}$.
+\lean{CMT.contraction\_ratio\_unbounded}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+$\bigl((1-q_{1})/(1-q_{2})\bigr)^{L} \to \infty$ since the base exceeds $1$.
+\end{proof}
+
+\begin{proposition}[The gate-count confound, quantified]
+\label{prop:budget}
+With $\mathrm{ch}(n,E) = 2E+n$ channels per layer, the survival factor of the denser circuit is
+that of the sparser one multiplied by $(1-p)^{2(E_{2}-E_{1})L}$: the gap depends on the edge counts
+alone and not on the structure of the graphs.  At $n=8$ the counts are $64$ (dense, $28$ edges)
+against $18$ (sparse, $5$ edges).  Adding $2(E_{2}-E_{1})$ idle channels per layer to the sparse
+circuit equalizes the budgets exactly, and the unmatched comparison has a bound ratio that exceeds
+any factor with depth.
+\lean{CMT.NoiseBudget.channels\_eight, CMT.NoiseBudget.survival\_factor\_split,
+CMT.NoiseBudget.padded\_channels\_eq, CMT.NoiseBudget.impl\_eight\_ratio\_unbounded}
+\end{proposition}
+
+Proposition~\ref{prop:budget} is the reason the experiments below are reported twice.  A
+comparison at unmatched budgets measures the corrected Lemma-4.2 mechanism (fewer gates, less
+noise); a comparison at matched budgets measures the Theorem-\ref{thm:variance} mechanism (smaller
+algebra).  Both are legitimate; they are different claims and differ by an order of magnitude.
+
+\section{Measurement protocol}
+\label{sec:protocol}
+
+The gradient-variance estimates of the earlier draft used \texttt{np.var} (which is
+$\mathrm{ddof}=0$) of a \emph{single} component $\partial L/\partial\theta_{000}$ over $15$--$50$
+unpaired draws, with no error bars.  Two archived runs of the identical eight-qubit $p=0.05$
+configuration returned ratios $2.27$ and $1.08$, i.e.\ the run-to-run spread exceeded the effect
+(\texttt{CMT.Impl.archived\_ratio\_runs\_inconsistent}).  We use the following protocol
+throughout.
+
+\begin{protocolrule}[Estimation]
+\label{prot:est}
+\begin{enumerate}
+\item \emph{Unbiased variance.}  Use $\mathrm{ddof}=1$; \texttt{np.var} equals the unbiased
+estimator times $(N-1)/N$, i.e.\ it is biased low by $6.7\%$ at $N=15$.
+\lean{CMT.Estimator.naiveVar\_eq\_sampleVar, CMT.Estimator.sampleVar\_unbiased}
+\item \emph{All parameters.}  Report $\frac{1}{3nL}\sum_{k}\widehat{\mathrm{Var}}_{i}[g_{ik}]$,
+not one component.  The two differ materially: $1.64\times$ versus $2.35\times$ at $n=8$,
+matched budget.
+\item \emph{Pairing.}  Evaluate both circuits at the same parameter draws and bootstrap the ratio,
+resampling draws while keeping the pairing.  Report a claim only when the interval excludes $1$.
+\item \emph{Sample size.}  Chebyshev's bound gives the failure probability $v/(Nt^{2})$ for the
+sample mean, hence $N \ge v/(\delta t^{2})$; resolving a $20\%$ effect at $95\%$ confidence needs
+about $500$ draws, not $15$--$50$.
+\lean{CMT.Estimator.mean\_concentration, CMT.Estimator.samples\_for\_confidence}
+\item \emph{Matched budget.}  Pad the sparse circuit with $2(|E_{\text{dense}}|-|\EA|)$ idle
+depolarizing channels per layer, and state whether the reported number is matched or not.
+\lean{CMT.NoiseBudget.padded\_channels\_eq}
+\item \emph{Report the algebra.}  A claim about the algebraic mechanism requires the cluster sizes
+of the topology actually simulated and the resulting bound; below we also give the \emph{exact}
+DLA dimension by Pauli-string Lie closure wherever it is computable.
+\end{enumerate}
+\end{protocolrule}
+
+\begin{protocolrule}[Data and training]
+\label{prot:data}
+The three official BreastMNIST splits \cite{yang2023medmnist} are kept separate; features are
+$4\times4$ or $\sqrt{n}\times\sqrt{n}$ mean-pooled pixels in $[0,1]$; \textbf{the topology is
+extracted from the training split only}; training uses one optimizer, step size, epoch budget and
+initialization for every method, at least five seeds with shared initial parameters, and reports
+the final \emph{test} loss and accuracy rather than a percentage reduction.  The
+``$4.6\times$ speed-up'' of the earlier draft is the quotient $21.4\%/4.6\%$ of two loss
+reductions from different starting losses, which is not a convergence-speed statistic
+(\texttt{CMT.Impl.table3\_speedup\_is\_ratio\_of\_reductions}).
+\end{protocolrule}
+
+All simulations use PennyLane \cite{bergholm2018pennylane} on \texttt{default.mixed} with exact
+(backpropagation) gradients; these agree with parameter-shift gradients
+\cite{mitarai2018qcl,schuld2019gradients} to $10^{-7}$ on this circuit, which is checked in the
+package self-test.
+
+\section{Experiments}
+\label{sec:experiments}
+
+Unless stated: BreastMNIST, $546$ training images, $L=2$ layers, $p=0.05$, capacity $b=2$,
+$80$th-percentile candidate list.  Raw JSON for every number is in \texttt{results/}.
+
+\subsection{Experiment 1: what the extracted topology actually is}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrlrr}
+\toprule
+extractor & edges/120 & sparsity & clusters & proved bound $2K4^{b}$ & dense $4^{n}-1$\\
+\midrule
+capacity-constrained Pearson ($b=2$) & 8 & 93.3\% & $8\times2$ & $\mathbf{256}$ & 4\,294\,967\,295\\
+percentile-thresholded Pearson & 24 & 80.0\% & $1\times16$ & $8.6\cdot10^{9}$ (vacuous) & 4\,294\,967\,295\\
+percentile-thresholded co-occurrence & 24 & 80.0\% & $1\times8$, $8\times1$ & $1\,179\,648$ & 4\,294\,967\,295\\
+\bottomrule
+\end{tabular}
+\caption{$n=16$, threshold $\tau = 0.5744$ on the centred correlation.  The capacity-constrained
+graph pairs $(1,2)\,(14,15)\,(9,10)\,(5,6)\,(12,13)\,(0,3)\,(4,8)\,(7,11)$; seven of the eight
+pairs are grid neighbours in the $4\times4$ pooled image.  Source:
+\texttt{results/exp1\_topology\_n16.json}.}
+\label{tab:exp1}
+\end{table}
+
+Table~\ref{tab:exp1} makes the central point of \S\ref{sec:cluster} concrete: \emph{$80\%$
+sparsity by itself proves nothing about the algebra}.  The thresholded graph is connected, so by
+Theorem~\ref{thm:connected} its DLA is the full $4^{16}-1$ and the cluster bound is vacuous; the
+capacity-constrained graph provably has $\dime \le 256$, seven orders of magnitude smaller.  At
+$n=8$, where the Lie closure is computable exactly, the capacity-constrained topology
+$(0,1)(3,4)(6,7)$ has $\dime\gcmt = 51$ against $65\,535$, and the thresholded one has $1086$;
+both respect their proved bounds ($160$ and $4096$).
+
+\subsection{Experiment 2: gradient variance, matched and unmatched}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rlrrrrl}
+\toprule
+$n$ & clusters & bound & budget & draws & $\var$ dense / CMT & ratio (95\% CI)\\
+\midrule
+4 & $2{+}2$ & 64 & matched & 500 & $2.91\cdot10^{-3}$ / $8.18\cdot10^{-3}$ & $\mathbf{2.82}$ $(2.66,2.98)$\\
+4 & $2{+}2$ & 64 & unmatched & 500 & $2.91\cdot10^{-3}$ / $1.70\cdot10^{-2}$ & $5.87$ $(5.52,6.22)$\\
+6 & $2{+}2{+}2$ & 96 & matched & 500 & $7.45\cdot10^{-4}$ / $2.79\cdot10^{-3}$ & $\mathbf{3.74}$ $(3.50,4.02)$\\
+6 & $2{+}2{+}2$ & 96 & unmatched & 500 & $7.45\cdot10^{-4}$ / $1.19\cdot10^{-2}$ & $15.90$ $(14.74,17.17)$\\
+8 & $2{+}2{+}2{+}1{+}1$ & 160 & matched & 200 & $3.06\cdot10^{-4}$ / $7.19\cdot10^{-4}$ & $\mathbf{2.35}$ $(2.13,2.62)$\\
+8 & $2{+}2{+}2{+}1{+}1$ & 160 & unmatched & 200 & $3.06\cdot10^{-4}$ / $8.62\cdot10^{-3}$ & $28.17$ $(25.05,32.07)$\\
+\bottomrule
+\end{tabular}
+\caption{Paired draws, variance averaged over all $3nL$ parameters, $\mathrm{ddof}=1$, bootstrap
+interval.  Sources: \texttt{results/exp2\_gradient\_variance.json},
+\texttt{results/n8/exp2\_gradient\_variance.json}.}
+\label{tab:exp2}
+\end{table}
+
+Three readings of Table~\ref{tab:exp2} and Figure~\ref{fig:scaling}.  (i) The advantage is real
+and statistically resolved in both settings --- every interval excludes~$1$.  (ii) The two
+settings differ by an order of magnitude at $n=8$ ($2.35$ against $28.17$); the unmatched number
+is dominated by the gate-count mechanism of Proposition~\ref{prop:budget}, so a paper must say
+which one it reports.  (iii) The matched ratio does \emph{not} grow over $n = 4,6,8$; three points
+in that range cannot distinguish polynomial from exponential scaling, and we make no asymptotic
+claim from them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\textwidth]{figs/fig_variance_scaling.pdf}
+\caption{Variance ratio with $95\%$ bootstrap intervals, matched versus unmatched noise budget.
+Matching the budget removes most of the reported effect, which is the difference between the two
+mechanisms of \S\ref{sec:noise}.}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Experiment 3: the advantage is eroded by noise, not caused by it}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rrrl}
+\toprule
+$p$ & $\var$ dense & $\var$ CMT & ratio (95\% CI)\\
+\midrule
+0.00 & $5.57\cdot10^{-3}$ & $2.59\cdot10^{-2}$ & 4.65 (4.27, 5.07)\\
+0.01 & $3.46\cdot10^{-3}$ & $1.55\cdot10^{-2}$ & 4.48 (4.11, 4.95)\\
+0.03 & $1.58\cdot10^{-3}$ & $6.79\cdot10^{-3}$ & 4.31 (3.97, 4.69)\\
+0.05 & $6.79\cdot10^{-4}$ & $2.59\cdot10^{-3}$ & 3.82 (3.49, 4.17)\\
+0.07 & $3.60\cdot10^{-4}$ & $1.12\cdot10^{-3}$ & 3.11 (2.87, 3.38)\\
+0.10 & $1.20\cdot10^{-4}$ & $3.07\cdot10^{-4}$ & 2.56 (2.40, 2.76)\\
+\bottomrule
+\end{tabular}
+\caption{$n=6$, topology $(0,1)(2,3)(4,5)$, matched budget, $300$ paired draws per level.
+Source: \texttt{results/exp3\_noise\_sweep.json}.}
+\label{tab:exp3}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_noise_sweep.pdf}
+\caption{Left: both variances decay with $p$.  Right: with matched budgets the ratio is
+\emph{monotonically decreasing} in $p$ and largest at $p=0$.}
+\label{fig:sweep}
+\end{figure}
+
+With the budget matched, the ratio decreases monotonically from $4.65$ at $p=0$ to $2.56$ at
+$p=0.10$ and no critical threshold appears.  Under this protocol the advantage is an ansatz
+(Lie-algebra) effect that noise \emph{erodes}; it should not be presented as noise-induced.  The
+archived sweep of the earlier draft is non-monotone in $p$ and has no error bars, so the ordering
+of its points is not resolvable; its own $p=0.10$ point gives a ratio below~$2$, not $35$
+(\texttt{CMT.Impl.archived\_ratio\_p010\_lt\_two}).
+
+\subsection{Experiment 4: a controlled training comparison}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrlll}
+\toprule
+method & edges & final test loss & test accuracy & epochs to loss $\le0.5$\\
+\midrule
+CMT-QNN & 2 & $0.8942 \pm 0.0048$ & $0.667 \pm 0.000$ & never\\
+HEA & 6 & $0.9004 \pm 0.0086$ & $0.667 \pm 0.000$ & never\\
+\bottomrule
+\end{tabular}
+\caption{$n=4$, $L=2$, $p=0.05$, Adam $\eta=0.05$, $30$ epochs, five seeds, official splits
+($60/60/60$ images), matched budget, shared initial parameters.  Source:
+\texttt{results/exp4\_training.json}.}
+\label{tab:exp4}
+\end{table}
+
+Both accuracies equal the majority-class rate of the test split and the loss difference is about
+one standard deviation.  Under a controlled protocol this configuration supports \emph{no}
+convergence or accuracy claim for either ansatz.  We report it because the earlier draft's
+convergence table was produced without a held-out split, with the topology fitted on the
+evaluation data, with one seed, and with a register size and optimizer different from those
+stated in its text.
+
+\subsection{Experiment 5: isolating the algebraic mechanism}
+\label{sec:exp5}
+
+Experiments 2--4 all contrast a sparse topology with the dense one, so cluster structure and gate
+count change together; matching the noise budget removes part of the confound but not all of it.
+The following design removes it entirely.  Fix $n$ and compare topologies with the \emph{same}
+number of edges --- hence the same depth, the same parameter count, the same CZ count and, by
+\eqref{eq:channels}, exactly the same number of depolarizing channels
+(\texttt{CMT.NoiseBudget.channels\_eq\_of\_card\_eq}).  The only difference is which pairs are
+entangled, i.e.\ the cluster structure, i.e.\ the exact DLA dimension.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrl}
+\toprule
+topology & clusters & $\dime\mathfrak{g}$ & $\var$ & ratio to path (95\% CI)\\
+\midrule
+\multicolumn{5}{l}{\emph{$n=6$, $|E|=3$, $12$ channels/layer, $L=2$, 400 paired draws}}\\
+matching $(0,1)(2,3)(4,5)$ & $2{+}2{+}2$ & 45 & $1.22\cdot10^{-2}$ & 1.395 (1.372, 1.421)\\
+mixed $(0,1)(1,2)(3,4)$ & $3{+}2{+}1$ & 81 & $8.76\cdot10^{-3}$ & 1.000 (1.000, 1.000)\\
+path $(0,1)(1,2)(2,3)$ & $4{+}1{+}1$ & 261 & $8.76\cdot10^{-3}$ & 1 (reference)\\
+star $(0,1)(0,2)(0,3)$ & $4{+}1{+}1$ & 261 & $2.07\cdot10^{-3}$ & 0.237 (0.223, 0.249)\\
+\midrule
+\multicolumn{5}{l}{\emph{$n=6$, $|E|=3$, $L=4$, 300 paired draws}}\\
+matching & $2{+}2{+}2$ & 45 & $5.98\cdot10^{-3}$ & 3.108 (2.922, 3.306)\\
+mixed & $3{+}2{+}1$ & 81 & $2.64\cdot10^{-3}$ & 1.371 (1.317, 1.429)\\
+path & $4{+}1{+}1$ & 261 & $1.93\cdot10^{-3}$ & 1 (reference)\\
+star & $4{+}1{+}1$ & 261 & $3.45\cdot10^{-4}$ & 0.179 (0.167, 0.192)\\
+\midrule
+\multicolumn{5}{l}{\emph{$n=8$, $|E|=4$, $16$ channels/layer, $L=2$, 150 paired draws}}\\
+matching $(0,1)(2,3)(4,5)(6,7)$ & $2{+}2{+}2{+}2$ & 60 & $8.79\cdot10^{-3}$ & 1.393 (1.355, 1.434)\\
+mixed $(0,1)(1,2)(3,4)(5,6)$ & $3{+}2{+}2{+}1$ & 96 & $6.31\cdot10^{-3}$ & 1.000 (1.000, 1.000)\\
+path $(0,1)(1,2)(2,3)(3,4)$ & $5{+}1{+}1{+}1$ & 1032 & $6.31\cdot10^{-3}$ & 1 (reference)\\
+star $(0,1)(0,2)(0,3)(0,4)$ & $5{+}1{+}1{+}1$ & 1032 & $8.66\cdot10^{-4}$ & 0.137 (0.123, 0.152)\\
+\bottomrule
+\end{tabular}
+\caption{Iso-resource comparison: identical $n$, $|E|$, depth, parameter count and noise budget;
+only the cluster structure differs.  $\dime\mathfrak{g}$ is the exact Pauli-string Lie closure.
+Source: \texttt{results/exp5\_isoresource\_n6\_L2.json},
+\texttt{results/exp5\_isoresource\_n6\_L4.json},
+\texttt{results/exp5\_isoresource\_n8\_L2.json}.}
+\label{tab:exp5}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figs/fig_isoresource.pdf}
+\caption{Gradient variance against the exact DLA dimension at fixed resources.  Dashed lines are
+$\propto 1/\dime\mathfrak{g}$ anchored at the smallest-dimension point.  The trend follows the
+prediction; the two points at $\dime\mathfrak{g}=261$ show that the dimension alone does not fix
+the value.}
+\label{fig:iso}
+\end{figure}
+
+Three findings.
+
+\begin{enumerate}
+\item \textbf{At equal resources, smaller algebra means larger gradients.}  In all three blocks
+of Table~\ref{tab:exp5} the smallest algebra (the perfect matching) has the largest variance, with
+intervals excluding one: $1.40\times$ the path at $n=6$, $L=2$; $3.11\times$ at $n=6$, $L=4$;
+$1.39\times$ at $n=8$, $L=2$.  At $n=6$, $L=4$ the log-log slope of variance against dimension is
+$-1.11$, close to the $1/\dime\mathfrak{g}$ scaling that Theorem~\ref{thm:variance} predicts.
+This is the first measurement in this project that supports the algebraic mechanism with the gate
+count, the depth and the noise budget all held fixed.  At $L=2$ the slopes are shallower ($-0.60$
+at $n=6$, $-0.45$ at $n=8$), consistent with the next item.
+\item \textbf{The dimension is not sufficient.}  The path and the star have the same DLA and
+identical resources, yet their variances differ by $4.2\times$ ($n=6$, $L=2$), $5.6\times$ ($n=6$,
+$L=4$) and $7.3\times$ ($n=8$, $L=2$).  This does not contradict Theorem~\ref{thm:variance} ---
+the projections $C_{j}$ depend on the observable, and $\langle Z_{0}\rangle$ sits at the hub of the
+star and at an end of the path --- but it does mean that a design rule of the form ``minimize
+$\dime\mathfrak{g}$'' is incomplete without the observable.
+\item \textbf{Locality can hide the algebra entirely.}  At $L=2$, path and mixed give
+\emph{numerically identical} gradients (ratio $1.000$ with a degenerate interval) at both $n=6$ and
+$n=8$, even though their algebras differ by a factor of $3$ and of $11$ respectively: the edges in
+which they differ lie outside the causal cone of $Z_{0}$ at that depth.  Any DLA-based design
+argument is therefore depth-conditional --- the algebra can only matter once the circuit is deep
+enough for the light cone of the observable to cover the clusters --- and this is the reason the
+$L=2$ slopes above are shallower than the $L=4$ one.
+\end{enumerate}
+
+\subsection{Experiment 6: does the effect scale, and which predictor is right?}
+\label{sec:exp6}
+
+Experiment~5 is a single design point.  This experiment turns it into a family and asks two
+questions at once: whether the iso-resource separation \emph{grows} with the qubit number, and
+whether the global algebra dimension or the cone dimension of \S\ref{sec:cone} is the better
+predictor of the measured gradient.
+
+\paragraph{Design.}
+Five topologies at each configuration --- \emph{matching} (disjoint pairs), \emph{mixed},
+\emph{path}, \emph{star} (hub at qubit $0$) and \emph{far\_path} (a chain placed at the far end of
+the register, away from the observable) --- all with the \emph{same} qubit number, edge count,
+depth and parameter count.  The sweep covers $n \in \{4,6,8,10,12,14\}$,
+$L \in \{2,4,6\}$, observables $Z_{0}$ and $Z_{n-1}$, and edge counts $|E| \in \{n/2,\,n-1\}$:
+$72$ configurations, $200$ paired parameter draws each, all $3nL$ per-parameter variances
+recorded with $\mathrm{ddof}=1$.  Simulation is noiseless statevector with reverse-mode
+differentiation, which is what makes $n=14$ affordable; a separate block below reintroduces
+noise.  Both predictors are computed exactly, as $\sum_{c}(4^{|c|}-1)$ over the connected
+components of the whole graph and of the sub-topology induced on $\mathcal{B}_{L}(A)$.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+topology & \multicolumn{2}{c}{$n=8$, $L=4$, $|E|=4$} & & \multicolumn{2}{c}{$n=14$, $L=4$, $|E|=7$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+ & $\dime\mathfrak{c}$ & $\var$ & & $\dime\mathfrak{c}$ & $\var$\\
+\midrule
+\multicolumn{6}{l}{\emph{observable $Z_{0}$; global $\dime\mathfrak{g}$ is $1032/60/96/1032/1032$ resp.\ $65553/105/141/65553/65553$}}\\
+far\_path & 3 & $2.66\cdot10^{-2}$ & & 3 & $1.54\cdot10^{-2}$\\
+matching & 15 & $2.21\cdot10^{-2}$ & & 15 & $1.28\cdot10^{-2}$\\
+mixed & 63 & $1.60\cdot10^{-2}$ & & 63 & $9.08\cdot10^{-3}$\\
+path & 1023 & $1.07\cdot10^{-2}$ & & 1023 & $6.00\cdot10^{-3}$\\
+star & 1023 & $7.05\cdot10^{-3}$ & & 65535 & $7.40\cdot10^{-4}$\\
+\midrule
+\multicolumn{6}{l}{\emph{observable $Z_{n-1}$}}\\
+path & 3 & $2.57\cdot10^{-2}$ & & 3 & $1.42\cdot10^{-2}$\\
+star & 3 & $2.57\cdot10^{-2}$ & & 3 & $1.42\cdot10^{-2}$\\
+mixed & 3 & $2.57\cdot10^{-2}$ & & 3 & $1.42\cdot10^{-2}$\\
+matching & 15 & $2.34\cdot10^{-2}$ & & 15 & $1.28\cdot10^{-2}$\\
+far\_path & 1023 & $1.07\cdot10^{-2}$ & & 1023 & $5.96\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Two of the $72$ configurations of Experiment~6, sorted by the cone dimension
+$\dime\mathfrak{c}$ of Theorem~\ref{thm:coneblock}.  The measured variance is monotone in it in
+every row, including the rows where the \emph{global} dimension is constant ($1032$, resp.\
+$65553$) across topologies with variances differing by $3.8\times$, resp.\ $21\times$.  Moving the
+observable to the far end of the register reverses the ordering of the topologies exactly as the
+cone predicts.  Source: \texttt{results/exp6/}, summary \texttt{results/exp6\_summary.json}.}
+\label{tab:exp6a}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figs/fig_cone_predictor.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figs/fig_scaling_ratio.pdf}
+\caption{Left: measured gradient variance against the two candidate predictors over all $72$
+configurations.  Right: the iso-resource matching/star variance ratio against the qubit number,
+for the local observable $Z_{0}$ and for $Z_{n-1}$.}
+\label{fig:exp6}
+\end{figure}
+
+\paragraph{Finding 1: the cone predictor orders the topologies perfectly; the global one does
+not.}
+Across all within-configuration pairs, the cone dimension orders the measured variances
+correctly in $316/316$ non-tied comparisons ($100\%$), with $89$ of its $110$ ties also matching
+an exact tie in the data.  The global dimension is correct in $123/222$ ($55.4\%$) --- no better
+than chance --- and produces $204$ ties, most of them spurious.  This is the quantitative version
+of the second and third findings of Experiment~5, and it is what Theorem~\ref{thm:coneblock}
+predicts.
+
+\paragraph{Finding 2: the ordering is right, the rate is not.}
+We report this against ourselves.  Regressing $\log \var$ on $\log\dime\mathfrak{c}$ with a
+per-configuration intercept gives a slope of $-0.194$ ($R^{2}=0.69$; $-0.187$ over all $9033$
+individual parameters), against $-0.096$ ($R^{2}=0.13$) for the global dimension.  The cone
+predictor is far better, but a slope of $-0.19$ is not the $-1$ that a literal reading of
+$\var \sim C_{\min}/\dime\mathfrak{g}$ would give.  At these depths the circuits are nowhere near
+a $2$-design on the cone algebra, so the hypothesis under which
+Theorems~\ref{thm:variance}, \ref{thm:cone-var} and \ref{thm:coneblock} are stated does not hold;
+the bounds remain valid (they are lower bounds) but they are far from tight, and we do not claim
+the rate.  What the data support is the \emph{ordering}, i.e.\ the design rule, not the exponent.
+
+\paragraph{Finding 3: parameters outside the cone have exactly zero gradient variance.}
+The largest per-parameter variance recorded for a parameter acting on a qubit outside
+$\mathcal{B}_{L}(A)$, over all $9033$ parameters of the sweep, is $3.2\cdot10^{-29}$ --- machine
+zero.  This is Theorem~\ref{thm:depthcond} and Lemma~\ref{lem:ecc} measured directly.
+
+\paragraph{Finding 4: with a local observable the separation grows with $n$.}
+The iso-resource matching/star variance ratio for $Z_{0}$ at $L=4$ is
+$1.34,\,2.13,\,3.14,\,5.93,\,9.20,\,17.31$ at $n=4,6,8,10,12,14$: a clean exponential in the
+qubit number, $\times 1.66$ per two qubits (log-linear fit; $\times1.64$ at $L=6$, $\times1.27$ at
+$L=2$, the shallow case being cone-limited as Lemma~\ref{lem:ecc} requires).  This is the
+asymptotic behaviour that the matched-budget experiment of \S\ref{sec:exp2} could not show over
+$n=4,6,8$, and it is obtained at strictly equal resources, so it is not a gate-count effect.
+
+\paragraph{Finding 5: the growth disappears exactly where the theory says it should.}
+Repeating the same measurement with the observable at the other end of the register gives a flat
+ratio, $\times1.01$ per two qubits and $\approx 0.9$ throughout.  The reason is visible in
+Table~\ref{tab:exp6a}: for $Z_{n-1}$ the cone dimensions of the two topologies are $15$ and $3$
+at every $n$, so the cone bound predicts no growth --- while the global dimensions are the same
+$65553$ and $105$ as before and would predict the same growth as for $Z_{0}$.  A predictor that
+is right about the growth and also right about its absence is doing more than curve-fitting.
+
+\paragraph{Under noise.}
+Twelve further runs at $n=6,8$, $L=4$, with depolarizing and with amplitude-damping channels at
+$p \in \{0.02, 0.05\}$ on the density-matrix simulator, repeat the comparison.  The cone predictor
+is $100\%$ concordant and monotone in every one of the twelve; the global predictor averages
+$0.714$.  The mechanism therefore survives the noise model, and is not specific to depolarizing
+noise.
+
+\subsection{Experiment 7: something that learns, and the price of the guarantee}
+\label{sec:exp7}
+
+Experiment~4 is uninformative: at four qubits, two layers, sixty images and a density-matrix
+simulation, both ansätze sit at the majority-class rate.  The cause is not the ansatz --- logistic
+regression on the same four mean-pooled features is also at the majority rate --- but the feature
+map.  This experiment removes every one of those limitations and, in the same sweep, measures the
+expressivity cost of the cluster constraint that Proposition~\ref{prop:price} and
+Theorem~\ref{thm:cutbudget} describe qualitatively.
+
+\paragraph{Design.}
+Eight qubits, four layers, the full official splits, angle encoding of the $8$
+mean-pooled features, readout $\sum_{j} w_{j}\langle Z_{j}\rangle + c$ with $w,c$ trained jointly
+with the circuit, Adam for $150$ epochs with early stopping on the validation split, three seeds,
+statevector simulation with parameter broadcasting over the batch.  The topology family is the
+cluster-budget family: $b=1$ (no entangling gates at all), the data-derived capacitated topologies
+at $b=2$ and $b=4$ (fitted on the training split only), each of those plus one bridge edge per
+cluster boundary (the cut relaxation of Theorem~\ref{thm:cutbudget}), and the complete graph.
+Gradient variance is measured on the same circuits with $150$ draws over all parameters.  Two
+datasets are used, so that no conclusion rests on one task: BreastMNIST as before, and
+PneumoniaMNIST (a $1500/600/600$ subsample of the official splits), whose majority rate of $0.627$
+leaves much more room above the trivial classifier.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrlrrrl}
+\toprule
+topology & $|E|$ & clusters & $\dime\mathfrak{g}$ & $\dime\mathfrak{c}$ & $\var$ & test acc.\\
+\midrule
+$b=1$ (product) & 0 & $1^{8}$ & 24 & 3 & $2.73\cdot10^{-2}$ & $0.774 \pm 0.010$\\
+$b=2$ (data-derived) & 4 & $2{+}2{+}2{+}2$ & 60 & 15 & $2.25\cdot10^{-2}$ & $0.767 \pm 0.010$\\
+$b=4$ (data-derived) & 7 & $3{+}3{+}2$ & 141 & 63 & $1.76\cdot10^{-2}$ & $0.774 \pm 0.004$\\
+$b=2$ + bridges & 7 & $8$ & 65535 & 65535 & $4.34\cdot10^{-3}$ & $0.774 \pm 0.010$\\
+$b=4$ + bridges & 9 & $8$ & 65535 & 65535 & $3.11\cdot10^{-3}$ & $\mathbf{0.778 \pm 0.004}$\\
+dense (HEA) & 28 & $8$ & 65535 & 65535 & $1.92\cdot10^{-3}$ & $0.761 \pm 0.007$\\
+\midrule
+\multicolumn{7}{l}{\emph{majority class $0.731$; logistic regression on the same features $0.737$}}\\
+\midrule
+\multicolumn{7}{l}{\emph{PneumoniaMNIST, $1500/600/600$}}\\
+$b=1$ (product) & 0 & $1^{8}$ & 24 & 3 & $2.73\cdot10^{-2}$ & $0.833 \pm 0.004$\\
+$b=2$ (data-derived) & 4 & $2{+}2{+}2{+}2$ & 60 & 15 & $2.32\cdot10^{-2}$ & $0.861 \pm 0.005$\\
+$b=4$ (data-derived) & 12 & $4{+}4$ & 510 & 255 & $1.17\cdot10^{-2}$ & $\mathbf{0.862 \pm 0.008}$\\
+$b=2$ + bridges & 7 & $8$ & 65535 & 65535 & $4.16\cdot10^{-3}$ & $0.861 \pm 0.003$\\
+$b=4$ + bridges & 13 & $8$ & 65535 & 65535 & $2.16\cdot10^{-3}$ & $0.858 \pm 0.003$\\
+dense (HEA) & 28 & $8$ & 65535 & 65535 & $1.92\cdot10^{-3}$ & $0.861 \pm 0.011$\\
+\multicolumn{7}{l}{\emph{majority class $0.627$; logistic regression on the same features $0.645$}}\\
+\bottomrule
+\end{tabular}
+\caption{Experiment 7 at $n=8$, $L=4$, three seeds, on two datasets (upper block BreastMNIST,
+lower block PneumoniaMNIST).  Every model beats the majority-class rate and the logistic
+baseline; the gradient variance falls monotonically with the cone dimension (Spearman $-1.00$ on
+both) and spans a factor of $14$, while the accuracy spans $1.7$, resp.\ $2.8$, points.  Source:
+\texttt{results/exp7/}, summary \texttt{results/exp7\_summary.json}.}
+\label{tab:exp7}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig_capacity_tradeoff.pdf}
+\caption{Trainability against task performance across the cluster-budget family.  The horizontal
+lines are the majority-class rate and logistic regression on the same features.}
+\label{fig:exp7}
+\end{figure}
+
+\paragraph{Finding 1: it learns.}
+All twelve configurations exceed both the majority rate and logistic regression on the same
+features: by $2.4$--$4.1$ points on BreastMNIST, and by $19$--$22$ points on PneumoniaMNIST.  The
+null result of Experiment~4 was a property of the four-feature encoding, not of the method, and we
+say so rather than leaving that experiment as evidence for anything.
+
+\paragraph{Finding 2: the entangling layer earns its place, and a two-qubit cluster budget already
+captures it.}
+On PneumoniaMNIST the product ansatz $b=1$, which has no entangling gates at all, reaches $0.833$
+while every entangled topology reaches $0.858$--$0.862$: the entangling layer is worth about $2.8$
+points.  The smallest admissible budget, $b=2$, captures all of it --- it matches the complete
+graph to within one standard deviation --- while keeping a proved cluster bound and a gradient
+variance $12\times$ that of the dense ansatz.  This is the first configuration in this line of
+work where a clustered ansatz is shown to buy trainability without giving up task performance
+relative to a dense one.
+
+\paragraph{Finding 3: beyond that, the cluster constraint costs nothing measurable in accuracy.}
+The accuracy spread across the whole entangled family --- from clusters of two to the complete
+graph --- is $0.4$ points on PneumoniaMNIST and $1.1$ on BreastMNIST, smaller than the
+seed-to-seed spread on some rows; on BreastMNIST the \emph{densest} model is the worst of the six.
+Meanwhile the gradient variance spans a factor of $14$.  On these tasks the trade-off of
+Proposition~\ref{prop:price} is therefore very cheap; we do not claim it is cheap in general, and
+the honest reading is that these tasks do not need long-range correlations, not that expressivity
+is free.
+
+\paragraph{Finding 4: the cut relaxation is a real intermediate point empirically, though not
+algebraically.}
+Adding $K-1$ bridge edges destroys the global bound completely --- $\dime\mathfrak{g}$ jumps from
+$60$ to $4^{8}-1$, which is Theorem~\ref{thm:cutbudget} --- yet the measured variance of the
+bridged topologies is still $1.6$--$2.3\times$ that of the dense ansatz at four layers, at a
+quarter of its gate count.  What the bridged circuits lose relative to the clustered ones is
+large (a factor of $5$) and buys no accuracy, so a cut budget is not a free lunch; the practical conclusion is
+that the useful knob is the cluster budget and that the cut relaxation should be used only when
+the bridges can be kept outside the causal cone of the measured observable, which is exactly the
+condition of Theorem~\ref{thm:depthcond}.
+
+\section{What is established, and what is not}
+\label{sec:limits}
+
+\paragraph{Established (proved).}
+The cluster criterion and its sharpness (\S\ref{sec:cluster}); the failure of the degree criterion
+and the unconditional connectivity theorem (\S\ref{sec:whyfails}); the guarantees of the extractor
+(\S\ref{sec:extractor}); the explicit variance and shot bounds under the stated hypotheses
+(\S\ref{sec:trainability}); the observable-aware cone bound, its common refinement with the
+cluster bound, the depth-only chain guarantee, the guarantee uniform in $n$ and $L$ for strictly
+clustered topologies (Corollary~\ref{cor:clustercone}), the depth-conditionality theorem and the
+exact vanishing of off-cone gradients (\S\ref{sec:cone}); that a cut-size relaxation of the cluster budget restores the full algebra
+(Theorem~\ref{thm:cutbudget}); the impossibility of noise immunity together with the depth gain
+and the unbounded bound ratio (\S\ref{sec:noise}); the estimator statistics and the noise-budget
+arithmetic (\S\ref{sec:protocol}).
+
+\paragraph{Established (measured).}
+A capacity-constrained data-derived topology admits a provable algebra reduction where percentile
+thresholding does not (Table~\ref{tab:exp1}); with matched budgets the variance ratio is
+$2.35$--$3.74$ at $n=4,6,8$ with intervals excluding one (Table~\ref{tab:exp2}); the ratio
+decreases with $p$ (Table~\ref{tab:exp3}); at strictly equal resources the cone dimension orders
+the measured variance in $316/316$ comparisons over $72$ configurations up to $n=14$ and $L=6$,
+and under two noise models, where the global dimension is at chance (\S\ref{sec:exp6});
+out-of-cone parameters have machine-zero gradient variance, as Theorem~\ref{thm:offcone}
+predicts exactly; the iso-resource separation with a
+local observable grows by $1.66\times$ per two qubits over $n=4$--$14$ and is flat for a distant
+observable, both as the cone bound predicts; at $n=8$, $L=4$, on BreastMNIST and on
+PneumoniaMNIST, every member of the cluster-budget family beats the majority rate and a logistic
+baseline, and on PneumoniaMNIST a two-qubit cluster budget matches the complete graph in accuracy
+while keeping $12\times$ its gradient variance (Table~\ref{tab:exp7}).
+
+\paragraph{Not established.}
+The $1/\dime$ \emph{rate}: the measured within-configuration log-log slope is $-0.19$, not $-1$,
+and the $2$-design hypothesis under which the variance theorems are stated does not hold at these
+depths.  Any \emph{accuracy} advantage of a clustered topology over a dense one: what
+Experiment~7 establishes is that the clustered ansatz \emph{matches} the dense one while being
+better conditioned, and that entangling at all beats not entangling; the differences among the
+entangled topologies are within the seed spread.  Any general statement about the expressivity
+cost: on these two tasks it is not measurable beyond the product/entangled gap, which is a fact
+about the tasks.
+Any statement about hardware: all results are simulations, with uniform depolarizing or
+amplitude-damping noise, no device calibration.  Scaling beyond $n=14$ for gradients and $n=16$
+for topology extraction.  Two datasets and two noise models are not many.
+
+\paragraph{Cost of the method.}
+By Proposition~\ref{prop:price}, a clustered circuit cannot represent correlations between
+clusters.  The capacity $b$ is therefore a genuine trade-off parameter --- trainability against
+expressivity --- and not a free improvement.  Theorem~\ref{thm:cutbudget} settles the obvious
+repair negatively at the level of the global algebra: a cut budget of one bridge edge per cluster
+boundary already gives back the full $4^{n}-1$.  What survives such a relaxation is the
+observable-aware bound, provided the bridges stay outside the causal cone
+(Theorem~\ref{thm:depthcond}), and Experiment~7 measures what that is worth in practice: bridged
+topologies keep $1.6$--$2.3\times$ the dense gradient variance at a quarter of the gate count, but
+lose a factor of five relative to the strictly clustered ones.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+The repository accompanying this paper contains:
+
+\sloppy
+\begin{itemize}
+\item \texttt{RequestProject/*.lean} --- the Lean~4 / Mathlib development.  It builds with
+\texttt{lake build}, contains no \texttt{sorry}, and uses only the standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).  Appendix~\ref{app:index}
+maps every theorem of this paper to its declaration.
+\item \texttt{pennylane\_cmt/} --- the experiment pipeline: \texttt{topology.py} (centred
+correlation, capacity-constrained extraction), \texttt{dla.py} (exact Lie closure),
+\texttt{cone.py} (balls, causal cones and the exact cone dimension of \S\ref{sec:cone}),
+\texttt{ansatz.py} (circuit and matched noise budget), \texttt{stats.py} (unbiased, paired,
+bootstrapped estimators), \texttt{data.py} (official splits of the two binary MedMNIST tasks),
+\texttt{experiments.py} and \texttt{isoresource.py} (Experiments 1--5), \texttt{scaling.py} and
+\texttt{run\_scaling.py} (Experiment 6), \texttt{learning.py} and \texttt{run\_learning.py}
+(Experiment 7), \texttt{analyze\_scaling.py} and \texttt{analyze\_learning.py} (the summaries
+quoted above), \texttt{run\_all.py} (CLI), \texttt{make\_figures.py}, and \texttt{self\_test.py},
+which reproduces the proved statements numerically.
+\item \texttt{verification/check\_cone\_theory.py} --- dependency-free combinatorial checks of
+the cone statements of \S\ref{sec:cone} (cluster confinement, the bound uniform in $n$ and $L$,
+the degeneration on a bridged topology, and the invisibility of far edges); it needs no numpy,
+no PennyLane and no data.
+\item \texttt{results/} --- the JSON behind every table, and the console log of the reference run.
+\end{itemize}
+
+\begin{verbatim}
+pip install pennylane medmnist scikit-image matplotlib
+python -m pennylane_cmt.self_test
+python -m pennylane_cmt.run_all --exp 1 --topology-qubits 16
+python -m pennylane_cmt.run_all --exp 2 --qubits 4 6 --samples 500 \
+       --unmatched-noise
+python -m pennylane_cmt.run_all --exp 3 --qubits 6 --samples 300
+python -m pennylane_cmt.run_all --exp 4 --qubits 4 --epochs 30 --seeds 5
+python -m pennylane_cmt.run_all --exp 5 --qubits 6 --layers 2 --samples 400
+python -m pennylane_cmt.run_all --exp 5 --qubits 6 --layers 4 --samples 300
+python -m pennylane_cmt.run_all --exp 5 --qubits 8 --layers 2 --samples 150
+python -m pennylane_cmt.run_scaling --out results/exp6 --samples 200
+python -m pennylane_cmt.analyze_scaling
+python -m pennylane_cmt.run_learning --out results/exp7 --qubits 8 \
+       --layers 4 --epochs 150 --jobs 6
+python -m pennylane_cmt.analyze_learning
+python -m pennylane_cmt.make_figures
+\end{verbatim}
+
+\section{Conclusion}
+
+The engineering idea of CMT-QNN --- let the data choose the entangling pairs --- is worth keeping,
+but the theory that was attached to it in the earlier draft does not hold, and the experiments
+that supported it measured a different mechanism than the one claimed.  What survives, and what
+this paper offers, is narrower and firmer: an exact criterion (cluster size, not degree) with a
+matching construction, explicit constants where there were asymptotics, a noise statement that is
+a quantified delay rather than an immunity, a measurement protocol whose properties are proved,
+and an experiment that isolates the algebraic mechanism and finds it.
+
+The caveat that experiment raised --- two topologies with the same algebra behaving differently ---
+turned out to be the most productive part of the work, because it is a defect of the bound and
+not of the mechanism.  Confining the algebra to the causal cone of the observable, and counting
+the clusters inside that cone, gives a bound that is finite when the global one is vacuous, that
+is uniform in the qubit number on the chain, and that predicts both the presence and the absence
+of the iso-resource separation over seventy-two configurations up to fourteen qubits, where the
+global dimension is at chance.  The corresponding design rule is not ``make the algebra small''
+but ``make the cone of what you measure decompose'', and it is testable: parameters outside the
+cone have exactly zero gradient variance.  We regard the negative results as part of the
+contribution: knowing that $80\%$ sparsity, a bounded degree, an unmatched gate count, or a small
+cut budget prove nothing --- and that the observed decay with dimension is far slower than the
+$2$-design heuristic suggests --- is what makes the remaining claims usable.
+
+\appendix
+
+\section{Index of formal statements}
+\label{app:index}
+
+Every entry compiles in Lean~4 with Mathlib, with no \texttt{sorry}.  The prefix \texttt{CMT.} is
+omitted where the namespace is given in the file column.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Paper & Lean declaration & File \\
+\midrule
+Def.~\ref{def:dla} & \texttt{cmtGenerators}, \texttt{cmtDLA} & \texttt{DLA.lean} \\
+Def.~\ref{def:backconn} & \texttt{BackwardConnected} & \texttt{Reach.lean} \\
+Thm.~\ref{thm:chain} & \texttt{pathE\_degree\_le\_two}, \texttt{finrank\_cmtDLA\_path\_ge} & \texttt{Reach.lean}, \texttt{DLA.lean} \\
+Thm.~\ref{thm:connected} & \texttt{Conn.finrank\_cmtDLA\_ge\_of\_connected}, \texttt{Conn.chainBuilt\_univ\_of\_connected}, \texttt{finrank\_cmtDLA\_complete\_ge} & \texttt{Connectivity.lean}, \texttt{DLA.lean} \\
+Thm.~\ref{thm:component} & \texttt{Conn.ChainBuilt}, \texttt{Conn.reach\_of\_chainBuilt}, \texttt{Conn.finrank\_cmtDLA\_ge\_of\_chainBuilt} & \texttt{Connectivity.lean} \\
+Cor.~\ref{cor:nopoly} & \texttt{dim\_not\_polynomially\_bounded} & \texttt{DLA.lean} \\
+Thm.~\ref{thm:blocksize} & \texttt{finrank\_cmtDLA\_le\_of\_block\_size} & \texttt{Corrected.lean} \\
+Thm.~\ref{thm:blockcount} & \texttt{finrank\_cmtDLA\_le\_sum\_blocks}, \texttt{finrank\_cmtDLA\_le\_of\_block\_count} & \texttt{BlockCount.lean} \\
+Thm.~\ref{thm:dichotomy} & \texttt{finrank\_cmtDLA\_cluster\_self\_ge}, \texttt{dla\_cluster\_dichotomy} & \texttt{Corrected.lean} \\
+Prop.~\ref{prop:price} & \texttt{finrank\_cmtDLA\_edgeless\_le} & \texttt{Blocks.lean} \\
+Thm.~\ref{thm:cutbudget} & \texttt{Conn.clusterBridgeE}, \texttt{Conn.clusterBridge\_backwardConnected}, \texttt{Conn.cut\_edges\_restore\_full\_algebra} & \texttt{Connectivity.lean} \\
+Obs.\ (\S\ref{sec:cluster}) & \texttt{Impl.cmtEdges\_eight}, \texttt{Impl.finrank\_cmtDLA\_impl\_ge}, \texttt{Impl.impl\_block\_size\_ge}, \texttt{Impl.finrank\_cmtDLA\_impl\_eight\_le} & \texttt{Implementation.lean}, \texttt{BlockCount.lean} \\
+Prop.~\ref{prop:centring} & \texttt{Corr.cov\_eq\_cooc\_sub\_mean\_mul} & \texttt{Correlation.lean} \\
+Prop.~\ref{prop:ranking} & \texttt{Corr.cooc\_ranking\_differs\_from\_cov} & \texttt{Correlation.lean} \\
+Prop.~\ref{prop:affine} & \texttt{Corr.cov\_affine}, \texttt{Corr.threshold\_scale\_invariant} & \texttt{Correlation.lean} \\
+Prop.~\ref{prop:rankone} & \texttt{Impl.cooc\_sigmoid\_sub\_rankOne\_abs\_le}, \texttt{Impl.finrank\_cmtDLA\_cooc\_ge} & \texttt{Cooccurrence.lean} \\
+Thm.~\ref{thm:extractor} & \texttt{Cluster.cluster\_sizeLe}, \texttt{Cluster.finrank\_cmtDLA\_accepted\_le}, \texttt{Cluster.finrank\_cmtDLA\_accepted\_le\_count}, \texttt{Cluster.accepted\_of\_step} & \texttt{Clustering.lean} \\
+Prop.~\ref{prop:worked} & \texttt{Corr.blockE\_edges}, \texttt{Corr.finrank\_cmtDLA\_blockData\_le}, \texttt{Cluster.accepted\_example} & \texttt{Correlation.lean}, \texttt{Clustering.lean} \\
+Lem.~\ref{lem:nonneg} & \texttt{variance\_sum\_lower\_bound}, \texttt{variance\_sum\_needs\_nonneg} & \texttt{Sampling.lean} \\
+Thm.~\ref{thm:variance} & \texttt{gradient\_variance\_poly\_lower\_bound}, \texttt{Cluster.gradient\_variance\_lower\_bound\_accepted} & \texttt{Corrected.lean}, \texttt{Clustering.lean} \\
+Thm.~\ref{thm:shots} & \texttt{shots\_le\_of\_variance\_lower\_bound}, \texttt{shots\_poly\_of\_block\_topology} & \texttt{Corrected.lean} \\
+Rem.\ (\S\ref{sec:trainability}) & \texttt{shots\_bound\_monotone\_in\_variance}, \texttt{shots\_poly\_of\_gradient\_lower\_bound} & \texttt{Sampling.lean} \\
+Def.~\ref{def:cone} & \texttt{Cone.SuppIn}, \texttt{Cone.Adj}, \texttt{Cone.ball}, \texttt{Cone.ConeReach} & \texttt{Cone.lean} \\
+Thm.~\ref{thm:cone-conf} & \texttt{Cone.suppIn\_of\_coneReach} & \texttt{Cone.lean} \\
+Thm.~\ref{thm:cone-dim} & \texttt{Cone.coneSpan}, \texttt{Cone.coneSpan\_lie\_mem}, \texttt{Cone.W\_mem\_coneSpan\_of\_coneReach}, \texttt{Cone.finrank\_coneSpan\_le} & \texttt{Cone.lean} \\
+Thm.~\ref{thm:cone-var} & \texttt{Cone.gradient\_variance\_cone\_lower\_bound} & \texttt{Cone.lean} \\
+Cor.~\ref{cor:pathdepth} & \texttt{Cone.path\_ball\_subset}, \texttt{Cone.path\_card\_ball\_le}, \texttt{Cone.path\_variance\_lower\_bound\_depth\_only} & \texttt{Cone.lean} \\
+Prop.~\ref{prop:starcone} & \texttt{Cone.starE}, \texttt{Cone.star\_ball\_one\_eq\_univ} & \texttt{Cone.lean} \\
+Thm.~\ref{thm:coneblock} & \texttt{Cone.ConeBlock}, \texttt{Cone.coneBlockSpan\_lie\_mem}, \texttt{Cone.coneBlock\_of\_coneReach}, \texttt{Cone.finrank\_coneBlockSpan\_le}, \texttt{Cone.gradient\_variance\_coneBlock\_lower\_bound} & \texttt{ConeBlocks.lean} \\
+Cor.~\ref{cor:clustercone} & \texttt{Cone.ball\_subset\_cluster}, \texttt{Cone.card\_ball\_le\_of\_cluster}, \texttt{Cone.gradient\_variance\_cluster\_uniform}, \texttt{Cone.shots\_const\_of\_cluster\_cone}, \texttt{Cone.ball\_eq\_univ\_of\_connected}, \texttt{Cone.card\_ball\_eq\_of\_connected} & \texttt{ClusterCone.lean} \\
+Thm.~\ref{thm:depthcond} & \texttt{Cone.ball\_congr\_of\_agree}, \texttt{Cone.coneReach\_congr\_of\_agree}, \texttt{Cone.cone\_bound\_robust\_to\_far\_edges} & \texttt{Cone.lean} \\
+Lem.~\ref{lem:ecc} & \texttt{Cone.card\_ball\_ge\_of\_growing}, \texttt{Cone.ball\_eq\_of\_stable}, \texttt{Cone.exists\_stable\_radius}, \texttt{Cone.ball\_eq\_of\_ge\_stable} & \texttt{Cone.lean} \\
+Thm.~\ref{thm:offcone} & \texttt{Cone.W\_mul\_comm\_of\_disjoint}, \texttt{Cone.lie\_smul\_W\_coneSpan\_eq\_zero}, \texttt{Cone.heisGrad}, \texttt{Cone.heisGrad\_eq\_zero\_of\_suppOff}, \texttt{Cone.heisGrad\_eq\_zero\_of\_coneReach}, \texttt{Cone.sampleVar\_heisGrad\_eq\_zero}, \texttt{Cone.lie\_W\_ne\_zero\_of\_symp\_one} & \texttt{OutOfCone.lean} \\
+Thm.~\ref{thm:noexp} & \texttt{contraction\_bound\_exponential}, \texttt{contraction\_bound\_ratio} & \texttt{Noise.lean} \\
+Thm.~\ref{thm:depthgain} & \texttt{contraction\_depth\_gain} & \texttt{Corrected.lean} \\
+Thm.~\ref{thm:ratiounbounded} & \texttt{contraction\_ratio\_unbounded} & \texttt{Corrected.lean} \\
+Prop.~\ref{prop:budget} & \texttt{NoiseBudget.channels\_eight}, \texttt{survival\_factor\_split}, \texttt{padded\_channels\_eq}, \texttt{impl\_eight\_ratio\_unbounded}, \texttt{channels\_eq\_of\_card\_eq} & \texttt{NoiseBudget.lean} \\
+Prot.~\ref{prot:est} & \texttt{Estimator.naiveVar\_eq\_sampleVar}, \texttt{sampleVar\_unbiased}, \texttt{mean\_concentration}, \texttt{samples\_for\_confidence} & \texttt{Estimator.lean} \\
+Prot.~\ref{prot:data} & \texttt{Impl.table3\_speedup\_is\_ratio\_of\_reductions}, \texttt{Impl.archived\_ratio\_p010\_lt\_two}, \texttt{Impl.archived\_ratio\_runs\_inconsistent} & \texttt{Implementation.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{mcclean2018bp} J.~R. McClean, S.~Boixo, V.~N. Smelyanskiy, R.~Babbush, and H.~Neven,
+``Barren plateaus in quantum neural network training landscapes,''
+\emph{Nature Communications}, vol.~9, no.~1, p.~4812, 2018.
+\bibitem{wang2021nibp} S.~Wang, E.~Fontana, M.~Cerezo, K.~Sharma, A.~Sone, L.~Cincio, and
+P.~J. Coles, ``Noise-induced barren plateaus in variational quantum algorithms,''
+\emph{Nature Communications}, vol.~12, no.~1, p.~6961, 2021.
+\bibitem{cerezo2021cost} M.~Cerezo, A.~Sone, T.~Volkoff, L.~Cincio, and P.~J. Coles,
+``Cost function dependent barren plateaus in shallow parametrized quantum circuits,''
+\emph{Nature Communications}, vol.~12, no.~1, p.~1791, 2021.
+\bibitem{kulshrestha2022beinit} A.~Kulshrestha and I.~Safro, ``BEINIT: Beta distribution
+initialization for quantum neural networks,'' arXiv:2208.06661, 2022.
+\bibitem{skolik2021layerwise} A.~Skolik, M.~Cattelan, S.~Yarkoni, T.~B\"ack, and V.~Dunjko,
+``Layerwise learning for quantum neural networks,'' \emph{Quantum Machine Intelligence}, vol.~3,
+no.~1, p.~5, 2021.
+\bibitem{preskill2018nisq} J.~Preskill, ``Quantum computing in the NISQ era and beyond,''
+\emph{Quantum}, vol.~2, p.~79, 2018.
+\bibitem{cerezo2021vqa} M.~Cerezo et al., ``Variational quantum algorithms,''
+\emph{Nature Reviews Physics}, vol.~3, no.~9, pp.~625--644, 2021.
+\bibitem{mitarai2018qcl} K.~Mitarai, M.~Negoro, M.~Kitagawa, and K.~Fujii,
+``Quantum circuit learning,'' \emph{Physical Review A}, vol.~98, no.~3, p.~032309, 2018.
+\bibitem{schuld2019gradients} M.~Schuld, V.~Bergholm, C.~Gogolin, J.~Izaac, and N.~Killoran,
+``Evaluating analytic gradients on quantum hardware,'' \emph{Physical Review A}, vol.~99, no.~3,
+p.~032331, 2019.
+\bibitem{fontana2024lie} E.~Fontana et al., ``A Lie algebraic theory of barren plateaus for deep
+parameterized quantum circuits,'' \emph{Nature Communications}, vol.~15, no.~1, p.~7171, 2024.
+\bibitem{larocca2022diagnosing} M.~Larocca, P.~Czarnik, K.~Sharma, G.~Muraleedharan, P.~J. Coles,
+and M.~Cerezo, ``Diagnosing barren plateaus with tools from quantum optimal control,''
+\emph{Quantum}, vol.~6, p.~824, 2022.
+\bibitem{bergholm2018pennylane} V.~Bergholm et al., ``PennyLane: Automatic differentiation of
+hybrid quantum-classical computations,'' arXiv:1811.04968, 2018.
+\bibitem{yang2023medmnist} J.~Yang, R.~Shi, D.~Wei, Z.~Liu, L.~Zhao, B.~Ke, H.~Pfister, and B.~Ni,
+``MedMNIST v2: A large-scale lightweight benchmark for 2D and 3D biomedical image
+classification,'' \emph{Scientific Data}, vol.~10, no.~1, p.~41, 2023.
+\bibitem{holmes2022expressibility} Z.~Holmes, K.~Sharma, M.~Cerezo, and P.~J. Coles, ``Connecting
+ansatz expressibility to gradient magnitudes and barren plateaus,'' \emph{PRX Quantum}, vol.~3,
+no.~1, p.~010313, 2022.
+\bibitem{moura2021lean} L.~de~Moura and S.~Ullrich, ``The Lean 4 theorem prover and programming
+language,'' in \emph{Automated Deduction -- CADE 28}, Springer, 2021, pp.~625--635.
+\bibitem{mathlib2020} The mathlib Community, ``The Lean mathematical library,'' in
+\emph{Proc.\ CPP 2020}, ACM, 2020, pp.~367--381.
+\end{thebibliography}
+
+\end{document}

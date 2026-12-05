@@ -1,0 +1,265 @@
+{
+  "experiment": "cuda/G4-training",
+  "claim": "the cone-constrained design trains to comparable accuracy under an identical budget",
+  "design_file": "results/cuda/design_n8_L4.json",
+  "backend": {
+    "device": "lightning.qubit",
+    "mode": "statevector",
+    "interface": "autograd",
+    "diff_method": "adjoint",
+    "gpu": false,
+    "torch_device": null,
+    "notes": [
+      "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+      "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+    ]
+  },
+  "dataset": "breastmnist",
+  "data_source": "synthetic",
+  "n_qubits": 8,
+  "n_layers": 4,
+  "epochs": 6,
+  "batch_size": 32,
+  "learning_rate": 0.05,
+  "noise": 0.0,
+  "trajectories": null,
+  "seed": 0,
+  "runs": {
+    "cone_sparse": {
+      "n_edges": 3,
+      "history": [
+        {
+          "train_loss": 0.544768569310029,
+          "train_accuracy": 0.88,
+          "test_loss": 0.5593290168969125,
+          "test_accuracy": 0.8333333333333334,
+          "epoch": 1
+        },
+        {
+          "train_loss": 0.389219866066625,
+          "train_accuracy": 0.915,
+          "test_loss": 0.4063259868417946,
+          "test_accuracy": 0.8666666666666667,
+          "epoch": 2
+        },
+        {
+          "train_loss": 0.27812339244547646,
+          "train_accuracy": 0.945,
+          "test_loss": 0.2873884793592109,
+          "test_accuracy": 0.9666666666666667,
+          "epoch": 3
+        },
+        {
+          "train_loss": 0.2167987023894923,
+          "train_accuracy": 0.925,
+          "test_loss": 0.24366353128818202,
+          "test_accuracy": 0.9,
+          "epoch": 4
+        },
+        {
+          "train_loss": 0.18602976682287342,
+          "train_accuracy": 0.94,
+          "test_loss": 0.1919308058323531,
+          "test_accuracy": 0.9666666666666667,
+          "epoch": 5
+        },
+        {
+          "train_loss": 0.22992130641610928,
+          "train_accuracy": 0.875,
+          "test_loss": 0.3003371504670633,
+          "test_accuracy": 0.85,
+          "epoch": 6
+        }
+      ],
+      "epochs_to_target_loss": 2,
+      "target_loss": 0.5,
+      "final": {
+        "train_loss": 0.22992130641610928,
+        "train_accuracy": 0.875,
+        "test_loss": 0.3003371504670633,
+        "test_accuracy": 0.85,
+        "epoch": 6
+      },
+      "loss_reduction_percent": 57.79468211477146,
+      "seconds": 36.509542306000185,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 87
+    },
+    "chain": {
+      "n_edges": 7,
+      "history": [
+        {
+          "train_loss": 0.5695455812884666,
+          "train_accuracy": 0.865,
+          "test_loss": 0.579501285929805,
+          "test_accuracy": 0.8333333333333334,
+          "epoch": 1
+        },
+        {
+          "train_loss": 0.35737273511547896,
+          "train_accuracy": 0.92,
+          "test_loss": 0.386725558519662,
+          "test_accuracy": 0.9,
+          "epoch": 2
+        },
+        {
+          "train_loss": 0.21030336688390106,
+          "train_accuracy": 0.945,
+          "test_loss": 0.24919788133352586,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 3
+        },
+        {
+          "train_loss": 0.16397881658572522,
+          "train_accuracy": 0.955,
+          "test_loss": 0.22994192785773657,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 4
+        },
+        {
+          "train_loss": 0.14862027593207863,
+          "train_accuracy": 0.94,
+          "test_loss": 0.20504418149010586,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 5
+        },
+        {
+          "train_loss": 0.13891451776889582,
+          "train_accuracy": 0.945,
+          "test_loss": 0.2079356594422991,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 6
+        }
+      ],
+      "epochs_to_target_loss": 2,
+      "target_loss": 0.5,
+      "final": {
+        "train_loss": 0.13891451776889582,
+        "train_accuracy": 0.945,
+        "test_loss": 0.2079356594422991,
+        "test_accuracy": 0.9166666666666666,
+        "epoch": 6
+      },
+      "loss_reduction_percent": 75.60958730385836,
+      "seconds": 35.78824543900009,
+      "cone_size": 5,
+      "cone_dla_dimension": 1023,
+      "global_dla_dimension": 65535
+    },
+    "dense": {
+      "n_edges": 28,
+      "history": [
+        {
+          "train_loss": 0.5922486461197348,
+          "train_accuracy": 0.805,
+          "test_loss": 0.6004390088244949,
+          "test_accuracy": 0.8,
+          "epoch": 1
+        },
+        {
+          "train_loss": 0.3742459318929945,
+          "train_accuracy": 0.92,
+          "test_loss": 0.3801506143984065,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 2
+        },
+        {
+          "train_loss": 0.21563678711882125,
+          "train_accuracy": 0.94,
+          "test_loss": 0.22765944301287486,
+          "test_accuracy": 0.9333333333333333,
+          "epoch": 3
+        },
+        {
+          "train_loss": 0.1510852761885628,
+          "train_accuracy": 0.965,
+          "test_loss": 0.19264939011240387,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 4
+        },
+        {
+          "train_loss": 0.14679104317106323,
+          "train_accuracy": 0.94,
+          "test_loss": 0.18600608176025593,
+          "test_accuracy": 0.9,
+          "epoch": 5
+        },
+        {
+          "train_loss": 0.12157377811828848,
+          "train_accuracy": 0.96,
+          "test_loss": 0.1958031476816542,
+          "test_accuracy": 0.9166666666666666,
+          "epoch": 6
+        }
+      ],
+      "epochs_to_target_loss": 2,
+      "target_loss": 0.5,
+      "final": {
+        "train_loss": 0.12157377811828848,
+        "train_accuracy": 0.96,
+        "test_loss": 0.1958031476816542,
+        "test_accuracy": 0.9166666666666666,
+        "epoch": 6
+      },
+      "loss_reduction_percent": 79.4725105891234,
+      "seconds": 59.885687820000385,
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535
+    }
+  },
+  "comparisons": {
+    "cone_sparse/dense": {
+      "ratio_of_loss_reductions": 0.7272285937155386,
+      "epochs_to_target": [
+        2,
+        2
+      ],
+      "note": "the first quantity is the statistic the original '4.6x' figure is; the second is the one a convergence claim needs"
+    },
+    "chain/cone_sparse": {
+      "ratio_of_loss_reductions": 1.3082447127870556,
+      "epochs_to_target": [
+        2,
+        2
+      ],
+      "note": "the first quantity is the statistic the original '4.6x' figure is; the second is the one a convergence claim needs"
+    },
+    "chain/dense": {
+      "ratio_of_loss_reductions": 0.951392962715919,
+      "epochs_to_target": [
+        2,
+        2
+      ],
+      "note": "the first quantity is the statistic the original '4.6x' figure is; the second is the one a convergence claim needs"
+    }
+  },
+  "_environment": {
+    "timestamp_utc": "2026-09-22T17:23:46+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/cuda/run_all.py --outdir results/cuda --samples 25 --widths 6 8 10 12 --noise 0.0 0.05 --epochs 6 --trajectories 8",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

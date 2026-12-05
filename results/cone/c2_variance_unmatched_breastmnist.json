@@ -1,0 +1,582 @@
+{
+  "experiment": "C2_variance_sweep",
+  "n_qubits": 8,
+  "n_layers": 4,
+  "n_samples": 150,
+  "seed": 12345,
+  "match_noise": false,
+  "simulator": "default.mixed (density matrix), backprop gradients",
+  "rows": [
+    {
+      "noise": 0.0,
+      "topology": "HEA (dense)",
+      "n_edges": 28,
+      "match_noise": false,
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535,
+      "variance": 0.0018692875565893385,
+      "variance_dense": 0.0018692875565893385,
+      "ratio_to_dense": 1.0,
+      "ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "ratio_significant": false,
+      "variance_in_cone": 0.0018692875565893385,
+      "max_variance_out_of_cone": 0.0
+    },
+    {
+      "noise": 0.0,
+      "topology": "sparsity-only (80th pct)",
+      "n_edges": 6,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.016533472328330186,
+      "variance_dense": 0.0018692875565893385,
+      "ratio_to_dense": 8.844798795160655,
+      "ratio_ci95": [
+        8.075054362298848,
+        9.74938421722688
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.04408925954221383,
+      "max_variance_out_of_cone": 1.1217503234019006e-31
+    },
+    {
+      "noise": 0.0,
+      "topology": "CMT b=2 (cluster rule)",
+      "n_edges": 4,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "variance": 0.02354502063882438,
+      "variance_dense": 0.0018692875565893385,
+      "ratio_to_dense": 12.59571891752391,
+      "ratio_ci95": [
+        11.479809272593931,
+        13.74410687216658
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.09418008255529753,
+      "max_variance_out_of_cone": 3.041962894709852e-31
+    },
+    {
+      "noise": 0.0,
+      "topology": "CC-sparse (cone rule, k=2)",
+      "n_edges": 5,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1041,
+      "variance": 0.023545020638824382,
+      "variance_dense": 0.0018692875565893385,
+      "ratio_to_dense": 12.595718917523913,
+      "ratio_ci95": [
+        11.47980927259393,
+        13.744106872166581
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.09418008255529751,
+      "max_variance_out_of_cone": 1.802865016513096e-31
+    },
+    {
+      "noise": 0.0,
+      "topology": "CC-expressive (cone rule, k=2)",
+      "n_edges": 16,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "variance": 0.023545020638824382,
+      "variance_dense": 0.0018692875565893385,
+      "ratio_to_dense": 12.595718917523913,
+      "ratio_ci95": [
+        11.479809272593931,
+        13.744106872166585
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.09418008255529753,
+      "max_variance_out_of_cone": 1.662801478543678e-31
+    },
+    {
+      "noise": 0.0,
+      "topology": "CC-expressive (cone rule, k=3)",
+      "n_edges": 13,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.018448773511532183,
+      "variance_dense": 0.0018692875565893385,
+      "ratio_to_dense": 9.869414390792508,
+      "ratio_ci95": [
+        9.06536699854691,
+        10.80371035130113
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.049196729364085826,
+      "max_variance_out_of_cone": 1.0473962326372028e-31
+    },
+    {
+      "noise": 0.01,
+      "topology": "HEA (dense)",
+      "n_edges": 28,
+      "match_noise": false,
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535,
+      "variance": 0.00011222846855928356,
+      "variance_dense": 0.00011222846855928356,
+      "ratio_to_dense": 1.0,
+      "ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "ratio_significant": false,
+      "variance_in_cone": 0.00011222846855928356,
+      "max_variance_out_of_cone": 0.0
+    },
+    {
+      "noise": 0.01,
+      "topology": "sparsity-only (80th pct)",
+      "n_edges": 6,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.010794307706758717,
+      "variance_dense": 0.00011222846855928356,
+      "ratio_to_dense": 96.18154685107133,
+      "ratio_ci95": [
+        78.50568334952806,
+        121.54469281874476
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.028784820551356574,
+      "max_variance_out_of_cone": 2.9857956831667146e-32
+    },
+    {
+      "noise": 0.01,
+      "topology": "CMT b=2 (cluster rule)",
+      "n_edges": 4,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "variance": 0.01709805952735568,
+      "variance_dense": 0.00011222846855928356,
+      "ratio_to_dense": 152.35046639101023,
+      "ratio_ci95": [
+        123.32027138621595,
+        192.5296532046759
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.06839223810942271,
+      "max_variance_out_of_cone": 6.243122240832536e-32
+    },
+    {
+      "noise": 0.01,
+      "topology": "CC-sparse (cone rule, k=2)",
+      "n_edges": 5,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1041,
+      "variance": 0.01709805952736661,
+      "variance_dense": 0.00011222846855928356,
+      "ratio_to_dense": 152.35046639110763,
+      "ratio_ci95": [
+        123.32027138629486,
+        192.529653204799
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.06839223810946644,
+      "max_variance_out_of_cone": 6.009320033286358e-32
+    },
+    {
+      "noise": 0.01,
+      "topology": "CC-expressive (cone rule, k=2)",
+      "n_edges": 16,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "variance": 0.01709805952748687,
+      "variance_dense": 0.00011222846855928356,
+      "ratio_to_dense": 152.3504663921792,
+      "ratio_ci95": [
+        123.32027138716218,
+        192.52965320615309
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.06839223810994748,
+      "max_variance_out_of_cone": 4.636400985936644e-32
+    },
+    {
+      "noise": 0.01,
+      "topology": "CC-expressive (cone rule, k=3)",
+      "n_edges": 13,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.009694714489878012,
+      "variance_dense": 0.00011222846855928356,
+      "ratio_to_dense": 86.3837368034375,
+      "ratio_ci95": [
+        69.80314510835248,
+        109.90890148020218
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.025852571973008033,
+      "max_variance_out_of_cone": 3.295565650113555e-32
+    },
+    {
+      "noise": 0.03,
+      "topology": "HEA (dense)",
+      "n_edges": 28,
+      "match_noise": false,
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535,
+      "variance": 1.2116935223572815e-05,
+      "variance_dense": 1.2116935223572815e-05,
+      "ratio_to_dense": 1.0,
+      "ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "ratio_significant": false,
+      "variance_in_cone": 1.2116935223572815e-05,
+      "max_variance_out_of_cone": 0.0
+    },
+    {
+      "noise": 0.03,
+      "topology": "sparsity-only (80th pct)",
+      "n_edges": 6,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.004638236147753459,
+      "variance_dense": 1.2116935223572815e-05,
+      "ratio_to_dense": 382.789547205801,
+      "ratio_ci95": [
+        286.3301662642429,
+        552.0458056106044
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.012368629727342558,
+      "max_variance_out_of_cone": 9.842294092948402e-33
+    },
+    {
+      "noise": 0.03,
+      "topology": "CMT b=2 (cluster rule)",
+      "n_edges": 4,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "variance": 0.008941659982064538,
+      "variance_dense": 1.2116935223572815e-05,
+      "ratio_to_dense": 737.9473288483908,
+      "ratio_ci95": [
+        546.8426434619294,
+        1066.1870466142068
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.035766639928258154,
+      "max_variance_out_of_cone": 3.1279324240963617e-32
+    },
+    {
+      "noise": 0.03,
+      "topology": "CC-sparse (cone rule, k=2)",
+      "n_edges": 5,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1041,
+      "variance": 0.00894165998207024,
+      "variance_dense": 1.2116935223572815e-05,
+      "ratio_to_dense": 737.9473288488614,
+      "ratio_ci95": [
+        546.8426434622781,
+        1066.1870466148866
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.03576663992828097,
+      "max_variance_out_of_cone": 2.709451202407578e-32
+    },
+    {
+      "noise": 0.03,
+      "topology": "CC-expressive (cone rule, k=2)",
+      "n_edges": 16,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "variance": 0.008941659982132977,
+      "variance_dense": 1.2116935223572815e-05,
+      "ratio_to_dense": 737.947328854039,
+      "ratio_ci95": [
+        546.8426434661149,
+        1066.1870466223672
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.03576663992853191,
+      "max_variance_out_of_cone": 3.035086412529448e-32
+    },
+    {
+      "noise": 0.03,
+      "topology": "CC-expressive (cone rule, k=3)",
+      "n_edges": 13,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.002706214959779846,
+      "variance_dense": 1.2116935223572815e-05,
+      "ratio_to_dense": 223.34153891613263,
+      "ratio_ci95": [
+        165.47506913949326,
+        324.02244536046175
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.0072165732260795895,
+      "max_variance_out_of_cone": 1.0807008925482463e-32
+    },
+    {
+      "noise": 0.05,
+      "topology": "HEA (dense)",
+      "n_edges": 28,
+      "match_noise": false,
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535,
+      "variance": 1.9716235681709802e-06,
+      "variance_dense": 1.9716235681709802e-06,
+      "ratio_to_dense": 1.0,
+      "ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "ratio_significant": false,
+      "variance_in_cone": 1.9716235681709802e-06,
+      "max_variance_out_of_cone": 0.0
+    },
+    {
+      "noise": 0.05,
+      "topology": "sparsity-only (80th pct)",
+      "n_edges": 6,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.00201804479226041,
+      "variance_dense": 1.9716235681709802e-06,
+      "ratio_to_dense": 1023.54466889057,
+      "ratio_ci95": [
+        765.4907090721837,
+        1475.061744397454
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.005381452779361093,
+      "max_variance_out_of_cone": 5.608170808167719e-33
+    },
+    {
+      "noise": 0.05,
+      "topology": "CMT b=2 (cluster rule)",
+      "n_edges": 4,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "variance": 0.004622837099718392,
+      "variance_dense": 1.9716235681709802e-06,
+      "ratio_to_dense": 2344.685453322547,
+      "ratio_ci95": [
+        1736.148134417963,
+        3389.0276748697183
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.018491348398873564,
+      "max_variance_out_of_cone": 1.77644863377222e-32
+    },
+    {
+      "noise": 0.05,
+      "topology": "CC-sparse (cone rule, k=2)",
+      "n_edges": 5,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1041,
+      "variance": 0.004622837099721338,
+      "variance_dense": 1.9716235681709802e-06,
+      "ratio_to_dense": 2344.685453324041,
+      "ratio_ci95": [
+        1736.1481344190702,
+        3389.027674871879
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.018491348398885353,
+      "max_variance_out_of_cone": 1.530593007798459e-32
+    },
+    {
+      "noise": 0.05,
+      "topology": "CC-expressive (cone rule, k=2)",
+      "n_edges": 16,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "variance": 0.0046228370997537585,
+      "variance_dense": 1.9716235681709802e-06,
+      "ratio_to_dense": 2344.6854533404844,
+      "ratio_ci95": [
+        1736.1481344312458,
+        3389.027674895646
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.018491348399015034,
+      "max_variance_out_of_cone": 1.3530610400074108e-32
+    },
+    {
+      "noise": 0.05,
+      "topology": "CC-expressive (cone rule, k=3)",
+      "n_edges": 13,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.000771769748734029,
+      "variance_dense": 1.9716235681709802e-06,
+      "ratio_to_dense": 391.4386910326793,
+      "ratio_ci95": [
+        292.1896686612906,
+        569.608195394335
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.0020580526632907447,
+      "max_variance_out_of_cone": 2.6543732972178187e-33
+    },
+    {
+      "noise": 0.1,
+      "topology": "HEA (dense)",
+      "n_edges": 28,
+      "match_noise": false,
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535,
+      "variance": 1.7132868129925344e-08,
+      "variance_dense": 1.7132868129925344e-08,
+      "ratio_to_dense": 1.0,
+      "ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "ratio_significant": false,
+      "variance_in_cone": 1.7132868129925344e-08,
+      "max_variance_out_of_cone": 0.0
+    },
+    {
+      "noise": 0.1,
+      "topology": "sparsity-only (80th pct)",
+      "n_edges": 6,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 0.00026724536203005274,
+      "variance_dense": 1.7132868129925344e-08,
+      "ratio_to_dense": 15598.401855627733,
+      "ratio_ci95": [
+        11882.357171813734,
+        22178.101653261812
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.0007126542987468073,
+      "max_variance_out_of_cone": 2.9914802903494934e-33
+    },
+    {
+      "noise": 0.1,
+      "topology": "CMT b=2 (cluster rule)",
+      "n_edges": 4,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "variance": 0.0008423210940313386,
+      "variance_dense": 1.7132868129925344e-08,
+      "ratio_to_dense": 49164.04466804292,
+      "ratio_ci95": [
+        36644.48426679602,
+        71008.9170327455
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.0033692843761253546,
+      "max_variance_out_of_cone": 3.274601323499283e-33
+    },
+    {
+      "noise": 0.1,
+      "topology": "CC-sparse (cone rule, k=2)",
+      "n_edges": 5,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1041,
+      "variance": 0.0008423210940318784,
+      "variance_dense": 1.7132868129925344e-08,
+      "ratio_to_dense": 49164.04466807442,
+      "ratio_ci95": [
+        36644.484266819505,
+        71008.91703279105
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.0033692843761275134,
+      "max_variance_out_of_cone": 4.144756273096261e-33
+    },
+    {
+      "noise": 0.1,
+      "topology": "CC-expressive (cone rule, k=2)",
+      "n_edges": 16,
+      "match_noise": false,
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "variance": 0.0008423210940378152,
+      "variance_dense": 1.7132868129925344e-08,
+      "ratio_to_dense": 49164.044668420946,
+      "ratio_ci95": [
+        36644.48426707779,
+        71008.91703329151
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.003369284376151261,
+      "max_variance_out_of_cone": 4.316407726091684e-33
+    },
+    {
+      "noise": 0.1,
+      "topology": "CC-expressive (cone rule, k=3)",
+      "n_edges": 13,
+      "match_noise": false,
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "variance": 3.878019895801412e-05,
+      "variance_dense": 1.7132868129925344e-08,
+      "ratio_to_dense": 2263.497195211477,
+      "ratio_ci95": [
+        1753.1441486544707,
+        3173.406752653635
+      ],
+      "ratio_significant": true,
+      "variance_in_cone": 0.00010341386388803766,
+      "max_variance_out_of_cone": 2.9744551023273145e-33
+    }
+  ],
+  "seconds": 1951.5548157691956
+}

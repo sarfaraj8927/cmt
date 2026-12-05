@@ -1,0 +1,114 @@
+{
+  "experiment": "C3_cone_locality",
+  "n_qubits": 8,
+  "n_layers": 4,
+  "noise": 0.1,
+  "n_samples": 60,
+  "rows": [
+    {
+      "topology": "HEA (dense)",
+      "cone": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cone_size": 8,
+      "cone_dla_dimension": 65535,
+      "global_dla_dimension": 65535,
+      "mean_variance_in_cone": 2.0004140492233477e-08,
+      "max_variance_out_of_cone": 0.0,
+      "max_abs_gradient_out_of_cone": 0.0,
+      "n_params_out_of_cone": 0
+    },
+    {
+      "topology": "sparsity-only (80th pct)",
+      "cone": [
+        0,
+        1,
+        2
+      ],
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "mean_variance_in_cone": 0.0006749490704456358,
+      "max_variance_out_of_cone": 2.9356313292267992e-33,
+      "max_abs_gradient_out_of_cone": 1.9108797230122173e-16,
+      "n_params_out_of_cone": 60
+    },
+    {
+      "topology": "CMT b=2 (cluster rule)",
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "mean_variance_in_cone": 0.002963556521684084,
+      "max_variance_out_of_cone": 4.7508273489729505e-33,
+      "max_abs_gradient_out_of_cone": 3.400058012914542e-16,
+      "n_params_out_of_cone": 72
+    },
+    {
+      "topology": "CC-sparse (cone rule, k=2)",
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 1041,
+      "mean_variance_in_cone": 0.002963556521685983,
+      "max_variance_out_of_cone": 4.229101103713982e-33,
+      "max_abs_gradient_out_of_cone": 2.498001805406602e-16,
+      "n_params_out_of_cone": 72
+    },
+    {
+      "topology": "CC-expressive (cone rule, k=2)",
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "mean_variance_in_cone": 0.0029635565217068726,
+      "max_variance_out_of_cone": 3.0920674265890876e-33,
+      "max_abs_gradient_out_of_cone": 1.942890293094024e-16,
+      "n_params_out_of_cone": 72
+    },
+    {
+      "topology": "CC-expressive (cone rule, k=3)",
+      "cone": [
+        0,
+        1,
+        2
+      ],
+      "cone_size": 3,
+      "cone_dla_dimension": 63,
+      "global_dla_dimension": 1086,
+      "mean_variance_in_cone": 0.00011843245903164941,
+      "max_variance_out_of_cone": 2.3026056205954955e-33,
+      "max_abs_gradient_out_of_cone": 1.6003171295747843e-16,
+      "n_params_out_of_cone": 60
+    }
+  ],
+  "concordance_cone": {
+    "pairs": 11,
+    "correct": 11,
+    "ties": 4,
+    "fraction": 1.0
+  },
+  "concordance_global": {
+    "pairs": 14,
+    "correct": 9,
+    "ties": 1,
+    "fraction": 0.6428571428571429
+  },
+  "seconds": 212.93522429466248
+}

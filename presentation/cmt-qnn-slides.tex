@@ -1,0 +1,833 @@
+% =====================================================================
+%  Beamer presentation for the CMT-QNN / causal-cone study.
+%
+%  Every number quoted on these slides is taken from RESULTS_CAUSAL_CONE.md
+%  (generated from results/cone/*.json) or from RESULTS.md (results/*.json);
+%  every statement marked "proved" names a machine-checked theorem in
+%  RequestProject/*.lean.
+%
+%  Build:  tectonic -X compile presentation/cmt-qnn-slides.tex
+%      or: pdflatex presentation/cmt-qnn-slides.tex   (twice)
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{bibliography item}[text]
+\setbeamerfont{footnote}{size=\tiny}
+
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric,calc}
+
+\graphicspath{{../results/cone/figs/}{results/cone/figs/}{./}}
+
+\newcommand{\proved}{\textcolor{green!45!black}{\textbf{proved}}}
+\newcommand{\measured}{\textcolor{blue!60!black}{\textbf{measured}}}
+\newcommand{\notest}{\textcolor{red!65!black}{\textbf{not established}}}
+\newcommand{\lean}[1]{{\scriptsize\texttt{#1}}}
+
+\title[Causal-cone design for trainable QNNs]{Correlation-Mapped Topologies for Quantum Neural Networks}
+\subtitle{From a sparsity heuristic to a certified causal-cone design rule}
+\author[Khan, Sultana \& Singha]{Sarfaraj Khan{,} Jasmine Sultana{,} Soamdeep Singha}
+\institute[Vidyasagar University]{Department of Computer Science, Vidyasagar University,\\
+Medinipur, West Bengal 721102}
+\date{\today}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title
+\begin{frame}[plain]
+  \titlepage
+  \begin{center}\footnotesize
+    8 qubits, 4 layers, BreastMNIST / PneumoniaMNIST, readout $Z_0$,\\
+    depolarising noise up to $p=0.10$ --- theory machine-checked, experiments reproducible.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ================================================================ intro
+\section{Introduction}
+
+\begin{frame}{The problem: variational circuits stop training}
+  A quantum neural network (QNN) is a parameterised circuit $U(\theta)$ whose loss is an
+  expectation value
+  \[
+    \mathcal{L}(\theta)=\operatorname{Tr}\!\big[\,O\,U(\theta)\rho\,U(\theta)^{\dagger}\big],
+    \qquad O \text{ the readout observable.}
+  \]
+  \begin{block}{Barren plateaus}
+    For expressive ans\"atze the gradient concentrates exponentially in the qubit number $n$:
+    $\operatorname{Var}[\partial_k\mathcal{L}]\in\mathcal{O}(2^{-n})$ --- so the number of shots
+    needed to see a descent direction grows exponentially.
+  \end{block}
+  \begin{itemize}
+    \item Hardware noise makes it worse: depolarising noise contracts the gradient by a further
+          factor exponential in the circuit depth (\emph{noise-induced} barren plateaus).
+    \item The plateau is a property of the \textbf{ansatz}, i.e.\ of the \textbf{entangling
+          topology} --- not of the optimiser. It must be designed away.
+  \end{itemize}
+  \begin{alertblock}{The design question}
+    Which structural property of the entangling topology \emph{certifies} that gradients survive?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Motivation}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Why it matters now}
+      \begin{itemize}
+        \item NISQ devices: shallow circuits, restricted connectivity, real noise.
+        \item Medical imaging with small labelled datasets (MedMNIST: BreastMNIST,
+              PneumoniaMNIST) is a natural NISQ-scale QML target.
+        \item Every shot spent is real hardware time; an untrainable ansatz is not merely a slow
+              method, it is not a usable method at all.
+      \end{itemize}
+      \medskip
+      \textbf{Why a \emph{certificate}, not a heuristic}
+      \begin{itemize}
+        \item Heuristic design rules (``be sparse'', ``use few entangling gates'') are easy to
+              state and widely adopted, yet they carry no guarantee.
+        \item We wanted a rule that can be \emph{proved} to imply a variance lower bound, can be
+              \emph{guaranteed by construction} by a data-driven extractor, and \emph{predicts}
+              measured variance.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{The four questions}
+        \begin{description}
+          \item[Q1] What is the right structural quantity?
+          \item[Q2] Can a data-driven extractor guarantee it by construction?
+          \item[Q3] Does the predicted advantage survive a controlled experiment?
+          \item[Q4] What does enforcing it cost?
+        \end{description}
+      \end{block}
+      \begin{exampleblock}{Answer in one line}
+        For the \emph{finite-depth, local-readout} setting studied here: the algebra accessible
+        \emph{inside the causal cone of the measured observable} --- rather than gate count, degree,
+        or the global dynamical Lie algebra alone.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================== literature
+\section{Literature review}
+
+\begin{frame}{Literature review --- the main line}
+  \scriptsize
+  \begin{tabular}{@{}p{1.7cm}p{5.2cm}p{7.6cm}@{}}
+    \toprule
+    \textbf{Period} & \textbf{Work} & \textbf{What it fixed for us} \\
+    \midrule
+    1972 & Lieb--Robinson \cite{lieb1972} & Finite group velocity: information in a local
+      spin system spreads inside a light cone. \emph{The ancestor of our design rule.} \\
+    2014--2018 & VQE \cite{peruzzo2014}, QAOA \cite{farhi2014qaoa}, hardware-efficient ans\"atze
+      \cite{kandala2017}, NISQ \cite{preskill2018} & Fixed the design vocabulary: layers of
+      single-qubit rotations plus a fixed entangling graph. \\
+    2018 & McClean \emph{et al.} \cite{mcclean2018} & Barren plateaus: gradients vanish
+      exponentially for 2-design ans\"atze. \\
+    2021 & Cerezo \emph{et al.} \cite{cerezo2021cost}; Uvarov--Biamonte \cite{uvarov2021} &
+      Plateaus are \textbf{cost-function dependent}: local observables + shallow depth escape.
+      Uvarov--Biamonte \emph{define} the causal cone of a Pauli string and bound the variance by
+      its size: \emph{the cone is prior work.} \\
+    2021 & Wang \emph{et al.} \cite{wang2021}; Singkanipa--Lidar \cite{singkanipa2025} &
+      Noise-induced plateaus at linear depth under local (and non-unital) noise, for a generic
+      ansatz: no topology confers immunity. \\
+    2021 & Pesah \emph{et al.} \cite{pesah2021} & QCNNs: gradient variance vanishing no faster than
+      polynomially --- an early architecture with a rigorous guarantee. \\
+    2022--2024 & Larocca \emph{et al.} \cite{larocca2022}, Ragone \emph{et al.} \cite{ragone2024},
+      Fontana \emph{et al.} \cite{fontana2024} & The \textbf{dynamical Lie algebra} (DLA) becomes
+      the descriptor of record: $\operatorname{Var}\sim 1/\dim\mathfrak{g}$, \emph{with} projections
+      of the state and observable onto $\mathfrak g$ --- not observable-agnostic. \\
+    2023--2024 & Cerezo \emph{et al.} \cite{cerezo2024rethink} & The simulability objection: a
+      provably trainable ansatz may be classically simulable. \\
+    2023 & QIDA \cite{qida2023}; QAS \cite{du2022qas} & Structure \emph{from data} and structure
+      \emph{by search} --- the family our extractor belongs to. \\
+    2025--2026 & \cite{jordanlie2026,paradox2026,shallowqaoa2026,sparselong2026,taskaligned2026} &
+      Independent reports that the \textbf{global} DLA is an incomplete descriptor. \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{The gaps we set out to close}
+  \begin{enumerate}
+    \item \textbf{No certificate from inexpensive structural measures.} Sparsity, gate count and
+          bounded degree are the design parameters most commonly adjusted --- but no theorem
+          connects them to a variance bound. (They cannot: see the next section.)
+    \item \textbf{No finite-depth, graph-local, observable-specific certificate.} The
+          Lie-algebraic variance theory \cite{ragone2024,fontana2024} \emph{does} contain the
+          observable (through its projection onto $\mathfrak g$), but the algebra is that of the
+          whole circuit: $\dim\mathfrak{g}$ is one number per topology, carries no depth, and takes
+          the same value on path and star --- whose measured variances differ.
+    \item \textbf{Data-driven ans\"atze carry no guarantee.} Correlation- or mutual-information-
+          derived topologies \cite{qida2023} are plausible, but nothing bounds their algebra.
+    \item \textbf{Comparisons under unmatched budgets.} Sparse-vs-dense comparisons that do not
+          equalise gate count, noise channels and parameters measure gate count, not structure.
+  \end{enumerate}
+  \begin{alertblock}{Our position}
+    We retain the data-driven extraction idea, set aside the sparsity certificate, and replace it with
+    a bound in the \emph{causal cone of the readout} --- proved, extractor-enforceable, and tested
+    under matched budgets.
+  \end{alertblock}
+\end{frame}
+
+% =============================================================== method
+\section{Proposed method}
+
+\begin{frame}{Where we started: the correlation-mapped topology (CMT) hypothesis}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{The original chain of reasoning}
+      \begin{enumerate}
+        \item Extract an entangling graph from the data correlation matrix; threshold at the
+              80th percentile $\Rightarrow$ \textbf{80\,\% fewer entangling gates}, bounded degree.
+        \item Bounded degree $\Rightarrow$ the dynamical Lie algebra is polynomial in $n$.
+        \item Small algebra $\Rightarrow$ gradient variance polynomially bounded below.
+        \item $\Rightarrow$ \emph{immunity} to noise-induced barren plateaus;
+              $35\times$ variance, $4.6\times$ faster convergence.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{What formal verification established}
+        Step 2 \textbf{does not hold}, and steps 3 and 4 do not follow.\\[2pt]
+        A \emph{path} --- degree 2, the sparsest connected graph there is --- already generates the
+        whole of $\mathfrak{su}(2^{n})$.
+      \end{block}
+      \begin{center}
+        \begin{tikzpicture}[scale=0.75,every node/.style={circle,draw,fill=blue!12,inner sep=1.4pt,font=\tiny}]
+          \foreach \i in {0,...,5} { \node (q\i) at (\i*1.05,0) {$q_\i$}; }
+          \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,4} {
+            \draw[-,thick] (q\i) -- (q\j); }
+          \node[draw=none,fill=none,font=\scriptsize] at (2.6,-0.8)
+            {$\dim\mathfrak{g}\;\ge\;4^{n}-1$};
+        \end{tikzpicture}
+      \end{center}
+      \centering\scriptsize
+      \lean{CMT.pathE\_degree\_le\_two},\;
+      \lean{CMT.finrank\_cmtDLA\_path\_ge},\;
+      \lean{CMT.dim\_not\_polynomially\_bounded}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Finding 1 --- inexpensive structural measures certify nothing}
+  \small
+  All of these statements are machine-checked.
+  \begin{block}{Connectivity theorems}
+    \begin{itemize}
+      \item \textbf{Degree is uninformative.} A degree-2 path generates $\mathfrak{su}(2^{n})$;
+            $\dim\mathfrak g\ge 4^{n}-1$. \hfill \lean{CMT.finrank\_cmtDLA\_path\_ge}
+      \item \textbf{Connectivity alone is uninformative.} Every connected entangling graph
+            generates the full algebra. \hfill \lean{CMT.Conn.finrank\_cmtDLA\_ge\_of\_connected}
+      \item \textbf{Connectivity $\Leftrightarrow$ chain-built.} The combinatorial condition the
+            induction needs is exactly internal connectivity.
+            \hfill \lean{CMT.Conn.chainBuilt\_iff\_connectedOn}
+      \item \textbf{A cut budget does not restore the bound.} One bridge per cluster boundary restores the
+            full $4^{n}-1$. \hfill \lean{CMT.Conn.cut\_edges\_restore\_full\_algebra}
+      \item \textbf{The extracted graph itself.} The percentile-thresholded co-occurrence graph is
+            connected, so its certificate is \emph{without content}.
+            \hfill \lean{CMT.Impl.finrank\_cmtDLA\_cooc\_ge}
+    \end{itemize}
+  \end{block}
+  \begin{alertblock}{Consequence}
+    ``80\,\% sparsity'' and ``bounded degree'' cannot certify trainability --- \emph{for any}
+    threshold. A locality-counting argument cannot be repaired; the quantity has to change.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Finding 2 --- clusters do certify, but at a price}
+  \footnotesize
+  \begin{block}{Bounded-cluster criterion}
+    If every entangling edge lies inside a cluster of at most $b$ qubits, and there are $K$
+    clusters, then
+    \[
+      \dim\mathfrak{g}\;\le\;2\sum_{c}4^{|c|}\;\le\;2K\,4^{b},
+      \qquad\text{hence}\qquad
+      \operatorname{Var}[\partial\mathcal{L}]\;\ge\;\frac{C_{\min}}{2(n+1)4^{b}} .
+    \]
+    \lean{CMT.finrank\_cmtDLA\_le\_sum\_blocks},\;
+    \lean{CMT.gradient\_variance\_poly\_lower\_bound},\;
+    \lean{CMT.shots\_poly\_of\_block\_topology}
+  \end{block}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Sharp, with the hypotheses stated explicitly}
+      \begin{itemize}
+        \item One cluster holding all qubits gives back $4^{n}-1$: the dichotomy is real.
+              \hfill\lean{CMT.dla\_cluster\_dichotomy}
+        \item The non-negativity of the projections is \emph{necessary}, not merely technical.
+              \hfill\lean{CMT.variance\_sum\_needs\_nonneg}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{But the global algebra cannot separate them}
+        Iso-resource experiment: \emph{path} and \emph{star} have \textbf{identical}
+        $\dim\mathfrak g$ and differ in measured variance by $4.2$--$7.3\times$.\\[2pt]
+        Proved: both give $\dim\mathfrak g\ge 4^{n}-1$, while the depth-$L$ cone of $Z_0$ has
+        $\le L+1$ qubits on the path and all $n$ on the star.
+        \hfill\lean{CMT.Novelty.global\_dla\_does\_not\_\allowbreak determine\_finite\_depth\_cone}\\[2pt]
+        Moving the readout from $Z_0$ to $Z_{n-1}$ \emph{reverses} the ranking --- something one
+        number per topology cannot even express.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The causal cone --- the quantity that works}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      In the Heisenberg picture the readout, not the state, evolves:
+      \[ O \longmapsto U^{\dagger} O\, U .\]
+      One layer moves the support of $O$ by at most \textbf{one edge}. After $L$ layers, $O$ lives
+      inside the depth-$L$ ball $B_L(A)$ around its support $A$ --- its \textbf{causal cone}.
+      \begin{itemize}
+        \item Confinement: \hfill \lean{CMT.Cone.suppIn\_of\_coneReach}
+        \item Cone bound:
+              $\operatorname{Var}[\partial\mathcal{L}]\ge C_{\min}/\big(2\cdot4^{|B_L(A)|}\big)$
+              \hfill \lean{CMT.Cone.gradient\_variance\_cone\_lower\_bound}
+        \item Cone $\cap$ cluster refinement:
+              $\ge C_{\min}/\big(2\sum_c 4^{|B_L(A)\cap c|}\big)$
+              \hfill \lean{CMT.Cone.gradient\_variance\_coneBlock\_lower\_bound}
+        \item \textbf{Exact zeros:} a parameter outside the cone has gradient identically $0$.
+              \hfill \lean{CMT.Cone.heisGrad\_eq\_zero\_of\_coneReach}
+        \item \textbf{Uniform in $n$ and $L$} if the readout sits inside one cluster.
+              \hfill \lean{CMT.Cone.gradient\_variance\_cluster\_uniform}
+        \item The combinatorial cone really is the circuit's Heisenberg evolution.
+              \hfill \lean{CMT.Heis.circuitConj\_mem\_coneSpan}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.82,font=\scriptsize]
+        \fill[green!14] (-0.35,-0.35) -- (2.35,2.15) -- (-2.35,2.15) -- cycle;
+        \foreach \i in {0,...,6}{
+          \draw[gray!40] (\i*0.7-2.1,-0.35) -- (\i*0.7-2.1,2.35);
+          \node[circle,draw,fill=blue!12,inner sep=1.1pt] at (\i*0.7-2.1,-0.55) {};
+        }
+        \foreach \L in {0,1,2,3}{
+          \draw[dashed,gray!55] (-2.5,\L*0.6) -- (2.5,\L*0.6);
+          \node[gray!70] at (2.95,\L*0.6) {$L{=}\L$};
+        }
+        \node[circle,draw,fill=red!65,inner sep=1.6pt,label=below:{\color{red!70!black}$Z_0$}]
+          at (0,-0.55) {};
+        \node[align=center] at (0,1.4) {\textbf{causal cone}\\ of the readout};
+        \node[align=center,gray!70,font=\tiny,fill=white,inner sep=1pt] at (-1.75,0.5)
+          {gates here have\\ zero gradient};
+      \end{tikzpicture}
+      \begin{exampleblock}{Why it is the right quantity}
+        It is \emph{observable-aware} (the global DLA is not), it is bounded by \emph{depth alone}
+        (so it is independent of the register size), and it makes a falsifiable prediction the
+        global rule cannot make: \textbf{off-cone gradients are exactly zero}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Proposed method: cone-constrained topology extraction}
+  \begin{block}{Algorithm (\texttt{pennylane\_cmt/conedesign.py})}
+    \begin{enumerate}
+      \item \textbf{Statistic.} Compute the \emph{centred} Pearson correlation of the pixel
+            features --- not the uncentred sigmoid co-occurrence, which provably ranks pairs
+            differently from the covariance
+            (\lean{CMT.Corr.cooc\_ranking\_differs\_from\_cov}); centring removes exactly
+            the rank-one brightness term (\lean{CMT.Corr.cov\_eq\_cooc\_sub\_mean\_mul}).
+      \item \textbf{Cone-constrained admission.} Sweep candidate edges by decreasing correlation;
+            admit an edge \emph{only if} the depth-$L$ cone of the readout stays within $k$ qubits.
+      \item \textbf{Capacity merge (optional, global bound).} Keep an edge only while the merged
+            cluster stays within budget $b$; then every cluster has $\le b$ qubits by construction
+            (\lean{CMT.Cluster.cluster\_sizeLe}) and the global bound applies to the graph the
+            algorithm outputs (\lean{CMT.Cluster.finrank\_cmtDLA\_accepted\_le}).
+      \item \textbf{Certificate.} Emit $|B_L(A)|$ and the bound $2\cdot4^{|B_L(A)|}$ with the
+            topology. For the eight-qubit designs this is machine-checked:
+            \lean{CMT.ConeDesign.variance\_ge\_of\_ball\_subset\_coneTwo}.
+    \end{enumerate}
+  \end{block}
+  \begin{alertblock}{The shift in the design rule}
+    \textbf{Bound the cone, do not count the gates.} The gate count was the proxy we started from;
+    the cone is the mechanism the proofs forced us to find.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{System architecture}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      box/.style={draw,rounded corners=2pt,align=center,minimum height=8.5mm,minimum width=22mm,
+                  fill=blue!8,inner sep=3pt},
+      data/.style={box,fill=orange!14},
+      thy/.style={box,fill=green!12},
+      res/.style={box,fill=gray!12},
+      ar/.style={-{Latex[length=2mm]},thick}
+    ]
+    % row 1: data pipeline
+    \node[data] (ds)  {MedMNIST\\ Breast / Pneumonia};
+    \node[data,right=7mm of ds]  (feat) {Feature map\\ $28{\times}28\to n$ features};
+    \node[data,right=7mm of feat](corr) {Centred Pearson\\ correlation matrix};
+    \node[box,right=7mm of corr] (ext)  {Cone-constrained\\ extractor\\ (cap.\ $k$, budget $b$)};
+    \node[box,right=7mm of ext]  (topo) {Entangling\\ topology $E$};
+
+    \draw[ar] (ds)--(feat); \draw[ar] (feat)--(corr); \draw[ar] (corr)--(ext);
+    \draw[ar] (ext)--(topo);
+
+    % row 2: circuit + measurement
+    \node[box,below=10mm of topo] (ans) {Layered ansatz\\ $R_x R_y R_z$ + CZ$(E)$,\; $L=4$};
+    \node[box,left=7mm of ans]    (noise){Depolarising noise\\ $p\in[0,0.10]$};
+    \node[box,left=7mm of noise]  (sim)  {Density-matrix /\\ Pauli-trajectory\\ simulator};
+    \node[box,left=7mm of sim]    (grad) {Gradients\\ (backprop, paired draws)};
+    \node[res,left=7mm of grad]   (stat) {Variance, bootstrap CI,\\ training curves};
+
+    \draw[ar] (topo)--(ans); \draw[ar] (ans)--(noise); \draw[ar] (noise)--(sim);
+    \draw[ar] (sim)--(grad); \draw[ar] (grad)--(stat);
+
+    % row 3: theory side
+    \node[thy,below=10mm of stat]  (lean) {Formal development\\ (Lean 4 + Mathlib)};
+    \node[thy,right=7mm of lean]   (cone) {Cone $B_L(A)$,\\ cone algebra dim};
+    \node[thy,right=7mm of cone]   (bnd)  {Certificate\\ $\mathrm{Var}\ge C_{\min}/2\cdot4^{|B_L|}$};
+    \node[res,right=7mm of bnd]    (cmp)  {Predicted ordering\\ vs.\ measured};
+    \node[res,right=7mm of cmp]    (rep)  {Report + figures\\ (reproducible)};
+
+    \draw[ar,dashed,gray!70] (topo.east) -- ++(0.45,0) |- ($(cone.north)+(0,0.5)$)
+      -- (cone.north);
+    \draw[ar] (lean)--(cone); \draw[ar] (cone)--(bnd); \draw[ar] (bnd)--(cmp);
+    \draw[ar] (stat.south) -- ++(0,-0.5) -| (cmp.north);
+    \draw[ar] (cmp)--(rep);
+
+    \begin{scope}[on background layer]
+      \node[draw=orange!60,dashed,rounded corners,fit=(ds)(topo),inner sep=5pt,
+            label={[orange!60!black,font=\tiny]above:Design stage (data $\to$ topology)}] {};
+      \node[draw=blue!50,dashed,rounded corners,fit=(stat)(ans),inner sep=5pt,
+            label={[blue!50!black,font=\tiny]below left:Measurement stage}] {};
+      \node[draw=green!50!black,dashed,rounded corners,fit=(lean)(rep),inner sep=5pt,
+            label={[green!45!black,font=\tiny]below:Certification stage}] {};
+    \end{scope}
+  \end{tikzpicture}}
+  \\[3pt]
+  {\scriptsize The topology feeds both the simulator and the certificate, so the \emph{same}
+  object is measured and proved about.}
+\end{frame}
+
+% ============================================================== results
+\section{Results and analysis}
+
+\begin{frame}{The design family (8 qubits, $L=4$, readout $Z_0$)}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{design rule} & \textbf{edges (of 28)} & \textbf{gate reduction} &
+    \textbf{cone of $Z_0$} & \textbf{cone alg.\ dim} & \textbf{certified bound} \\
+    \midrule
+    HEA (dense)                & 28 & 0.0\,\%  & all 8 qubits & 65{,}535 & 131{,}072 \\
+    sparsity-only (80th pct)   & 6  & 78.6\,\% & $\{0,1,2\}$  & 63       & 128 \\
+    CMT $b{=}2$ (cluster rule) & 4  & 85.7\,\% & $\{0,1\}$    & 15       & 32 \\
+    \textbf{CC-sparse} (cone, $k{=}2$)     & \textbf{5}  & \textbf{82.1\,\%} & $\{0,1\}$ & \textbf{15} & \textbf{32} \\
+    \textbf{CC-expressive} (cone, $k{=}2$) & \textbf{16} & \textbf{42.9\,\%} & $\{0,1\}$ & \textbf{15} & \textbf{32} \\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \begin{itemize}
+    \item The abstract's \textbf{80\,\% gate reduction is reproduced}: the cone-designed sparse
+          topology keeps 5 of 28 gates, an \textbf{82.1\,\%} reduction.
+    \item Note the last two rows: \textbf{5 gates and 16 gates carry the same certificate}.
+          The gate count is not the explanatory variable.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Result 1 --- gradient variance under noise}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      150 paired parameter draws, variance over all 96 parameters, 95\,\% bootstrap CIs.
+      \medskip
+      \centering\scriptsize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{protocol} & \textbf{ratio} & \textbf{95\,\% CI} \\
+        \midrule
+        per-gate noise (abstract's own) & $49{,}164\times$ & 36{,}644--71{,}009 \\
+        equal \emph{total} channels     & $6.09\times$ & --- \\
+        cone-matched noise              & $6.09\times$ & --- \\
+        no noise (pure ansatz effect)   & $12.6\times$ & 11.5--13.7 \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+      \raggedright
+      The abstract's $35\times$ is \textbf{reproduced and exceeded} under its own protocol; the
+      defensible headline is the strictest control, $\mathbf{6.1\times}$ at $p=0.10$ and
+      $12.6\times$ noiseless.
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]
+        {c2_variance_vs_noise_unmatched.png}\\
+      {\tiny Variance vs.\ depolarising strength, per-gate noise protocol.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Result 1 --- the same comparison under matched budgets}
+  \centering
+  \includegraphics[width=0.48\linewidth,height=0.68\textheight,keepaspectratio]
+    {c2_variance_vs_noise_matched.png}\hfill
+  \includegraphics[width=0.48\linewidth,height=0.68\textheight,keepaspectratio]
+    {c2_variance_vs_noise_conematched.png}
+  \\[2pt]
+  {\footnotesize Left: equal \emph{total} number of depolarising channels. Right: equal noise on
+  the qubits the gradient can see. Both give $6.09\times$ at $p=0.10$ --- the conservative figure,
+  and the one we recommend for reporting.}
+\end{frame}
+
+\begin{frame}{Result 2 --- the prediction only the cone rule makes}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]
+        {c3_off_cone_zero.png}\\
+      {\tiny Gradient magnitude, on-cone vs.\ off-cone parameters.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]
+        {c3_cone_vs_global.png}\\
+      {\tiny Predicted ordering vs.\ measured variance.}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{itemize}
+    \item Every parameter outside the depth-4 cone has gradient \textbf{zero to machine precision}
+          ($\le 3.4\times10^{-16}$), \emph{with} 10\,\% noise as well. In the wider $n\le 14$ sweep
+          the largest off-cone variance observed was $3.2\times10^{-29}$.
+    \item Ordering the design family by \textbf{cone} dimension matches the measured variance on
+          \textbf{11/11} comparable pairs; by \textbf{global} algebra dimension only \textbf{9/14}.
+          In the 72-configuration sweep: cone \textbf{316/316}, global \textbf{55.4\,\%}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Result 3 --- sparsity is a proxy; the cone is the mechanism}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item 4-, 5- and 16-gate designs with the \textbf{same cone} give \textbf{identical}
+              gradient statistics to every printed digit, at every noise level, under both the
+              unmatched and the cone-matched protocol.
+        \item A \textbf{16-gate} design \emph{does not satisfy} the 80\,\% rule and still carries the
+              \emph{same} certificate.
+        \item So the 80\,\% requirement is sufficient in these examples but \textbf{not necessary}.
+      \end{itemize}
+      \begin{block}{Machine-checked}
+        \lean{CMT.ConeDesign.cone\_bound\_independent\_of\_gate\_count}\\
+        \lean{CMT.ConeDesign.ccExpressive\_fails\_the\_eighty\_percent\_rule}\\
+        \lean{CMT.Cone.cone\_bound\_robust\_to\_far\_edges}
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]
+        {c2_gate_count_vs_cone.png}\\
+      {\tiny Gradient variance against gate count and against cone dimension.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Result 4 --- convergence, restated under strict controls}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \footnotesize
+      With a trained head \emph{and a bias} at $p=0.10$ every topology looks alike (loss reduction
+      16--18\,\%, accuracy $0.731$ = the majority-class rate): the bias is fitting the class prior.
+      Remove the bias, so only the circuit can lower the loss:
+      \medskip
+      \centering
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{topology} & \textbf{loss red.\ (40 ep.)} & \textbf{epochs to 90\,\%} \\
+        \midrule
+        HEA (dense)        & $\mathbf{-1.1\,\%}$ (does not train) & never \\
+        sparsity-only      & 5.5\,\%  & 7.3 \\
+        CMT $b{=}2$        & $\mathbf{10.7\,\%}$ & 4.7 \\
+        CC-sparse (cone)   & 3.2\,\%  & 3.3 \\
+        CC-expressive      & 6.1\,\%  & 2.0 \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+      \raggedright
+      \textbf{The $4.6\times$ ratio does not survive.} A speed-up ratio is undefined when the
+      baseline never reaches the level; the correct statement is \emph{the dense ansatz never gets
+      there}.
+      \\[3pt]
+      The noiseless accuracy gain is modest rather than substantial: BreastMNIST $0.765$ (HEA) vs
+      $0.771$--$0.780$ (cone), majority $0.731$; PneumoniaMNIST $0.821$ vs $0.810$--$0.838$,
+      majority $0.625$.
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]
+        {c4_training_p0.1_z0_nobias_breastmnist.png}\\
+      {\tiny Training at $p=0.10$, readout $Z_0$, no bias, BreastMNIST.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Result 5 --- does it scale?}
+  \centering
+  \includegraphics[width=0.47\linewidth,height=0.62\textheight,keepaspectratio]{c5_cone_scaling.png}\hfill
+  \includegraphics[width=0.47\linewidth,height=0.62\textheight,keepaspectratio]{c6_variance_scaling.png}
+  \\[3pt]
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}\footnotesize
+      \textbf{Combinatorially.} The certified cone algebra stays at dimension $15$ all the way to
+      $n=32$, while the dense algebra is $4^{n}-1$.
+    \end{column}
+    \begin{column}{0.47\textwidth}\footnotesize
+      \textbf{Measured} (noiseless, $L=4$). Variance ratio against the dense ansatz:
+      $2.0\times$ ($n{=}4$) $\to$ $12.0\times$ ($n{=}8$) $\to$ $86.6\times$ ($n{=}14$).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Analysis --- what is proved, what is measured, what is not}
+  \scriptsize
+  \begin{tabular}{@{}p{7.6cm}p{2.2cm}p{4.5cm}@{}}
+    \toprule
+    \textbf{Statement} & \textbf{Status} & \textbf{Evidence} \\
+    \midrule
+    Sparsity / bounded degree provide no certificate; any connected topology gives
+      $\mathfrak{su}(2^n)$
+      & \proved & \lean{Conn.finrank\_cmtDLA\_ge\_of\_connected} \\
+    Depth-$L$ Heisenberg evolution stays inside the depth-$L$ ball
+      & \proved & \lean{Cone.suppIn\_of\_coneReach}, \lean{Heis.circuitConj\_mem\_coneSpan} \\
+    Cone algebra dimension $\le 2\cdot4^{|B_L(A)|}$, hence $\mathrm{Var}\ge C_{\min}/32$ here
+      & \proved & \lean{ConeDesign.\newline variance\_ge\_of\_ball\_subset\_coneTwo} \\
+    Off-cone gradients are identically zero
+      & \proved & \lean{Cone.heisGrad\_eq\_zero\_of\_coneReach} \\
+    Certificate is independent of the gate count
+      & \proved & \lean{ConeDesign.\newline cone\_bound\_independent\_of\_gate\_count} \\
+    No ansatz is immune to noise; sparsity buys a depth gain only
+      & \proved & \lean{contraction\_bound\_exponential}, \lean{contraction\_depth\_gain} \\
+    \midrule
+    $6.09\times$ variance at $p=0.10$ (strict controls), $12.6\times$ noiseless, $49{,}164\times$
+      per-gate protocol & \measured & \S3 of the results document \\
+    Cone ordering concordant 11/11 (316/316 in the wide sweep) & \measured & \S4, \S6 \\
+    Advantage grows with $n$: $2.0\to12.0\to86.6\times$ & \measured & \S6b \\
+    Dense ansatz does not train at $p=0.10$ without a bias & \measured & \S5.4 \\
+    \midrule
+    The $1/\dim$ \emph{rate} (measured slope $-0.19$, not $-1$) & \notest & bound is loose;
+      circuits are far from a 2-design \\
+    Advantage for a global (all-qubit) observable & \notest & cone is then the whole register \\
+    The $4.6\times$ convergence ratio & \notest & baseline never reaches the level \\
+    Whether cone-bounded designs are classically simulable & \notest & open in the literature \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item The variance bound is a \textbf{lower} bound and is \textbf{not tight}. The measured
+          variance does not fall like $1/\dim$, because at these depths the circuits are far from a
+          2-design on the cone algebra --- the hypothesis of the variance theorem. What the data
+          support is the \emph{ordering} by cone dimension, not the exponent.
+    \item The advantage is \textbf{specific to a local readout}. With an all-qubit observable at
+          depth 4 the cone is the whole register and the rule gives nothing.
+    \item The $49{,}164\times$ figure is \textbf{protocol-dependent}. The defensible headline is
+          $6.1\times$ cone-matched at $p=0.10$, with $12.6\times$ noiseless.
+    \item Noisy training used a Pauli-trajectory unravelling of the depolarising channel, validated
+          against the density-matrix simulator (max deviation $0.0227$ against a Monte-Carlo
+          standard error of $0.0183$ --- within $3\sigma$).
+    \item Accuracies must be read against the majority-class rate ($0.731$ BreastMNIST,
+          $0.625$ PneumoniaMNIST). The learning gains here are modest.
+    \item Two datasets, up to $n=14$ simulated qubits, no hardware run.
+  \end{itemize}
+\end{frame}
+
+% ========================================================= contribution
+\section{Contributions}
+
+\begin{frame}{Contributions}
+  \footnotesize
+  \begin{enumerate}
+    \item \textbf{A negative result that redirects the most commonly used design parameter.} Sparsity,
+          bounded degree and gate-count budgets provably certify nothing about the dynamical Lie
+          algebra: a degree-2 path already generates $\mathfrak{su}(2^{n})$, and every connected
+          topology does. A cut budget does not restore the bound.
+    \item \textbf{A certifying criterion that does work.} The bounded-cluster bound
+          $\dim\mathfrak g\le 2\sum_c 4^{|c|}$ with its sharpness, its dichotomy, and the
+          variance/shot-count corollaries derived in the correct direction with hypotheses visible.
+    \item \textbf{The observable-aware causal-cone refinement} --- the central contribution.
+          The cone itself is prior work (Uvarov--Biamonte 2021 define it and bound the variance by
+          its size); what is new here is a cone bound read off the \emph{entangling graph} at
+          \emph{finite depth}, hence enforceable at design time, and proved separate from the global
+          algebra (\lean{CMT.Novelty.global\_dla\_does\_not\_determine\_finite\_depth\_cone},
+          \lean{CMT.Novelty.cone\_certificate\_is\_observable\_specific}):
+          a bound in the depth alone, uniform in $n$ and in $L$ when the readout sits inside a
+          cluster, a cone--cluster common refinement, exact vanishing of off-cone gradients, and
+          the correspondence between the combinatorial cone and the circuit's actual Heisenberg
+          evolution.
+    \item \textbf{A data-driven extractor that satisfies the hypothesis by construction} ---
+          centred correlation (the uncentred statistic provably ranks pairs differently) plus
+          cone-constrained, capacity-constrained admission, so the emitted topology comes with a
+          non-vacuous certificate rather than an expectation.
+    \item \textbf{A controlled measurement protocol and a re-measurement of every headline claim}
+          under three noise-matching protocols with paired draws and bootstrap intervals ---
+          including the corrections: the $35\times$ is protocol-dependent, the $4.6\times$ does not
+          survive, and noise immunity is unavailable in principle.
+    \item \textbf{The whole theory is machine-checked} (Lean 4 + Mathlib), with no added
+          assumptions --- which is how the gap in the original chain of reasoning was identified in
+          the first place.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Take-away}
+  \begin{enumerate}
+    \item \textbf{82.1\,\%} fewer entangling gates, with a certified cone algebra of dimension
+          $\le 32$ against $4^{8}-1=65{,}535$.
+    \item \textbf{49{,}164$\times$} the dense gradient variance at $p=0.10$ under the original
+          protocol; \textbf{6.1$\times$} under the strictest control; \textbf{12.6$\times$}
+          noiseless.
+    \item \textbf{4, 5 and 16} gates give identical gradient statistics at equal cone: the cone,
+          not sparsity, is the mechanism.
+    \item Off-cone gradients are \textbf{exactly zero} --- a falsifiable prediction the global rule
+          does not make, confirmed to machine precision.
+    \item The advantage \textbf{grows with the register}: $2.0\times$ at $n=4$ to $86.6\times$ at
+          $n=14$.
+  \end{enumerate}
+  \begin{alertblock}{One sentence}
+    Design the entangling structure so that the algebra generated inside the readout's causal cone
+    stays small --- the gate count was only ever a proxy for that.
+  \end{alertblock}
+\end{frame}
+
+% =========================================================== references
+\section{References}
+
+\begin{frame}[allowframebreaks]{References}
+  \tiny
+  \begin{thebibliography}{99}
+  \bibitem{lieb1972} E.~H. Lieb and D.~W. Robinson, ``The finite group velocity of quantum spin
+  systems,'' \emph{Communications in Mathematical Physics}, vol.~28, no.~3, pp.~251--257, 1972.
+  \bibitem{peruzzo2014} A.~Peruzzo, J.~McClean, P.~Shadbolt, M.-H. Yung, X.-Q. Zhou, P.~J. Love,
+  A.~Aspuru-Guzik, and J.~L. O'Brien, ``A variational eigenvalue solver on a photonic quantum
+  processor,'' \emph{Nature Communications}, vol.~5, p.~4213, 2014.
+  \bibitem{farhi2014qaoa} E.~Farhi, J.~Goldstone, and S.~Gutmann, ``A quantum approximate
+  optimization algorithm,'' arXiv:1411.4028, 2014.
+  \bibitem{kandala2017} A.~Kandala, A.~Mezzacapo, K.~Temme, M.~Takita, M.~Brink, J.~M. Chow, and
+  J.~M. Gambetta, ``Hardware-efficient variational quantum eigensolver for small molecules and
+  quantum magnets,'' \emph{Nature}, vol.~549, no.~7671, pp.~242--246, 2017.
+  \bibitem{preskill2018} J.~Preskill, ``Quantum computing in the NISQ era and beyond,''
+  \emph{Quantum}, vol.~2, p.~79, 2018.
+  \bibitem{mcclean2018} J.~R. McClean, S.~Boixo, V.~N. Smelyanskiy, R.~Babbush, and H.~Neven,
+  ``Barren plateaus in quantum neural network training landscapes,'' \emph{Nature Communications},
+  vol.~9, no.~1, p.~4812, 2018.
+  \bibitem{mitarai2018} K.~Mitarai, M.~Negoro, M.~Kitagawa, and K.~Fujii, ``Quantum circuit
+  learning,'' \emph{Physical Review A}, vol.~98, no.~3, p.~032309, 2018.
+  \bibitem{bravyi2018} S.~Bravyi, D.~Gosset, and R.~K\"onig, ``Quantum advantage with shallow
+  circuits,'' \emph{Science}, vol.~362, no.~6412, pp.~308--311, 2018.
+  \bibitem{bergholm2018} V.~Bergholm et al., ``PennyLane: automatic differentiation of hybrid
+  quantum-classical computations,'' arXiv:1811.04968, 2018.
+  \bibitem{havlicek2019} V.~Havl\'i\v{c}ek, A.~D. C\'orcoles, K.~Temme, A.~W. Harrow, A.~Kandala,
+  J.~M. Chow, and J.~M. Gambetta, ``Supervised learning with quantum-enhanced feature spaces,''
+  \emph{Nature}, vol.~567, no.~7747, pp.~209--212, 2019.
+  \bibitem{schuld2019} M.~Schuld, V.~Bergholm, C.~Gogolin, J.~Izaac, and N.~Killoran, ``Evaluating
+  analytic gradients on quantum hardware,'' \emph{Physical Review A}, vol.~99, no.~3, p.~032331,
+  2019.
+  \bibitem{sim2019} S.~Sim, P.~D. Johnson, and A.~Aspuru-Guzik, ``Expressibility and entangling
+  capability of parameterized quantum circuits for hybrid quantum-classical algorithms,''
+  \emph{Advanced Quantum Technologies}, vol.~2, no.~12, p.~1900070, 2019.
+  \bibitem{grimsley2019} H.~R. Grimsley, S.~E. Economou, E.~Barnes, and N.~J. Mayhall, ``An
+  adaptive variational algorithm for exact molecular simulations on a quantum computer,''
+  \emph{Nature Communications}, vol.~10, p.~3007, 2019.
+  \bibitem{cerezo2021cost} M.~Cerezo, A.~Sone, T.~Volkoff, L.~Cincio, and P.~J. Coles, ``Cost
+  function dependent barren plateaus in shallow parametrized quantum circuits,'' \emph{Nature
+  Communications}, vol.~12, no.~1, p.~1791, 2021.
+  \bibitem{uvarov2021} A.~V. Uvarov and J.~D. Biamonte, ``On barren plateaus and cost function
+  locality in variational quantum algorithms,'' \emph{Journal of Physics A}, vol.~54, no.~24,
+  p.~245301, 2021.
+  \bibitem{marrero2021} C.~O. Marrero, M.~Kieferov\'a, and N.~Wiebe, ``Entanglement-induced barren
+  plateaus,'' \emph{PRX Quantum}, vol.~2, no.~4, p.~040316, 2021.
+  \bibitem{wang2021} S.~Wang, E.~Fontana, M.~Cerezo, K.~Sharma, A.~Sone, L.~Cincio, and P.~J.
+  Coles, ``Noise-induced barren plateaus in variational quantum algorithms,'' \emph{Nature
+  Communications}, vol.~12, no.~1, p.~6961, 2021.
+  \bibitem{pesah2021} A.~Pesah, M.~Cerezo, S.~Wang, T.~Volkoff, A.~T. Sornborger, and P.~J. Coles,
+  ``Absence of barren plateaus in quantum convolutional neural networks,'' \emph{Physical Review
+  X}, vol.~11, no.~4, p.~041011, 2021.
+  \bibitem{bittel2021} L.~Bittel and M.~Kliesch, ``Training variational quantum algorithms is
+  NP-hard,'' \emph{Physical Review Letters}, vol.~127, no.~12, p.~120502, 2021.
+  \bibitem{skolik2021} A.~Skolik, M.~Cattelan, S.~Yarkoni, T.~B\"ack, and V.~Dunjko, ``Layerwise
+  learning for quantum neural networks,'' \emph{Quantum Machine Intelligence}, vol.~3, no.~1, p.~5,
+  2021.
+  \bibitem{cerezo2021vqa} M.~Cerezo et al., ``Variational quantum algorithms,'' \emph{Nature
+  Reviews Physics}, vol.~3, no.~9, pp.~625--644, 2021.
+  \bibitem{holmes2022} Z.~Holmes, K.~Sharma, M.~Cerezo, and P.~J. Coles, ``Connecting ansatz
+  expressibility to gradient magnitudes and barren plateaus,'' \emph{PRX Quantum}, vol.~3, no.~1,
+  p.~010313, 2022.
+  \bibitem{larocca2022} M.~Larocca, P.~Czarnik, K.~Sharma, G.~Muraleedharan, P.~J. Coles, and
+  M.~Cerezo, ``Diagnosing barren plateaus with tools from quantum optimal control,''
+  \emph{Quantum}, vol.~6, p.~824, 2022.
+  \bibitem{anschuetz2022} E.~R. Anschuetz and B.~T. Kiani, ``Quantum variational algorithms are
+  swamped with traps,'' \emph{Nature Communications}, vol.~13, no.~1, p.~7760, 2022.
+  \bibitem{du2022qas} Y.~Du, T.~Huang, S.~You, M.-H. Hsieh, and D.~Tao, ``Quantum circuit
+  architecture search for variational quantum algorithms,'' \emph{npj Quantum Information}, vol.~8,
+  p.~62, 2022.
+  \bibitem{larocca2023over} M.~Larocca, N.~Ju, D.~Garc\'ia-Mart\'in, P.~J. Coles, and M.~Cerezo,
+  ``Theory of overparametrization in quantum neural networks,'' \emph{Nature Computational
+  Science}, vol.~3, no.~6, pp.~542--551, 2023.
+  \bibitem{qida2023} D.~Materia, L.~Ratini, and L.~Guidoni, ``Quantum information driven ansatz
+  (QIDA): shallow-depth empirical ans\"atze from mutual-information matrices,'' arXiv:2309.15287,
+  2023.
+  \bibitem{yang2023} J.~Yang, R.~Shi, D.~Wei, Z.~Liu, L.~Zhao, B.~Ke, H.~Pfister, and B.~Ni,
+  ``MedMNIST v2: a large-scale lightweight benchmark for 2D and 3D biomedical image
+  classification,'' \emph{Scientific Data}, vol.~10, no.~1, p.~41, 2023.
+  \bibitem{ragone2024} M.~Ragone et al., ``A Lie algebraic theory of barren plateaus for deep
+  parameterized quantum circuits,'' \emph{Nature Communications}, vol.~15, no.~1, p.~7172, 2024.
+  \bibitem{fontana2024} E.~Fontana et al., ``Characterizing barren plateaus in quantum ans\"atze
+  with the adjoint representation,'' \emph{Nature Communications}, vol.~15, no.~1, p.~7171, 2024.
+  \bibitem{cerezo2024rethink} M.~Cerezo et al., ``Does provable absence of barren plateaus imply
+  classical simulability? Or, why we need to rethink variational quantum computing,''
+  arXiv:2312.09121, 2023--2024.
+  \bibitem{singkanipa2025} P.~Singkanipa and D.~A. Lidar, ``Beyond unital noise in variational
+  quantum algorithms: noise-induced barren plateaus and limit sets,'' \emph{Quantum}, 2025.
+  \bibitem{dealcantara2025} P.~A.~S. de Alc\^antara, ``Lie groups for quantum complexity and barren
+  plateau theory,'' 2025.
+  \bibitem{dlagen2025} ``Generalization analysis of quantum neural networks using dynamical Lie
+  algebras,'' 2025.
+  \bibitem{zhang2025datadriven} B.~Zhang et al., ``Quantum-data-driven dynamical transition in
+  quantum learning,'' \emph{npj Quantum Information}, 2025.
+  \bibitem{mandal2026} S.~Mandal, M.~Daughtry, and E.~R. Mucciolo, ``Separation of statistical
+  complexity and trainability in variational quantum circuits,'' arXiv:2606.18580, 2026.
+  \bibitem{jordanlie2026} ``Beyond the dynamical Lie algebra: Jordan--Lie structure and
+  a\ldots,'' arXiv:2604.25760, 2026.
+  \bibitem{paradox2026} ``Beyond the expressivity--trainability paradox: a dynamical Lie algebra
+  perspective on navigating barren plateaus in quantum machine learning,'' arXiv:2606.31536, 2026.
+  \bibitem{tradeoff2026} ``Breaking the one-dimensional expressibility--trainability tradeoff,''
+  arXiv:2607.04598, 2026.
+  \bibitem{sparselong2026} ``Variational learning with sparse long-range entangling gates,''
+  arXiv:2607.07547, 2026.
+  \bibitem{taskaligned2026} ``Defeating barren plateaus with task-aligned symmetry,''
+  arXiv:2607.12100, 2026.
+  \bibitem{shallowqaoa2026} ``Dynamical Lie algebras cannot describe shallow QAOA,''
+  arXiv:2608.04252, 2026.
+  \end{thebibliography}
+\end{frame}
+
+% ================================================================ thanks
+\begin{frame}[plain]
+  \vfill
+  \begin{center}
+    {\Huge \textbf{Thank you}}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}

@@ -1,0 +1,226 @@
+{
+  "experiment": "cuda/G3-scaling",
+  "claim": "the readout gradient variance decays with n only as fast as the readout's cone grows; a cone held at fixed size gives a variance that does not decay",
+  "widths": [
+    6,
+    8,
+    10,
+    12
+  ],
+  "n_layers": 4,
+  "observable": "z0",
+  "mode": "statevector",
+  "backend": {
+    "device": "lightning.qubit",
+    "mode": "statevector",
+    "interface": "autograd",
+    "diff_method": "adjoint",
+    "gpu": false,
+    "torch_device": null,
+    "notes": [
+      "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+      "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+    ]
+  },
+  "samples": 25,
+  "noise": 0.0,
+  "trajectories": null,
+  "seed": 0,
+  "families": {
+    "cone_sparse": {
+      "points": [
+        {
+          "n_qubits": 6,
+          "n_edges": 2,
+          "cone_size": 2,
+          "cone_dla_dimension": 15,
+          "global_dla_dimension": 36,
+          "proved_cone_bound": 32,
+          "variance": 0.08945352369563904,
+          "variance_clipped": 0.08945352369563904,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 8,
+          "n_edges": 3,
+          "cone_size": 2,
+          "cone_dla_dimension": 15,
+          "global_dla_dimension": 87,
+          "proved_cone_bound": 32,
+          "variance": 0.10885786543977614,
+          "variance_clipped": 0.10885786543977614,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 10,
+          "n_edges": 7,
+          "cone_size": 2,
+          "cone_dla_dimension": 15,
+          "global_dla_dimension": 282,
+          "proved_cone_bound": 32,
+          "variance": 0.09631134517331143,
+          "variance_clipped": 0.09631134517331143,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 12,
+          "n_edges": 11,
+          "cone_size": 2,
+          "cone_dla_dimension": 15,
+          "global_dla_dimension": 4365,
+          "proved_cone_bound": 32,
+          "variance": 0.10074769763290507,
+          "variance_clipped": 0.10074769763290507,
+          "sampling_variance_of_estimator": 0.0
+        }
+      ],
+      "fit": {
+        "base": 1.011781031921354,
+        "prefactor": 0.0887286065961553,
+        "r_squared": 0.13522322423305755,
+        "n_points": 4,
+        "log_slope": 0.011712175834342592
+      },
+      "cone_constant_in_n": true
+    },
+    "chain": {
+      "points": [
+        {
+          "n_qubits": 6,
+          "n_edges": 5,
+          "cone_size": 5,
+          "cone_dla_dimension": 1023,
+          "global_dla_dimension": 4095,
+          "proved_cone_bound": 2048,
+          "variance": 0.018717958933520008,
+          "variance_clipped": 0.018717958933520008,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 8,
+          "n_edges": 7,
+          "cone_size": 5,
+          "cone_dla_dimension": 1023,
+          "global_dla_dimension": 65535,
+          "proved_cone_bound": 2048,
+          "variance": 0.01776523870167916,
+          "variance_clipped": 0.01776523870167916,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 10,
+          "n_edges": 9,
+          "cone_size": 5,
+          "cone_dla_dimension": 1023,
+          "global_dla_dimension": 1048575,
+          "proved_cone_bound": 2048,
+          "variance": 0.0195640815660576,
+          "variance_clipped": 0.0195640815660576,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 12,
+          "n_edges": 11,
+          "cone_size": 5,
+          "cone_dla_dimension": 1023,
+          "global_dla_dimension": 16777215,
+          "proved_cone_bound": 2048,
+          "variance": 0.017059096091007038,
+          "variance_clipped": 0.017059096091007038,
+          "sampling_variance_of_estimator": 0.0
+        }
+      ],
+      "fit": {
+        "base": 0.9909438568422014,
+        "prefactor": 0.019809330927879638,
+        "r_squared": 0.15392063867656836,
+        "n_points": 4,
+        "log_slope": -0.009097399292107441
+      },
+      "cone_constant_in_n": true
+    },
+    "dense": {
+      "points": [
+        {
+          "n_qubits": 6,
+          "n_edges": 15,
+          "cone_size": 6,
+          "cone_dla_dimension": 4095,
+          "global_dla_dimension": 4095,
+          "proved_cone_bound": 8192,
+          "variance": 0.0064455759850446485,
+          "variance_clipped": 0.0064455759850446485,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 8,
+          "n_edges": 28,
+          "cone_size": 8,
+          "cone_dla_dimension": 65535,
+          "global_dla_dimension": 65535,
+          "proved_cone_bound": 131072,
+          "variance": 0.0017275616792860812,
+          "variance_clipped": 0.0017275616792860812,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 10,
+          "n_edges": 45,
+          "cone_size": 10,
+          "cone_dla_dimension": 1048575,
+          "global_dla_dimension": 1048575,
+          "proved_cone_bound": 2097152,
+          "variance": 0.00038528821157507567,
+          "variance_clipped": 0.00038528821157507567,
+          "sampling_variance_of_estimator": 0.0
+        },
+        {
+          "n_qubits": 12,
+          "n_edges": 66,
+          "cone_size": 12,
+          "cone_dla_dimension": 16777215,
+          "global_dla_dimension": 16777215,
+          "proved_cone_bound": 33554432,
+          "variance": 0.0001376288096660943,
+          "variance_clipped": 0.0001376288096660943,
+          "sampling_variance_of_estimator": 0.0
+        }
+      ],
+      "fit": {
+        "base": 0.5209964344810428,
+        "prefactor": 0.3099451408201505,
+        "r_squared": 0.9950764836506749,
+        "n_points": 4,
+        "log_slope": -0.6520120808586314
+      },
+      "cone_constant_in_n": false
+    }
+  },
+  "_environment": {
+    "timestamp_utc": "2026-09-22T17:21:33+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/cuda/run_all.py --outdir results/cuda --samples 25 --widths 6 8 10 12 --noise 0.0 0.05 --epochs 6 --trajectories 8",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

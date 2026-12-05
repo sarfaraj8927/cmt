@@ -1,0 +1,187 @@
+{
+  "experiment": "cuda/G0-benchmark",
+  "mode": "statevector",
+  "n_layers": 4,
+  "widths": [
+    6,
+    8,
+    10,
+    12
+  ],
+  "repeats": 3,
+  "devices": {
+    "lightning.qubit": {
+      "backend": {
+        "device": "lightning.qubit",
+        "mode": "statevector",
+        "interface": "autograd",
+        "diff_method": "adjoint",
+        "gpu": false,
+        "torch_device": null,
+        "notes": []
+      },
+      "points": [
+        {
+          "n_qubits": 6,
+          "seconds_mean": 0.00637761666651689,
+          "seconds_min": 0.005819009999868285,
+          "seconds_std": 0.0009071485369352288,
+          "repeats": 3,
+          "state_bytes": 1024
+        },
+        {
+          "n_qubits": 8,
+          "seconds_mean": 0.009896436333292513,
+          "seconds_min": 0.009448858999803633,
+          "seconds_std": 0.00052122160185167,
+          "repeats": 3,
+          "state_bytes": 4096
+        },
+        {
+          "n_qubits": 10,
+          "seconds_mean": 0.01164754333331075,
+          "seconds_min": 0.011473479999949632,
+          "seconds_std": 0.0002909250998788952,
+          "repeats": 3,
+          "state_bytes": 16384
+        },
+        {
+          "n_qubits": 12,
+          "seconds_mean": 0.013133106666676516,
+          "seconds_min": 0.01246489000004658,
+          "seconds_std": 0.000697851585631837,
+          "repeats": 3,
+          "state_bytes": 65536
+        }
+      ]
+    },
+    "default.qubit": {
+      "backend": {
+        "device": "default.qubit",
+        "mode": "statevector",
+        "interface": "autograd",
+        "diff_method": "backprop",
+        "gpu": false,
+        "torch_device": null,
+        "notes": []
+      },
+      "points": [
+        {
+          "n_qubits": 6,
+          "seconds_mean": 0.07700719566658638,
+          "seconds_min": 0.032791928999813535,
+          "seconds_std": 0.07625815200048157,
+          "repeats": 3,
+          "state_bytes": 1024
+        },
+        {
+          "n_qubits": 8,
+          "seconds_mean": 0.08582037566657164,
+          "seconds_min": 0.04473194999991392,
+          "seconds_std": 0.06885557466126632,
+          "repeats": 3,
+          "state_bytes": 4096
+        },
+        {
+          "n_qubits": 10,
+          "seconds_mean": 0.1053739986665884,
+          "seconds_min": 0.058603419000064605,
+          "seconds_std": 0.07032013168519524,
+          "repeats": 3,
+          "state_bytes": 16384
+        },
+        {
+          "n_qubits": 12,
+          "seconds_mean": 0.1680345013334469,
+          "seconds_min": 0.0949959790000321,
+          "seconds_std": 0.1003212741980727,
+          "repeats": 3,
+          "state_bytes": 65536
+        }
+      ]
+    }
+  },
+  "gpu_over_cpu_speedup": {},
+  "stack": {
+    "nvidia_smi": null,
+    "torch": {
+      "torch": false,
+      "cuda": false,
+      "devices": []
+    },
+    "pennylane_devices": [
+      {
+        "name": "lightning.gpu",
+        "available": false,
+        "error": "DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+        "seconds": null
+      },
+      {
+        "name": "lightning.kokkos",
+        "available": false,
+        "error": "DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed.",
+        "seconds": null
+      },
+      {
+        "name": "lightning.qubit",
+        "available": true,
+        "error": null,
+        "seconds": 0.0018982100000357605
+      },
+      {
+        "name": "default.qubit",
+        "available": true,
+        "error": null,
+        "seconds": 0.0012229600001774088
+      },
+      {
+        "name": "default.mixed",
+        "available": true,
+        "error": null,
+        "seconds": 0.0013431000002128712
+      }
+    ],
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "gpu_usable": false
+  },
+  "_environment": {
+    "timestamp_utc": "2026-09-22T16:51:59+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/cuda/run_all.py --outdir results/cuda --samples 25 --widths 6 8 10 12 --noise 0.0 0.05 --epochs 6 --trajectories 8",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

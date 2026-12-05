@@ -1,0 +1,599 @@
+{
+  "experiment": "cuda/G1-off-cone-gradients",
+  "claim": "parameters whose generator acts outside the depth-L causal cone of the readout have exactly zero gradient, with and without noise",
+  "design_file": "results/cuda/design_n8_L4.json",
+  "n_qubits": 8,
+  "n_layers": 4,
+  "cone_depth": 4,
+  "observable": "z0",
+  "observable_support": [
+    0
+  ],
+  "samples": 25,
+  "noise": 0.05,
+  "seed": 0,
+  "input": [
+    2.0010741575072397,
+    0.8475599579967072,
+    0.12872212178963477,
+    0.05192309835763666,
+    2.5549638088547897,
+    2.867506216098801,
+    1.9058024965549174,
+    2.291781036806348
+  ],
+  "results": {
+    "cone_sparse": {
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "off_cone_qubits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "circuit": {
+        "n_qubits": 8,
+        "n_layers": 4,
+        "n_edges": 3,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "observable": "z0",
+        "observable_support": [
+          0
+        ],
+        "noise": 0.0,
+        "pad_channels_per_layer": 0,
+        "n_parameters": 96,
+        "entangling_gates": 12,
+        "depolarising_sites": 56
+      },
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 87,
+      "proved_cone_bound": 32,
+      "statevector": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 3.4970941073519946e-16,
+        "mean_abs_off_cone": 3.3742602274897666e-17,
+        "max_abs_on_cone": 0.9526309061238276,
+        "mean_abs_on_cone": 0.2280007143448024,
+        "ratio_off_to_on": 1.533808399417287e-15,
+        "seconds": 0.344134794999718,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "statevector",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "density": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 1.6653345369377348e-16,
+        "mean_abs_off_cone": 3.44274253170879e-17,
+        "max_abs_on_cone": 0.3662954115292547,
+        "mean_abs_on_cone": 0.07964724911819457,
+        "ratio_off_to_on": 2.0908877021809243e-15,
+        "seconds": 13.808212640999955,
+        "noise": 0.05,
+        "backend": {
+          "device": "default.mixed",
+          "mode": "density",
+          "interface": "autograd",
+          "diff_method": "backprop",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "CPU density matrix: no CUDA-enabled Torch found"
+          ]
+        }
+      },
+      "trajectory": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 3.142017895862992e-16,
+        "mean_abs_off_cone": 3.334751787156896e-17,
+        "max_abs_on_cone": 0.9353269717655572,
+        "mean_abs_on_cone": 0.198717658027682,
+        "ratio_off_to_on": 1.5811468024775629e-15,
+        "seconds": 0.5570918620001066,
+        "noise": 0.05,
+        "trajectories": 8,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "trajectory",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "off_cone_zero_to_machine_precision": true,
+      "max_abs_off_cone_over_modes": 3.4970941073519946e-16
+    },
+    "cone_expressive": {
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "off_cone_qubits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "circuit": {
+        "n_qubits": 8,
+        "n_layers": 4,
+        "n_edges": 16,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "observable": "z0",
+        "observable_support": [
+          0
+        ],
+        "noise": 0.0,
+        "pad_channels_per_layer": 0,
+        "n_parameters": 96,
+        "entangling_gates": 64,
+        "depolarising_sites": 160
+      },
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 4110,
+      "proved_cone_bound": 32,
+      "statevector": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 2.5404212154050976e-16,
+        "mean_abs_off_cone": 2.2413682350918973e-17,
+        "max_abs_on_cone": 0.8323041057359678,
+        "mean_abs_on_cone": 0.2135082860373052,
+        "ratio_off_to_on": 1.189846662420035e-15,
+        "seconds": 0.2954402459999983,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "statevector",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "density": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 2.0816681711721685e-16,
+        "mean_abs_off_cone": 2.419175757984565e-17,
+        "max_abs_on_cone": 0.3178307213870812,
+        "mean_abs_on_cone": 0.10237449700288576,
+        "ratio_off_to_on": 2.0333854935702296e-15,
+        "seconds": 24.68721436700025,
+        "noise": 0.05,
+        "backend": {
+          "device": "default.mixed",
+          "mode": "density",
+          "interface": "autograd",
+          "diff_method": "backprop",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "CPU density matrix: no CUDA-enabled Torch found"
+          ]
+        }
+      },
+      "trajectory": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 3.400058012914542e-16,
+        "mean_abs_off_cone": 1.9631400280300496e-17,
+        "max_abs_on_cone": 0.918997240958119,
+        "mean_abs_on_cone": 0.2101310585215589,
+        "ratio_off_to_on": 1.6180654287075344e-15,
+        "seconds": 0.5244573330001003,
+        "noise": 0.05,
+        "trajectories": 8,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "trajectory",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "off_cone_zero_to_machine_precision": true,
+      "max_abs_off_cone_over_modes": 3.400058012914542e-16
+    },
+    "chain": {
+      "cone": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cone_size": 5,
+      "off_cone_qubits": [
+        5,
+        6,
+        7
+      ],
+      "circuit": {
+        "n_qubits": 8,
+        "n_layers": 4,
+        "n_edges": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "observable": "z0",
+        "observable_support": [
+          0
+        ],
+        "noise": 0.0,
+        "pad_channels_per_layer": 0,
+        "n_parameters": 96,
+        "entangling_gates": 28,
+        "depolarising_sites": 88
+      },
+      "cone_dla_dimension": 1023,
+      "global_dla_dimension": 65535,
+      "proved_cone_bound": 2048,
+      "statevector": {
+        "n_on_cone_parameters": 60,
+        "n_off_cone_parameters": 36,
+        "max_abs_off_cone": 1.6631661325927638e-16,
+        "mean_abs_off_cone": 1.7912232087722826e-17,
+        "max_abs_on_cone": 0.7566383296321516,
+        "mean_abs_on_cone": 0.06207985187410705,
+        "ratio_off_to_on": 2.6790755492869586e-15,
+        "seconds": 0.31345084600025075,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "statevector",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "density": {
+        "n_on_cone_parameters": 60,
+        "n_off_cone_parameters": 36,
+        "max_abs_off_cone": 3.0531133177191805e-16,
+        "mean_abs_off_cone": 2.2080897215307197e-17,
+        "max_abs_on_cone": 0.2556862967488469,
+        "mean_abs_on_cone": 0.022798547795288254,
+        "ratio_off_to_on": 1.3391700844867687e-14,
+        "seconds": 12.866714084999785,
+        "noise": 0.05,
+        "backend": {
+          "device": "default.mixed",
+          "mode": "density",
+          "interface": "autograd",
+          "diff_method": "backprop",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "CPU density matrix: no CUDA-enabled Torch found"
+          ]
+        }
+      },
+      "trajectory": {
+        "n_on_cone_parameters": 60,
+        "n_off_cone_parameters": 36,
+        "max_abs_off_cone": 2.5689492850686224e-16,
+        "mean_abs_off_cone": 2.1301152554086428e-17,
+        "max_abs_on_cone": 0.7809836069235242,
+        "mean_abs_on_cone": 0.06352465457433822,
+        "ratio_off_to_on": 4.044019290277872e-15,
+        "seconds": 0.5257253129998389,
+        "noise": 0.05,
+        "trajectories": 8,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "trajectory",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "off_cone_zero_to_machine_precision": true,
+      "max_abs_off_cone_over_modes": 3.0531133177191805e-16
+    },
+    "pairs": {
+      "cone": [
+        0,
+        1
+      ],
+      "cone_size": 2,
+      "off_cone_qubits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "circuit": {
+        "n_qubits": 8,
+        "n_layers": 4,
+        "n_edges": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "observable": "z0",
+        "observable_support": [
+          0
+        ],
+        "noise": 0.0,
+        "pad_channels_per_layer": 0,
+        "n_parameters": 96,
+        "entangling_gates": 16,
+        "depolarising_sites": 64
+      },
+      "cone_dla_dimension": 15,
+      "global_dla_dimension": 60,
+      "proved_cone_bound": 32,
+      "statevector": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 3.452099717193846e-16,
+        "mean_abs_off_cone": 2.984979663493784e-17,
+        "max_abs_on_cone": 0.9196528229267846,
+        "mean_abs_on_cone": 0.21935425109127693,
+        "ratio_off_to_on": 1.5737555575147574e-15,
+        "seconds": 0.29726591600001484,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "statevector",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "density": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 2.7755575615628914e-16,
+        "mean_abs_off_cone": 2.5235290730040088e-17,
+        "max_abs_on_cone": 0.41236244395016286,
+        "mean_abs_on_cone": 0.0970442052446564,
+        "ratio_off_to_on": 2.8600961330617147e-15,
+        "seconds": 12.436528272000032,
+        "noise": 0.05,
+        "backend": {
+          "device": "default.mixed",
+          "mode": "density",
+          "interface": "autograd",
+          "diff_method": "backprop",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "CPU density matrix: no CUDA-enabled Torch found"
+          ]
+        }
+      },
+      "trajectory": {
+        "n_on_cone_parameters": 24,
+        "n_off_cone_parameters": 72,
+        "max_abs_off_cone": 3.3772897672923463e-16,
+        "mean_abs_off_cone": 2.8588060897240074e-17,
+        "max_abs_on_cone": 0.9365782278601279,
+        "mean_abs_on_cone": 0.1855655741121249,
+        "ratio_off_to_on": 1.8199980160391577e-15,
+        "seconds": 0.39605272499966304,
+        "noise": 0.05,
+        "trajectories": 8,
+        "backend": {
+          "device": "lightning.qubit",
+          "mode": "trajectory",
+          "interface": "autograd",
+          "diff_method": "adjoint",
+          "gpu": false,
+          "torch_device": null,
+          "notes": [
+            "lightning.gpu: DeviceError: Device lightning.gpu does not exist. Make sure the required plugin is installed.",
+            "lightning.kokkos: DeviceError: Device lightning.kokkos does not exist. Make sure the required plugin is installed."
+          ]
+        }
+      },
+      "off_cone_zero_to_machine_precision": true,
+      "max_abs_off_cone_over_modes": 3.452099717193846e-16
+    }
+  },
+  "verdict": {
+    "families_checked": [
+      "cone_sparse",
+      "cone_expressive",
+      "chain",
+      "pairs"
+    ],
+    "all_off_cone_zero": true
+  },
+  "_environment": {
+    "timestamp_utc": "2026-09-22T16:53:06+00:00",
+    "host": "modal",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.11.14",
+    "command": "/workspace/request-project/cmt_exp/cuda/run_all.py --outdir results/cuda --samples 25 --widths 6 8 10 12 --noise 0.0 0.05 --epochs 6 --trajectories 8",
+    "git": {
+      "commit": "df7bfa940f8438512a92a148365e5dd2ce065959",
+      "dirty": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pennylane": "0.45.1",
+      "pennylane_lightning": "unknown",
+      "torch": null,
+      "jax": null,
+      "cupy": null,
+      "cuquantum": null,
+      "qiskit": "1.2.4",
+      "qiskit_aer": "0.15.1",
+      "iqm.iqm_client": "35.0.3",
+      "matplotlib": null
+    },
+    "cuda": null,
+    "torch": null
+  }
+}

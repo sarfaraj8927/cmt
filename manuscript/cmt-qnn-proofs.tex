@@ -1,0 +1,1529 @@
+% !TeX program = tectonic
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\usepackage{microtype}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\gcmt}{\mathfrak{g}_{\mathrm{CMT}}}
+\newcommand{\dime}{\dim}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Adj}{\mathrm{Adj}}
+\newcommand{\ball}{\mathcal{B}}
+\newcommand{\Reach}{\mathrm{Reach}}
+\newcommand{\ConeReach}{\mathrm{ConeReach}}
+\newcommand{\var}{\delta[\partial L]}
+\newcommand{\Fq}{\mathbb{F}_{2}}
+\newcommand{\lean}[1]{\par\vspace{2pt}{\raggedright\noindent\textit{\small Machine-checked:}\ \texttt{\small #1}\par}}
+\newcommand{\paperref}[1]{\textsf{\small [#1]}}
+
+\title{\bf Proofs for \emph{Correlation-mapped topologies}:\\
+a self-contained mathematical companion}
+\author{Companion note to the manuscript \texttt{manuscript/cmt-qnn.tex}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note supplies human-readable, complete mathematical proofs of the theorems of the
+manuscript.  It is self-contained: \S\ref{sec:setup} fixes the Pauli (Weyl) formalism and proves
+the four algebraic facts everything else rests on; \S\S\ref{sec:conn}--\ref{sec:noise} then prove
+the connectivity theorems, the cluster bounds, the extractor guarantee, the (conditional)
+variance and shot bounds, the whole causal-cone development, and the noise statements.  Every
+statement is given in the exact form in which it is machine-checked, with the corresponding Lean
+declaration named underneath, so that the written proof and the formal proof can be compared
+hypothesis by hypothesis.  Where the formal statement is weaker, or carries a hypothesis that
+the informal prose in the main text leaves implicit, this is said explicitly in a remark rather
+than smoothed over; see in particular Remarks~\ref{rem:2design} and~\ref{rem:extractorscope}.
+Two steps that an earlier version of this note asserted rather than proved --- that a nonempty
+connected set of qubits is chain-built, and that the depth-$L$ Heisenberg evolution of the
+observable under the actual gate exponentials stays inside the causal cone --- are now proved,
+in Lemma~\ref{lem:chainbuiltconn} and in \S\ref{sec:physcone} respectively.
+\end{abstract}
+
+\tableofcontents
+
+\section*{How to read this note}
+\addcontentsline{toc}{section}{How to read this note}
+
+Results are identified by the label key they carry in the main manuscript, printed as
+\paperref{thm:connected} next to the statement, and by the name of the Lean declaration that
+checks them, printed underneath as a \emph{Machine-checked} line.  The written proof is the
+mathematician's argument; it is not a transliteration of the formal proof, but it follows the
+same induction invariants, and the hypotheses are those of the formal statement verbatim.  The
+formal development is corroboration of the written proof, not a substitute for it.
+
+Three conventions are used throughout.  Pauli strings are handled through symplectic labels over
+$\Fq$; the symplectic form decides commutation, and the commutator of two anticommuting Pauli
+strings is a nonzero multiple of their product.  All dimensions are real dimensions of real Lie
+subalgebras of the matrix algebra.  Statements about gradient variance are \emph{conditional}:
+they take a Lie-algebraic variance decomposition as a hypothesis and bound one of its
+ingredients; this dependence is made visible in every such statement.
+
+\section{Setting and the four basic facts}
+\label{sec:setup}
+
+\subsection{Weyl operators and symplectic labels}
+
+Fix $n\ge 0$ qubits.  Write $\Fq=\mathbb{Z}/2$, let $\mathcal{H}=(\mathbb{C}^{2})^{\otimes n}$
+have computational basis $\{|u\rangle : u\in\Fq^{n}\}$, and write $\mathrm{Op}(n)$ for the algebra
+of complex $2^{n}\times 2^{n}$ matrices.
+
+\begin{definition}[Labels and Weyl operators]
+\label{def:weyl}
+A \emph{Pauli label} is a vector $p\in(\Fq\times\Fq)^{n}$; we write $p_{j}=(x_{j}(p),z_{j}(p))$
+and call $x(p),z(p)\in\Fq^{n}$ the $X$- and $Z$-parts.  The \emph{Weyl operator} of $p$ is
+\[
+W_{p}\,|u\rangle \;=\; (-1)^{\,z(p)\cdot u}\,|u+x(p)\rangle ,
+\qquad u\in\Fq^{n},
+\]
+where $z\cdot u=\sum_{j}z_{j}u_{j}\in\Fq$ and $(-1)^{t}$ means $+1$ for $t=0$ and $-1$ for
+$t=1$.  The \emph{support} of $p$ is $\supp(p)=\{j : p_{j}\neq(0,0)\}$; we say $p$ is
+\emph{supported in} $S\subseteq[n]$, written $\supp(p)\subseteq S$, when $p_{j}=0$ for $j\notin S$.
+Labels add componentwise in $\Fq$, so $p+p=0$ and there are exactly $4^{|S|}$ labels supported in
+$S$.
+\lean{CMT.W, CMT.PauliLabel}
+\end{definition}
+
+Up to a phase, $\{W_{p}\}$ is the set of $n$-qubit Pauli strings: $W$ of the label with
+$p_{j}=(1,0)$ is $X_{j}$, of $p_{j}=(0,1)$ is $Z_{j}$, and $Y_{j}=iX_{j}Z_{j}$ is $i$ times $W$
+of $p_{j}=(1,1)$.  Phase conventions are irrelevant below: every statement is about real spans of
+the operators $W_{p}$ and $iW_{p}$, which are phase-insensitive.
+
+\begin{definition}[Symplectic form]
+\label{def:symp}
+For labels $p,q$ put
+\[
+\langle p,q\rangle \;=\; \sum_{j=1}^{n}\bigl(x_{j}(p)z_{j}(q)+x_{j}(q)z_{j}(p)\bigr)\;\in\;\Fq .
+\]
+It is $\Fq$-bilinear and symmetric, and $\langle p,q\rangle = z(q)\cdot x(p) + z(p)\cdot x(q)$.
+\lean{CMT.symp, CMT.symp\_eq\_dotB}
+\end{definition}
+
+\begin{lemma}[Product law]
+\label{lem:product}
+For all labels $p,q$,
+\[
+W_{p}W_{q} \;=\; (-1)^{\,z(p)\cdot x(q)}\;W_{p+q} .
+\]
+In particular $W_{p}W_{q}=(-1)^{\langle p,q\rangle}W_{q}W_{p}$: two Pauli strings commute when
+$\langle p,q\rangle=0$ and anticommute when $\langle p,q\rangle=1$.
+\lean{CMT.W\_mul}
+\end{lemma}
+
+\begin{proof}
+Evaluate both sides on a basis vector.  Applying $W_{q}$ first,
+\[
+W_{p}W_{q}|u\rangle
+= (-1)^{z(q)\cdot u}\,W_{p}|u+x(q)\rangle
+= (-1)^{z(q)\cdot u}(-1)^{z(p)\cdot(u+x(q))}\,|u+x(p)+x(q)\rangle ,
+\]
+while $W_{p+q}|u\rangle=(-1)^{(z(p)+z(q))\cdot u}|u+x(p)+x(q)\rangle$.  The two therefore differ
+by the constant sign $(-1)^{z(p)\cdot x(q)}$, which is the claim.  Exchanging $p$ and $q$ gives
+$W_{q}W_{p}=(-1)^{z(q)\cdot x(p)}W_{p+q}$, and dividing one identity by the other,
+$W_{p}W_{q}=(-1)^{z(p)\cdot x(q)+z(q)\cdot x(p)}W_{q}W_{p}=(-1)^{\langle p,q\rangle}W_{q}W_{p}$,
+since $p+q=q+p$.
+\end{proof}
+
+\begin{remark}[Phase convention]
+The formalization represents $W_{p}$ by the matrix with entries
+$(W_{p})_{u,v}=[\,v=u+x(p)\,]\,(-1)^{z(p)\cdot u}$, which is the transpose of the operator used
+here; in that convention the product law reads $W_{p}W_{q}=(-1)^{z(q)\cdot x(p)}W_{p+q}$.  The
+two phases differ by exchanging $p$ and $q$, and everything below depends only on their sum
+$\langle p,q\rangle$, so no statement is affected.
+\end{remark}
+
+\begin{lemma}[Commutator dichotomy]
+\label{lem:commutator}
+For all $c,c'\in\mathbb{C}$ and all labels $p,q$,
+\[
+[\,c\,W_{p},\,c'W_{q}\,] \;=\; c\,c'\Bigl((-1)^{z(p)\cdot x(q)}-(-1)^{z(q)\cdot x(p)}\Bigr)W_{p+q}.
+\]
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item if $\langle p,q\rangle=0$ the commutator is $0$;
+\item if $\langle p,q\rangle=1$ the commutator is $\pm 2\,c\,c'\,W_{p+q}$, and it is nonzero as
+soon as $c,c'\neq0$.
+\end{enumerate}
+\lean{CMT.lie\_smul\_W, CMT.lie\_smul\_W\_of\_symp\_zero, CMT.Cone.lie\_W\_ne\_zero\_of\_symp\_one}
+\end{lemma}
+
+\begin{proof}
+The displayed identity is Lemma~\ref{lem:product} applied to both orders, using $p+q=q+p$.  Write
+$a=z(p)\cdot x(q)$ and $b=z(q)\cdot x(p)$, so that $a+b=\langle p,q\rangle$ in $\Fq$.  If
+$\langle p,q\rangle=0$ then $a=b$, so the bracket vanishes.  If $\langle p,q\rangle=1$ then
+$\{a,b\}=\{0,1\}$, so $(-1)^{a}-(-1)^{b}=\pm2$; and $W_{p+q}\neq0$ because $W_{p+q}$ has a
+nonzero entry in every column, so the bracket is nonzero whenever $cc'\neq0$.
+\end{proof}
+
+The two commutators quoted in the main text are instances:
+$[Z_{j}Z_{k},X_{k}]=2i\,Z_{j}Y_{k}$ and $[Z_{j}Y_{k},Z_{k}Z_{m}]=2i\,Z_{j}X_{k}Z_{m}$, in each
+case because the two labels have symplectic form $1$ and their sum is the displayed string.
+
+\begin{lemma}[Trace orthogonality and independence]
+\label{lem:indep}
+$\tr W_{0}=2^{n}$ and $\tr W_{p}=0$ for $p\neq0$.  Consequently, for any family of nonzero
+scalars $(z_{p})_{p}$, the operators $\{z_{p}W_{p}\}_{p}$ indexed by \emph{distinct} labels are
+linearly independent over $\mathbb{R}$ (indeed over $\mathbb{C}$).
+\lean{CMT.trace\_W\_of\_ne\_zero, CMT.linearIndependent\_W}
+\end{lemma}
+
+\begin{proof}
+If $x(p)\neq0$ then $W_{p}$ has zero diagonal, since it maps $|u\rangle$ to a different basis
+vector; so $\tr W_{p}=0$.  If $x(p)=0$ and $p\neq0$ then $z(p)\neq0$ and
+$\tr W_{p}=\sum_{u}(-1)^{z(p)\cdot u}$, which vanishes: choosing $j$ with $z_{j}(p)=1$, the
+involution $u\mapsto u+e_{j}$ flips the sign of every summand and pairs the terms off.  Finally
+$\tr W_{0}=\tr\mathbf{1}=2^{n}$.
+
+For independence, suppose $\sum_{p}g_{p}z_{p}W_{p}=0$ with $g_{p}\in\mathbb{R}$ and finitely many
+nonzero.  Fix a label $q$, multiply on the right by $W_{q}$ and take the trace.  By
+Lemma~\ref{lem:product}, $\tr(W_{p}W_{q})=(-1)^{z(p)\cdot x(q)}\tr W_{p+q}$, which is $0$ unless
+$p+q=0$, i.e.\ unless $p=q$ (labels are $2$-torsion).  Hence
+$0=g_{q}z_{q}(-1)^{z(q)\cdot x(q)}2^{n}$, and since $z_{q}\neq0$ and $2^{n}\neq0$ we get
+$g_{q}=0$.
+\end{proof}
+
+\subsection{The ansatz, its generators, and its dynamical Lie algebra}
+
+\begin{definition}[Topology, generators, DLA]
+\label{def:dla}
+A \emph{topology} is a binary relation $E$ on $[n]$ (the active entangling pairs).  Its
+\emph{generator set} is
+\[
+G_{E} \;=\; \{\,iX_{j},\,iY_{j},\,iZ_{j}\;:\;j\in[n]\,\}\;\cup\;\{\,iZ_{j}Z_{k}\;:\;E(j,k)\,\},
+\]
+and $\mathfrak{g}_{E}=\langle G_{E}\rangle_{\mathrm{Lie}}$ is the real Lie subalgebra of
+$\mathrm{Op}(n)$ that it generates.  On labels, write $\mathrm{Gen}_{E}$ for the set of labels of
+the generators: the three nonzero single-qubit labels $\mathrm{sq}_{j}(s,t)$ at each qubit $j$,
+and $\mathrm{sq}_{j}(0,1)+\mathrm{sq}_{k}(0,1)$ for each edge $E(j,k)$.  Here
+$\mathrm{sq}_{j}(s,t)$ is the label equal to $(s,t)$ at $j$ and $0$ elsewhere.
+\lean{CMT.cmtGenerators, CMT.cmtDLA, CMT.IsGen}
+\end{definition}
+
+\begin{definition}[Reachability]
+\label{def:reach}
+$\Reach_{E}$ is the smallest set of labels containing $\mathrm{Gen}_{E}$ and closed under the
+rule
+\[
+p,q\in\Reach_{E},\quad \langle p,q\rangle=1 \;\Longrightarrow\; p+q\in\Reach_{E}.
+\]
+\lean{CMT.Reach}
+\end{definition}
+
+\begin{lemma}[Reachable labels sit in the algebra]
+\label{lem:reach-dla}
+If $p\in\Reach_{E}$ then $z\,W_{p}\in\mathfrak{g}_{E}$ for some $z\in\mathbb{C}\setminus\{0\}$.
+\lean{CMT.InDLA\_of\_reach}
+\end{lemma}
+
+\begin{proof}
+Induction on the derivation of $p\in\Reach_{E}$.  If $p\in\mathrm{Gen}_{E}$ then $zW_{p}$ is
+literally one of the generators listed in Definition~\ref{def:dla}, for a suitable
+$z\in\{-1,i\}$: for the labels of $X_{j}$ and $Z_{j}$ take $z=i$, since $iX_{j}=iW_{p}$ and
+$iZ_{j}=iW_{p}$; for the label $\mathrm{sq}_{j}(1,1)$ take $z=-1$, since
+$W_{\mathrm{sq}_{j}(1,1)}=X_{j}Z_{j}=-iY_{j}$ and hence
+$-W_{\mathrm{sq}_{j}(1,1)}=iY_{j}$; and for an edge label take
+$z=i$, since $Z_{j}Z_{k}=W_{\mathrm{sq}_{j}(0,1)+\mathrm{sq}_{k}(0,1)}$ by
+Lemma~\ref{lem:product} (the phase exponent $z\cdot x$ vanishes for two $Z$-type labels), so that
+$iZ_{j}Z_{k}=iW_{p}$.
+
+For the closure rule, suppose $zW_{p},z'W_{q}\in\mathfrak{g}_{E}$ with $z,z'\neq0$ and
+$\langle p,q\rangle=1$.  A Lie subalgebra is closed under brackets, so
+$[zW_{p},z'W_{q}]\in\mathfrak{g}_{E}$, and by Lemma~\ref{lem:commutator}(ii) this element equals
+$z''W_{p+q}$ with $z''=\pm2zz'\neq0$.
+\end{proof}
+
+\begin{lemma}[From reachability to a dimension bound]
+\label{lem:dimlower}
+Let $S\subseteq[n]$ and suppose every nonzero label supported in $S$ is in $\Reach_{E}$.  Then
+\[
+4^{|S|}-1 \;\le\; \dime_{\mathbb{R}}\mathfrak{g}_{E}.
+\]
+\lean{CMT.finrank\_cmtDLA\_ge\_of\_reach\_all, CMT.Conn.finrank\_cmtDLA\_ge\_of\_chainBuilt}
+\end{lemma}
+
+\begin{proof}
+There are exactly $4^{|S|}$ labels supported in $S$ (Definition~\ref{def:weyl}), hence
+$4^{|S|}-1$ nonzero ones.  By Lemma~\ref{lem:reach-dla} each such label $p$ contributes an
+element $z_{p}W_{p}\in\mathfrak{g}_{E}$ with $z_{p}\neq0$, and by Lemma~\ref{lem:indep} these
+$4^{|S|}-1$ elements are $\mathbb{R}$-linearly independent in $\mathrm{Op}(n)$, hence in the real
+vector space $\mathfrak{g}_{E}$ containing them.  A real vector space containing $m$ independent
+vectors has dimension at least $m$.
+\end{proof}
+
+\begin{remark}
+$\su(2^{n})$ has real dimension $4^{n}-1$, and $\mathfrak{g}_{E}$ is contained in it (all
+generators are traceless and anti-Hermitian, and both properties pass to brackets).  So a lower
+bound $4^{n}-1\le\dime_{\mathbb{R}}\mathfrak{g}_{E}$ is the statement
+$\mathfrak{g}_{E}=\su(2^{n})$.  Only the lower bound is used below, and only it is formalized.
+\end{remark}
+\section{Connectivity: the induction, in full}
+\label{sec:conn}
+
+This section proves the theorems of \S3 of the manuscript.  The whole content is one induction,
+whose invariant is stated in Proposition~\ref{prop:chainreach}; everything else is bookkeeping.
+The mechanism is the pair of commutators quoted in the main text, and it is isolated here as
+Lemma~\ref{lem:coreextend}.
+
+Throughout, $\Adj(E)$ is the symmetrization of $E$: $\Adj(E)(u,v)$ iff $E(u,v)$ or $E(v,u)$.
+
+\begin{definition}[Connected build-up]
+\label{def:chainbuilt}
+The family of \emph{chain-built} vertex sets of $E$ is the smallest family of subsets of $[n]$
+that contains every singleton $\{v\}$ and is closed under the rule: if $S$ is chain-built,
+$g\in S$, $w\notin S$ and $\Adj(E)(g,w)$, then $S\cup\{w\}$ is chain-built.
+\lean{CMT.Conn.ChainBuilt}
+\end{definition}
+
+\begin{definition}[Internal connectivity]
+\label{def:connectedon}
+Write $\Adj_{S}(E)$ for adjacency restricted to $S$:
+\[
+\Adj_{S}(E)(u,v)\quad\text{iff}\quad u\in S,\ v\in S\ \text{and}\ \Adj(E)(u,v).
+\]
+A set $S$ is \emph{internally connected} if any two of its vertices are
+joined by a path of active edges that never leaves $S$; equivalently, if any two vertices of $S$
+are related by the reflexive--transitive closure of $\Adj_{S}(E)$.  For $S=[n]$ this is ordinary
+connectedness of $E$.
+\lean{CMT.Conn.AdjOn, CMT.Conn.ConnectedOn, CMT.Conn.Connected}
+\end{definition}
+
+\begin{lemma}[Chain-built $=$ nonempty and internally connected]
+\label{lem:chainbuiltconn}
+$S\subseteq[n]$ is chain-built for $E$ if and only if $S$ is nonempty and internally connected.
+\lean{CMT.Conn.chainBuilt\_of\_connectedOn, CMT.Conn.connectedOn\_of\_chainBuilt,
+CMT.Conn.chainBuilt\_iff\_connectedOn}
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$)  Induction on the build-up.  A singleton $\{v\}$ is nonempty, and its only pair
+is $(v,v)$, joined by the empty path.  For the step let $S$ be nonempty and internally connected
+and let $S'=S\cup\{w\}$ with $g\in S$, $w\notin S$ and $\Adj(E)(g,w)$; then $S'$ is nonempty.
+Every $\Adj_{S}(E)$-path is an $\Adj_{S'}(E)$-path, because $S\subseteq S'$, so every vertex of
+$S$ is still joined to $g$ inside $S'$; and $w$ is joined to $g$ by the single edge $\{g,w\}$,
+whose endpoints both lie in $S'$.  So every vertex of $S'$ is joined to $g$ inside $S'$.  The
+relation $\Adj_{S'}(E)$ is symmetric, hence so is its reflexive--transitive closure, and
+therefore any $u,v\in S'$ are joined by going $u\to g$ and then reversing $v\to g$.
+
+($\Leftarrow$)  Let $S$ be nonempty and internally connected and fix $v_{0}\in S$.  We grow a
+chain-built subset $T\subseteq S$, starting from $T=\{v_{0}\}$, which is chain-built.  Suppose
+$T\subsetneq S$ is chain-built; pick $u\in T$ (so $u\in S$) and $v\in S\setminus T$.  Internal
+connectivity gives a path $u=c_{0},c_{1},\dots,c_{m}=v$ with all $c_{i}\in S$ and
+$\Adj(E)(c_{i},c_{i+1})$.  Let $i$ be the last index with $c_{i}\in T$; it exists because
+$c_{0}\in T$, and $i<m$ because $c_{m}\notin T$.  Then $c_{i}\in T$, $c_{i+1}\in S\setminus T$
+and $\Adj(E)(c_{i},c_{i+1})$, so $T\cup\{c_{i+1}\}$ is chain-built, is still contained in $S$,
+and is strictly larger.  Since $|S|$ is finite the process stops, and it can only stop at $T=S$.
+\end{proof}
+
+\begin{remark}
+Only the direction ($\Leftarrow$) is used below, and it is used twice: for an arbitrary connected
+set of qubits in Theorem~\ref{thm:component} and for the whole register in
+Theorem~\ref{thm:connected}.  Isolating it as a lemma is what keeps the second of those from
+having to repeat the argument.
+\end{remark}
+
+\begin{lemma}[Core extension step]
+\label{lem:coreextend}
+Let $S\subseteq[n]$ and suppose
+\begin{equation}
+\text{(IH)}\qquad \text{every nonzero label supported in } S \text{ lies in } \Reach_{E}.
+\tag{IH}
+\end{equation}
+Let $g\in S$, let $w\notin S$ with $\Adj(E)(g,w)$, and let $u$ be a label supported in $S$ whose
+$X$-component at $g$ equals $1$, i.e.\ $x_{g}(u)=1$.  Then for every $(s,t)\neq(0,0)$,
+\[
+u+\mathrm{sq}_{w}(s,t)\;\in\;\Reach_{E}.
+\]
+\lean{CMT.core\_extend, CMT.Conn.core\_extend\_set}
+\end{lemma}
+
+\begin{proof}
+Write $Z_{g}=\mathrm{sq}_{g}(0,1)$, $X_{g}=\mathrm{sq}_{g}(1,0)$ for the corresponding labels, and
+let $T=\mathrm{sq}_{g}(0,1)+\mathrm{sq}_{w}(0,1)$ be the edge label of $\{g,w\}$, which is a
+generator, so $T\in\Reach_{E}$.  Note $u_{w}=0$ because $u$ is supported in $S$ and $w\notin S$.
+
+\emph{Step 1: $u+Z_{g}\in\Reach_{E}$.}  The label $u+Z_{g}$ is supported in $S$ (both summands
+are), and it is nonzero because its $X$-component at $g$ is $x_{g}(u)+0=1$.  Apply (IH).
+
+\emph{Step 2: $u+\mathrm{sq}_{w}(0,1)\in\Reach_{E}$.}  Compute the symplectic form of
+$p=u+Z_{g}$ against $T$.  All components of $T$ have zero $X$-part, so only the terms
+$x_{j}(p)z_{j}(T)$ survive, and $z(T)$ is supported on $\{g,w\}$:
+\[
+\langle u+Z_{g},\,T\rangle \;=\; x_{g}(u+Z_{g}) + x_{w}(u+Z_{g}) \;=\; 1 + 0 \;=\; 1 .
+\]
+Hence the closure rule applies and $(u+Z_{g})+T\in\Reach_{E}$.  Since $Z_{g}+Z_{g}=0$, that sum
+is exactly $u+\mathrm{sq}_{w}(0,1)$.  (In operator terms this is the move
+$[Z_{g}Z_{w},\,\text{$X$-carrying string at }g]\propto\text{string}\cdot Z_{w}$, i.e.\ the first
+of the two commutators quoted in the main text.)
+
+\emph{Step 3: rotate the new qubit.}  If $(s,t)=(0,1)$ we are done by Step 2.  Otherwise $s=1$.
+Consider the single-qubit label $c=\mathrm{sq}_{w}(s,t+1)$, which is nonzero (its $X$-part is
+$s=1$), hence a generator, hence in $\Reach_{E}$.  With $p=u+\mathrm{sq}_{w}(0,1)$, whose
+component at $w$ is $(0,1)$ and which is otherwise supported in $S\not\ni w$,
+\[
+\langle p, c\rangle \;=\; x_{w}(p)\,z_{w}(c) + x_{w}(c)\,z_{w}(p) \;=\; 0\cdot(t+1) + s\cdot 1 \;=\; 1 .
+\]
+So $p+c\in\Reach_{E}$, and at $w$ the components add to $(0+s,\,1+t+1)=(s,t)$, while off $w$
+nothing changed.  That is $u+\mathrm{sq}_{w}(s,t)$.
+\end{proof}
+
+\begin{proposition}[The induction invariant]
+\label{prop:chainreach}
+If $S$ is chain-built for $E$, then every nonzero label supported in $S$ lies in $\Reach_{E}$.
+\lean{CMT.Conn.reach\_of\_chainBuilt, CMT.reach\_of\_backwardConnected}
+\end{proposition}
+
+\begin{proof}
+Induction on the build-up of $S$ (Definition~\ref{def:chainbuilt}).
+
+\emph{Base: $S=\{v\}$.}  A nonzero label supported in $\{v\}$ is $\mathrm{sq}_{v}(s,t)$ with
+$(s,t)\neq(0,0)$, i.e.\ one of the three single-qubit generators at $v$.
+
+\emph{Step: $S'=S\cup\{w\}$ with $g\in S$, $w\notin S$, $\Adj(E)(g,w)$, and (IH) holding for
+$S$.}  Let $p\neq0$ be supported in $S'$.  Split $p=u+\mathrm{sq}_{w}(s,t)$ where $(s,t)=p_{w}$
+and $u$ agrees with $p$ on $S$ and vanishes at $w$; so $u$ is supported in $S$.  Three easy cases
+and one main case.
+
+\emph{(a) $(s,t)=(0,0)$.}  Then $p=u$ is a nonzero label supported in $S$; apply (IH).
+
+\emph{(b) $u=0$.}  Then $p=\mathrm{sq}_{w}(s,t)$ with $(s,t)\neq(0,0)$, a single-qubit generator.
+
+\emph{(c) $u\neq0$, $(s,t)\neq(0,0)$, and $x_{g}(u)=1$.}  This is exactly
+Lemma~\ref{lem:coreextend}.
+
+\emph{(d) $u\neq0$, $(s,t)\neq(0,0)$, and $x_{g}(u)=0$.}  Put $u'=u+X_{g}$, a label supported in
+$S$ with $x_{g}(u')=0+1=1$, so Lemma~\ref{lem:coreextend} is available for $u'$.  Two subcases,
+according to the $Z$-component of $u$ at $g$.
+
+\quad\emph{(d1) $z_{g}(u)=1$.}  By Lemma~\ref{lem:coreextend},
+$q_{1}=u'+\mathrm{sq}_{w}(s,t)=u+X_{g}+\mathrm{sq}_{w}(s,t)\in\Reach_{E}$.  Also
+$X_{g}\in\Reach_{E}$ as a generator.  Their symplectic form is computed at $g$ only, since
+$X_{g}$ is supported there:
+\[
+\langle q_{1},X_{g}\rangle
+= x_{g}(q_{1})z_{g}(X_{g}) + x_{g}(X_{g})z_{g}(q_{1})
+= x_{g}(q_{1})\cdot 0 + 1\cdot\bigl(z_{g}(u)+0\bigr) = 1 .
+\]
+Hence $q_{1}+X_{g}\in\Reach_{E}$, and $q_{1}+X_{g}=u+\mathrm{sq}_{w}(s,t)=p$ because
+$X_{g}+X_{g}=0$.
+
+\quad\emph{(d2) $z_{g}(u)=0$, so $u_{g}=(0,0)$.}  Split the single-qubit Pauli at $w$ into two
+anticommuting halves: choose $(s_{1},t_{1}),(s_{2},t_{2})$, both nonzero, with
+\[
+s_{1}+s_{2}=s,\qquad t_{1}+t_{2}=t,\qquad s_{1}t_{2}+s_{2}t_{1}=1 .
+\]
+This is possible for each of the three nonzero $(s,t)$: take
+$(0,1)=(1,0)+(1,1)$, $(1,0)=(0,1)+(1,1)$, $(1,1)=(1,0)+(0,1)$; in each case the two summands
+anticommute as single-qubit Paulis, which is precisely $s_{1}t_{2}+s_{2}t_{1}=1$.  Now apply
+Lemma~\ref{lem:coreextend} twice:
+\[
+q_{1}=(u+X_{g})+\mathrm{sq}_{w}(s_{1},t_{1})\in\Reach_{E},
+\qquad
+q_{2}=X_{g}+\mathrm{sq}_{w}(s_{2},t_{2})\in\Reach_{E},
+\]
+the first with the label $u+X_{g}$ (supported in $S$, $X$-component $1$ at $g$), the second with
+the label $X_{g}$ itself (supported in $S$ since $g\in S$, $X$-component $1$ at $g$).  Their
+symplectic form receives contributions from $g$ and from $w$.  At $g$ both labels have component
+$(1,0)$ --- here $u_{g}=0$ is used --- contributing $1\cdot0+1\cdot0=0$; at $w$ the contribution
+is $s_{1}t_{2}+s_{2}t_{1}=1$.  So $\langle q_{1},q_{2}\rangle=1$ and $q_{1}+q_{2}\in\Reach_{E}$.
+Finally
+\[
+q_{1}+q_{2} = u + (X_{g}+X_{g}) + \mathrm{sq}_{w}(s_{1}+s_{2},\,t_{1}+t_{2}) = u+\mathrm{sq}_{w}(s,t) = p . \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Every connected part contributes in full]
+\label{thm:component}
+\paperref{thm:component}
+Let $S\subseteq[n]$ be nonempty and internally connected in the sense of
+Definition~\ref{def:connectedon}, and let $|S|=s$.  Then
+$4^{s}-1\le\dime_{\mathbb{R}}\mathfrak{g}_{E}$.
+\lean{CMT.Conn.finrank\_cmtDLA\_ge\_of\_connectedOn,
+CMT.Conn.finrank\_cmtDLA\_ge\_of\_chainBuilt}
+\end{theorem}
+
+\begin{proof}
+A nonempty internally connected set is chain-built by Lemma~\ref{lem:chainbuiltconn}, so
+Proposition~\ref{prop:chainreach} gives reachability of every nonzero label supported in $S$, and
+Lemma~\ref{lem:dimlower} converts that into the dimension bound.
+\end{proof}
+
+\begin{theorem}[Connectivity, not sparsity, is what matters]
+\label{thm:connected}
+\paperref{thm:connected}
+If $n\ge1$ and $E$ is connected --- every two qubits joined by a path of active edges --- then
+$4^{n}-1\le\dime_{\mathbb{R}}\mathfrak{g}_{E}$.  No hypothesis on the degree, the edge count or
+the numbering of the qubits is needed.  In particular
+$\dime_{\mathbb{R}}\mathfrak{g}_{\mathrm{HEA}}\ge4^{n}-1$ for the all-to-all topology.
+\lean{CMT.Conn.finrank\_cmtDLA\_ge\_of\_connected, CMT.finrank\_cmtDLA\_complete\_ge}
+\end{theorem}
+
+\begin{proof}
+Take $S=[n]$ in Theorem~\ref{thm:component}.  It is nonempty because $n\ge1$, and it is
+internally connected because a path in $\Adj(E)$ never leaves $[n]$, so connectedness of $E$ is
+exactly internal connectivity of $[n]$; Lemma~\ref{lem:chainbuiltconn} then makes $[n]$
+chain-built.  (This is the same argument as in the proof of Lemma~\ref{lem:chainbuiltconn}, which
+is why it is not repeated here.)
+\end{proof}
+
+\begin{theorem}[A sparse, bounded-degree ansatz can be maximally expressive]
+\label{thm:chain}
+\paperref{thm:chain}
+Let $P_{n}$ be the chain $0-1-\cdots-(n-1)$.  Every vertex of $P_{n}$ has degree at most $2$, and
+$4^{n}-1\le\dime_{\mathbb{R}}\mathfrak{g}_{P_{n}}$, although $P_{n}$ has only $n-1$ of the
+$\binom{n}{2}$ possible edges.
+\lean{CMT.pathE\_degree\_le\_two, CMT.finrank\_cmtDLA\_path\_ge}
+\end{theorem}
+
+\begin{proof}
+The neighbours of $j$ in $P_{n}$ are contained in $\{j-1,j+1\}$, so the degree is at most $2$;
+and $P_{n}$ is connected, so Theorem~\ref{thm:connected} applies.  (Equivalently, and this is how
+it is formalized, the chain is \emph{backward connected}: every qubit $m>0$ is joined to $m-1<m$,
+so the build-up of Definition~\ref{def:chainbuilt} can be run along the natural order.)
+\end{proof}
+
+\begin{corollary}[No polynomial bound from sparsity]
+\label{cor:nopoly}
+\paperref{cor:nopoly}
+For every $c\in\mathbb{R}$ and $k\in\mathbb{N}$ there is an $n$ with
+$\dime_{\mathbb{R}}\mathfrak{g}_{P_{n}}>c\,n^{k}$.
+\lean{CMT.dim\_not\_polynomially\_bounded}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:chain}, $\dime\mathfrak{g}_{P_{n}}\ge4^{n}-1$, and $4^{n}-1>cn^{k}$ for all
+large $n$ because $4^{n}/n^{k}\to\infty$.
+\end{proof}
+
+\begin{theorem}[A cut budget buys back no bound]
+\label{thm:cutbudget}
+\paperref{thm:cutbudget}
+Fix a cluster size $b\ge1$ and let $E$ consist of all pairs inside the consecutive clusters
+$\{0,\dots,b-1\},\{b,\dots,2b-1\},\dots$ \emph{together with} one bridge edge $\{m-1,m\}$ at each
+cluster boundary $m\equiv0 \pmod b$ --- a cut of $K-1$ edges, $K$ the number of clusters.  Then
+$4^{n}-1\le\dime_{\mathbb{R}}\mathfrak{g}_{E}$.
+\lean{CMT.Conn.clusterBridgeE, CMT.Conn.cut\_edges\_restore\_full\_algebra}
+\end{theorem}
+
+\begin{proof}
+Every qubit $m>0$ has a neighbour of smaller index: if $b\mid m$ then $\{m-1,m\}$ is a bridge
+edge, and otherwise $m-1$ and $m$ lie in the same cluster (they have the same quotient
+$\lfloor\cdot/b\rfloor$, since $m\bmod b\neq0$ implies $\lfloor(m-1)/b\rfloor=\lfloor m/b\rfloor$)
+and are therefore joined by an intra-cluster edge.  So $E$ is connected, indeed backward
+connected, and Theorem~\ref{thm:connected} applies.
+\end{proof}
+
+\begin{remark}[What this does and does not say]
+Theorem~\ref{thm:cutbudget} is about the \emph{global} algebra only.  The quantity that does
+degrade gracefully under a cut budget is the cone algebra of \S\ref{sec:cone}: by
+Theorem~\ref{thm:depthcond}, edges added outside the radius-$r$ ball around the observable change
+neither the depth-$s$ evolution nor the cone bound, for any $s\le r$.
+\end{remark}
+
+\subsection{Why a locality-based counting argument cannot be repaired}
+
+\begin{proposition}[Where the counting argument breaks down]
+\label{prop:counting}
+\paperref{prop:counting}
+Put $\mathrm{count}(n,m)=\sum_{k\le m}\binom{n}{k}3^{k}$, the number of Pauli strings supported on
+at most $m$ qubits.  Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{count}(n,m)\le(m+1)(3n)^{m}$ for $n\ge1$ --- polynomial in $n$ at fixed radius $m$;
+\item $\mathrm{count}(n,n)=4^{n}$ --- at the radius a chain forces, the count is exponential;
+\item if $E$ has maximum degree at most $d$ then $|\ball_{r}(A)|\le|A|(d+1)^{r}$ for every $A$ and
+$r$; hence a graph in which one qubit reaches all others within $r$ steps has $n\le(d+1)^{r}$,
+and for $n>(d+1)^{r}$ no bounded-degree graph has eccentricity $\le r$.  On the chain,
+$\ball_{r}(\{0\})\subseteq\{0,\dots,r\}$, so the eccentricity of an end is $n-1$.
+\end{enumerate}
+\lean{CMT.Cone.countingBound\_le\_poly, CMT.Cone.countingBound\_full,
+CMT.Cone.card\_ball\_le\_of\_maxDegLe, CMT.Cone.card\_le\_of\_maxDegLe\_of\_ball\_eq\_univ,
+CMT.Cone.not\_ball\_eq\_univ\_of\_maxDegLe, CMT.Cone.path\_ball\_subset,
+CMT.Cone.path\_eccentricity\_ge}
+\end{proposition}
+
+\begin{proof}
+(i) For $k\le m$ and $n\ge1$, $\binom{n}{k}3^{k}\le n^{k}3^{k}=(3n)^{k}\le(3n)^{m}$; summing the
+$m+1$ terms gives the bound.
+
+(ii) By the binomial theorem, $\sum_{k=0}^{n}\binom{n}{k}3^{k}=(3+1)^{n}=4^{n}$.
+
+(iii) The ball satisfies $\ball_{r+1}(A)\subseteq\ball_{r}(A)\cup\bigcup_{u\in\ball_{r}(A)}N(u)$
+with $|N(u)|\le d$, so $|\ball_{r+1}(A)|\le|\ball_{r}(A)|(1+d)$; induction on $r$ from
+$|\ball_{0}(A)|=|A|$ gives $|\ball_{r}(A)|\le|A|(d+1)^{r}$.  If $\ball_{r}(\{v\})=[n]$ then
+$n\le(d+1)^{r}$, which is false when $n>(d+1)^{r}$.  For the chain, an induction on $r$ shows
+$\ball_{r}(\{0\})\subseteq\{j:j\le r\}$: true at $r=0$, and a neighbour of a vertex $j\le r$ is
+$j\pm1\le r+1$.  Hence $\ball_{r}(\{0\})\neq[n]$ whenever $r+1<n$.
+\end{proof}
+\section{The cluster criterion}
+\label{sec:cluster}
+
+Throughout this section $B:[n]\to\mathcal{C}$ is a map (a partition of the qubits into
+\emph{clusters}, the classes being the fibres $B^{-1}(c)$), and the standing hypothesis is
+\begin{equation}
+\text{every active edge stays inside a class:}\qquad E(j,k)\ \Longrightarrow\ B(j)=B(k).
+\tag{$\star$}
+\label{eq:star}
+\end{equation}
+
+\begin{definition}[Block-supported labels and the block algebra]
+\label{def:block}
+A label $p$ is \emph{block-supported} (for $B$) when there is a class $c$ with $B(j)=c$ for every
+$j\in\supp(p)$; equivalently, $p$ is supported inside a single class.  The zero label is
+block-supported (vacuously, for every $c$).  Let
+\[
+\mathfrak{b}_{B} \;=\; \operatorname{span}_{\mathbb{R}}\{\,W_{p},\,iW_{p}\;:\;p\ \text{block-supported}\,\}\;\subseteq\;\mathrm{Op}(n).
+\]
+\lean{CMT.BlockSupported, CMT.blockSpan, CMT.blockLie}
+\end{definition}
+
+\begin{lemma}[The block span is a Lie subalgebra containing the generators]
+\label{lem:blocklie}
+Assume \eqref{eq:star}.  Then
+\begin{enumerate}[label=(\roman*)]
+\item $zW_{p}\in\mathfrak{b}_{B}$ for every $z\in\mathbb{C}$ and every block-supported $p$;
+\item $\mathfrak{b}_{B}$ is closed under the commutator;
+\item $G_{E}\subseteq\mathfrak{b}_{B}$, hence $\mathfrak{g}_{E}\subseteq\mathfrak{b}_{B}$.
+\end{enumerate}
+\lean{CMT.smul\_W\_mem\_blockSpan, CMT.blockSpan\_lie\_mem, CMT.finrank\_cmtDLA\_le\_of\_blocks}
+\end{lemma}
+
+\begin{proof}
+(i) Write $z=\alpha+i\beta$ with $\alpha,\beta\in\mathbb{R}$; then
+$zW_{p}=\alpha W_{p}+\beta(iW_{p})$, a real combination of two spanning vectors.
+
+(ii) By bilinearity of the bracket it suffices to check it on spanning vectors, i.e.\ to show
+$[cW_{p},c'W_{q}]\in\mathfrak{b}_{B}$ for $c,c'\in\{1,i\}$ and $p,q$ block-supported, say with
+classes $c_{p},c_{q}$.  If $\langle p,q\rangle=0$ the bracket is $0$ by
+Lemma~\ref{lem:commutator}(i).  If $\langle p,q\rangle=1$ then, by
+Lemma~\ref{lem:commutator}(ii), the bracket is a complex multiple of $W_{p+q}$, and it remains to
+see that $p+q$ is block-supported.  A nonzero symplectic form forces the supports of $p$ and $q$
+to meet: if they were disjoint, every summand of $\langle p,q\rangle$ would vanish.  Pick
+$j\in\supp(p)\cap\supp(q)$; then $c_{p}=B(j)=c_{q}$, so $p$ and $q$ are supported in the same
+class, and so is $p+q$ (its support is contained in the union of the two supports).  Now apply
+(i).
+
+(iii) The single-qubit generators are supported on one qubit, hence in one class.  The edge
+generator $iZ_{j}Z_{k}$ has label supported in $\{j,k\}$, and $B(j)=B(k)$ by \eqref{eq:star}.
+Both are complex multiples of Weyl operators of block-supported labels, so (i) applies.  Since
+$\mathfrak{b}_{B}$ is a real subspace closed under the bracket by (ii), it is a Lie subalgebra,
+and it therefore contains the Lie algebra generated by $G_{E}$.
+\end{proof}
+
+\begin{lemma}[Counting the block-supported labels]
+\label{lem:blockcount}
+Let $N_{B}$ be the number of block-supported labels.  Then
+\[
+N_{B}\;\le\;\sum_{c\,\in\,\mathrm{im}\,B}4^{\,|B^{-1}(c)|},
+\qquad\text{and}\qquad
+N_{B}\;\le\;(n+1)\,4^{b}\ \text{ if every class has at most } b \text{ elements},
+\]
+and $N_{B}\le K4^{b}$ if in addition $B$ takes at most $K$ values.
+\lean{CMT.card\_blockSupported\_le\_sum, CMT.card\_blockSupported\_le}
+\end{lemma}
+
+\begin{proof}
+Every block-supported label is supported inside $B^{-1}(c)$ for some $c$ in the image of $B$, and
+there are exactly $4^{|B^{-1}(c)|}$ labels supported inside that class; summing over $c$
+overcounts (the zero label is counted once per class) and gives the first bound.  If every class
+has at most $b$ elements, each term is at most $4^{b}$, and the image of $B$ has at most $K$
+elements, giving $K4^{b}$; for the second bound use $|\mathrm{im}\,B|\le n$ together with the
+separate count of the zero label: $N_{B}\le 1+n\cdot(4^{b}-1)\le 1+n4^{b}\le(n+1)4^{b}$.
+\end{proof}
+
+\begin{theorem}[Cluster bound; cluster-counting refinement]
+\label{thm:blocksize}
+\paperref{thm:blocksize}, \paperref{thm:blockcount}
+Assume \eqref{eq:star} and $n\ge1$.  Then
+\[
+\dime_{\mathbb{R}}\mathfrak{g}_{E}\;\le\;2\sum_{c\,\in\,\mathrm{im}\,B}4^{\,|B^{-1}(c)|} .
+\]
+If every class has at most $b$ qubits this gives $\dime_{\mathbb{R}}\mathfrak{g}_{E}\le2(n+1)4^{b}$,
+and $\le 2K4^{b}$ if $B$ takes at most $K$ values.
+\lean{CMT.finrank\_cmtDLA\_le\_of\_block\_size, CMT.finrank\_cmtDLA\_le\_sum\_blocks,
+CMT.finrank\_cmtDLA\_le\_of\_block\_count}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:blocklie}, $\mathfrak{g}_{E}\subseteq\mathfrak{b}_{B}$, so
+$\dime_{\mathbb{R}}\mathfrak{g}_{E}\le\dime_{\mathbb{R}}\mathfrak{b}_{B}$.  The space
+$\mathfrak{b}_{B}$ is spanned over $\mathbb{R}$ by the $2N_{B}$ operators $W_{p}$ and $iW_{p}$
+with $p$ block-supported, so its dimension is at most $2N_{B}$.  Apply
+Lemma~\ref{lem:blockcount}.
+\end{proof}
+
+\begin{theorem}[Sharpness and dichotomy]
+\label{thm:dichotomy}
+\paperref{thm:dichotomy}
+Taking one cluster containing all $n$ qubits (i.e.\ $b=n$, so that the cluster topology is the
+complete graph and contains the chain) gives $4^{n}-1\le\dime_{\mathbb{R}}\mathfrak{g}$.  Hence
+the criterion is a dichotomy: clusters of size $\le b$ give the bound $2(n+1)4^{b}$, linear in
+$n$; a single connected component spanning the register gives everything.
+\lean{CMT.finrank\_cmtDLA\_cluster\_self\_ge, CMT.dla\_cluster\_dichotomy}
+\end{theorem}
+
+\begin{proof}
+The one-cluster topology contains every pair $\{j,k\}$ with $j\neq k$, in particular every chain
+edge, so it is connected and Theorem~\ref{thm:connected} applies.  Monotonicity in the edge set
+is immediate from the definition of $\Reach_{E}$: adding edges only adds generators.  The second
+half is Theorem~\ref{thm:blocksize}.
+\end{proof}
+
+\begin{proposition}[The price]
+\label{prop:price}
+\paperref{prop:price}
+With no entangling gates at all, $\dime_{\mathbb{R}}\mathfrak{g}_{\emptyset}\le2(4n+1)$.
+\lean{CMT.finrank\_cmtDLA\_edgeless\_le}
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:blocklie} with $B=\mathrm{id}$, so that the classes are singletons:
+\eqref{eq:star} holds vacuously, and the block-supported labels are the zero label together with
+the $3n$ nonzero single-qubit labels, i.e.\ at most $4n+1$ of them.  Then
+$\dime\mathfrak{g}_{\emptyset}\le2(4n+1)$ as in Theorem~\ref{thm:blocksize}.  (The crude count
+$4n+1$ rather than $3n+1$ is the one that is formalized; it is of course also valid.)
+\end{proof}
+
+\section{The extractor}
+\label{sec:extractor}
+
+\subsection{The statistic}
+
+For data $s\in\mathbb{R}^{M\times n}$ ($M\ge1$ samples, $n$ features) write
+$\bar{s}_{j}=\frac1M\sum_{i}s_{ij}$,
+$\mathrm{cooc}(j,k)=\frac1M\sum_{i}s_{ij}s_{ik}$ and
+$\mathrm{cov}(j,k)=\frac1M\sum_{i}(s_{ij}-\bar{s}_{j})(s_{ik}-\bar{s}_{k})$.
+
+\begin{proposition}[Centring removes exactly the rank-one brightness term]
+\label{prop:centring}
+\paperref{prop:centring}
+$\mathrm{cov}(j,k)=\mathrm{cooc}(j,k)-\bar{s}_{j}\bar{s}_{k}$.
+\lean{CMT.Corr.cov\_eq\_cooc\_sub\_mean\_mul}
+\end{proposition}
+
+\begin{proof}
+Expand: $\sum_{i}(x_{i}-\bar{x})(y_{i}-\bar{y})=\sum_{i}x_{i}y_{i}-\bar{y}\sum_{i}x_{i}
+-\bar{x}\sum_{i}y_{i}+M\bar{x}\bar{y}=\sum_{i}x_{i}y_{i}-M\bar{x}\bar{y}$, and divide by $M$.
+\end{proof}
+
+\begin{proposition}[The uncentred statistic ranks pairs wrongly]
+\label{prop:ranking}
+\paperref{prop:ranking}
+There are data on which $\mathrm{cooc}$ ranks a pair of constant features above a pair of
+perfectly correlated ones while $\mathrm{cov}$ ranks them the other way and gives the constant
+pair the value $0$.
+\lean{CMT.Corr.cooc\_ranking\_differs\_from\_cov}
+\end{proposition}
+
+\begin{proof}
+Take $M=2$, $n=4$, features $0$ and $1$ constant equal to $1$, and features $2,3$ both equal to
+$(0,1)$ across the two samples.  Then $\mathrm{cooc}(0,1)=1$ and $\mathrm{cooc}(2,3)=\tfrac12$,
+so $\mathrm{cooc}$ prefers the constant pair; whereas $\mathrm{cov}(0,1)=0$ and
+$\mathrm{cov}(2,3)=\tfrac12\bigl[(-\tfrac12)^{2}+(\tfrac12)^{2}\bigr]=\tfrac14>0$.
+\end{proof}
+
+\begin{proposition}[Scale invariance]
+\label{prop:affine}
+\paperref{prop:affine}
+$\mathrm{cov}(as+t)=a^{2}\,\mathrm{cov}(s)$ for $a\in\mathbb{R}$ and any per-feature offsets
+$t_{j}$; consequently for $a>0$, thresholding $\mathrm{cov}(as+t)$ at $a^{2}\tau$ selects exactly
+the pairs that thresholding $\mathrm{cov}(s)$ at $\tau$ selects.
+\lean{CMT.Corr.cov\_affine, CMT.Corr.threshold\_scale\_invariant}
+\end{proposition}
+
+\begin{proof}
+The mean of $as_{\cdot j}+t_{j}$ is $a\bar{s}_{j}+t_{j}$, so each centred entry is multiplied by
+$a$ and the offsets cancel; the product of two centred entries is multiplied by $a^{2}$.  For the
+second claim divide the inequality $a^{2}\tau\le a^{2}\mathrm{cov}(s)_{jk}$ by $a^{2}>0$.
+\end{proof}
+
+\begin{proposition}[Thresholding an uncentred sigmoid matrix returns a star]
+\label{prop:rankone}
+\paperref{prop:rankone}
+\begin{enumerate}[label=(\roman*)]
+\item If all entries of $s$ lie in $[\tfrac12,\tfrac34]$ --- as they do after applying the
+logistic function to features in $[0,1]$, since $\sigma(0)=\tfrac12$ and
+$\sigma(1)=0.731\ldots\le\tfrac34$ --- then
+$|\mathrm{cooc}(j,k)-\bar{s}_{j}\bar{s}_{k}|\le\tfrac1{32}$ for all $j,k$.
+\item Let $C$ satisfy $|C_{jk}-m_{j}m_{k}|\le\varepsilon$ with $m\ge0$, let feature $0$ be
+brightest ($m_{j}\le m_{0}$ for all $j$), and suppose every feature $j\neq0$ carries at least one
+pair with $C_{jk}\ge\tau$.  Then at threshold $\tau-2\varepsilon$ every $j\neq0$ is joined to
+feature $0$; the topology is a connected star, so its DLA has dimension $\ge4^{n}-1$.
+\end{enumerate}
+\lean{CMT.Impl.cooc\_sigmoid\_sub\_rankOne\_abs\_le, CMT.Impl.hub\_edge\_of\_edge,
+CMT.Impl.finrank\_cmtDLA\_cooc\_ge}
+\end{proposition}
+
+\begin{proof}
+(i) With $x_{i}=s_{ij}$, $y_{i}=s_{ik}$, the elementary identity
+\[
+M\sum_{i}x_{i}y_{i}-\Bigl(\sum_{i}x_{i}\Bigr)\Bigl(\sum_{i}y_{i}\Bigr)
+=\tfrac12\sum_{i}\sum_{i'}(x_{i}-x_{i'})(y_{i}-y_{i'})
+\]
+holds (expand both sides).  Each factor $|x_{i}-x_{i'}|,|y_{i}-y_{i'}|$ is at most
+$\tfrac34-\tfrac12=\tfrac14$, so the double sum is at most $M^{2}/16$ in absolute value and the
+left-hand side at most $M^{2}/32$.  Dividing by $M^{2}$ turns the left-hand side into
+$\mathrm{cooc}(j,k)-\bar{s}_{j}\bar{s}_{k}$ and gives the bound $1/32$.
+
+(ii) Suppose $C_{jk}\ge\tau$.  Then $m_{j}m_{k}\ge C_{jk}-\varepsilon\ge\tau-\varepsilon$, and
+since $m_{k}\le m_{0}$ and $m_{j}\ge0$ we get $m_{0}m_{j}\ge m_{j}m_{k}\ge\tau-\varepsilon$;
+hence $C_{0j}\ge m_{0}m_{j}-\varepsilon\ge\tau-2\varepsilon$, and likewise $C_{0k}$.  So every
+feature carrying an edge at threshold $\tau$ is a neighbour of feature $0$ at threshold
+$\tau-2\varepsilon$.  Under the hypothesis that every $j\neq0$ carries such an edge, the graph at
+threshold $\tau-2\varepsilon$ contains the star with hub $0$, which is connected; apply
+Theorem~\ref{thm:connected}.
+\end{proof}
+
+\subsection{Capacity-constrained extraction}
+
+The extractor maintains a labelling $f:[n]\to[n]$ whose fibres $\mathrm{cl}_{f}(c)=f^{-1}(c)$ are
+the current clusters.  It starts from $f=\mathrm{id}$ (singletons) and folds over the candidate
+list $e_{1},\dots,e_{m}$ of pairs (in practice sorted by decreasing correlation), where one step
+is
+\[
+\mathrm{step}_{b}(f,(j,k))=
+\begin{cases}
+f, & f(j)=f(k),\\[2pt]
+\mathrm{merge}(f,j,k), & f(j)\neq f(k)\ \text{and}\ |\mathrm{cl}_{f}(f(j))|+|\mathrm{cl}_{f}(f(k))|\le b,\\[2pt]
+f, & \text{otherwise,}
+\end{cases}
+\]
+with $\mathrm{merge}(f,j,k)(z)=f(j)$ if $f(z)=f(k)$, and $f(z)$ otherwise.  Write $f^{\ast}$ for
+the final labelling and let the \emph{accepted} topology be
+\[
+E_{\mathrm{acc}}=\{(j,k)\ \text{a candidate pair}\;:\;f^{\ast}(j)=f^{\ast}(k)\}.
+\]
+\lean{CMT.Cluster.step, CMT.Cluster.cluster, CMT.Cluster.accepted}
+
+\begin{theorem}[The extractor keeps its promise]
+\label{thm:extractor}
+\paperref{thm:extractor}
+Let $b\ge1$.  Then
+\begin{enumerate}[label=(\roman*)]
+\item every cluster of $f^{\ast}$ has at most $b$ qubits;
+\item consequently $\dime_{\mathbb{R}}\mathfrak{g}_{E_{\mathrm{acc}}}\le2(n+1)4^{b}$, and
+$\le2K4^{b}$ when $f^{\ast}$ has at most $K$ clusters;
+\item (non-vacuity) if a candidate pair $e$ passes the acceptance test at the moment it is
+processed --- its endpoints are already in one cluster, or the merge fits in the budget --- then
+$e\in E_{\mathrm{acc}}$.  An edge is dropped only when accepting it would exceed the capacity.
+\end{enumerate}
+\lean{CMT.Cluster.cluster\_sizeLe, CMT.Cluster.finrank\_cmtDLA\_accepted\_le,
+CMT.Cluster.finrank\_cmtDLA\_accepted\_le\_count, CMT.Cluster.accepted\_of\_step,
+CMT.Cluster.step\_accepts}
+\end{theorem}
+
+\begin{proof}
+(i) is the loop invariant ``every class of $f$ has at most $b$ elements''.  It holds initially:
+the classes of $\mathrm{id}$ are singletons and $b\ge1$.  It is preserved by a step.  In the two
+branches where $f$ is unchanged there is nothing to prove.  In the merging branch, let
+$f'=\mathrm{merge}(f,j,k)$.  For the merged label $c_{0}=f(j)$ we have
+$\mathrm{cl}_{f'}(c_{0})\subseteq\mathrm{cl}_{f}(f(j))\cup\mathrm{cl}_{f}(f(k))$: indeed if
+$f'(z)=c_{0}$ then either $f(z)=f(k)$, or $f(z)=f'(z)=c_{0}=f(j)$.  Hence
+$|\mathrm{cl}_{f'}(c_{0})|\le|\mathrm{cl}_{f}(f(j))|+|\mathrm{cl}_{f}(f(k))|\le b$ by the branch
+condition.  For any other label $c\neq c_{0}$ we have
+$\mathrm{cl}_{f'}(c)\subseteq\mathrm{cl}_{f}(c)$ --- if $f'(z)=c$ then $f(z)\neq f(k)$, so
+$f'(z)=f(z)=c$ --- and the invariant for $f$ applies.  By induction over the fold, $f^{\ast}$
+satisfies the invariant.
+
+(ii) Take $B=f^{\ast}$ in Theorem~\ref{thm:blocksize}.  Hypothesis \eqref{eq:star} holds by the
+very definition of $E_{\mathrm{acc}}$: an accepted pair has $f^{\ast}(j)=f^{\ast}(k)$.  Every
+class has at most $b$ elements by (i).
+
+(iii) A step is \emph{monotone}: if $f(x)=f(y)$ then $\mathrm{step}_{b}(f,e)(x)=\mathrm{step}_{b}(f,e)(y)$,
+because in the merging branch $f(x)=f(y)$ implies that $x$ and $y$ are relabelled identically,
+and in the other branches $f$ is unchanged.  Composing, if two qubits share a label at some
+point of the fold they share a label at every later point, and in particular under $f^{\ast}$.
+If $e=(j,k)$ passes the test when processed, then immediately after that step $j$ and $k$ have
+the same label, hence $f^{\ast}(j)=f^{\ast}(k)$, hence $e\in E_{\mathrm{acc}}$.  The final
+sentence is the acceptance test read contrapositively.
+\end{proof}
+
+\begin{remark}[Scope of the guarantee]
+\label{rem:extractorscope}
+Theorem~\ref{thm:extractor} is a statement about the algorithm, not about the data: it holds for
+\emph{any} candidate list, and in particular it does not claim that the clusters it produces are
+the ones a domain expert would choose.  What the ordering by decreasing correlation buys is
+addressed by Propositions~\ref{prop:centring}--\ref{prop:rankone}, which concern the statistic;
+the capacity constraint is what converts the output into a hypothesis of
+Theorem~\ref{thm:blocksize}.  Note also that $E_{\mathrm{acc}}$ is defined by the \emph{final}
+labelling; part (iii) is what rules out the degenerate reading in which the extractor accepts
+nothing.
+\end{remark}
+
+\begin{proposition}[Worked example]
+\label{prop:worked}
+\paperref{prop:worked}
+On the four-feature data $s$ with $s_{ij}=\mathbb{1}[i\ \text{even}]$ for $j\in\{0,1\}$ and
+$s_{ij}=\mathbb{1}[i<2]$ for $j\in\{2,3\}$ ($M=4$), one has $\mathrm{cov}(j,k)=\tfrac14$ when
+$\lfloor j/2\rfloor=\lfloor k/2\rfloor$ and $0$ otherwise.  Thresholding at $\tau=\tfrac1{10}$
+therefore selects $(0,1)$ and $(2,3)$ and rejects $(0,2)$, and the resulting DLA obeys
+$\dime\le64$, against $\ge255$ for any connected four-qubit topology.  The capacity-constrained
+extractor with $b=2$ on the candidate list $(0,1),(2,3),(0,2)$ accepts the first two and rejects
+the third.
+\lean{CMT.Corr.cov\_sBlock, CMT.Corr.blockE\_edges, CMT.Corr.finrank\_cmtDLA\_blockData\_le,
+CMT.Cluster.accepted\_example}
+\end{proposition}
+
+\begin{proof}
+Each column has mean $\tfrac12$, so each centred entry is $\pm\tfrac12$.  Columns $0$ and $1$ are
+equal, as are columns $2$ and $3$, giving $\mathrm{cov}=\tfrac14\cdot 4/4=\tfrac14$ within a pair;
+columns $0$ and $2$ agree on two samples and disagree on two, so the four products cancel and
+$\mathrm{cov}(0,2)=0$.  Thresholding at $\tfrac1{10}$ therefore keeps exactly the within-pair
+edges, which respect the partition $B(j)=\lfloor j/2\rfloor$ into two classes of size two;
+Theorem~\ref{thm:blocksize} with $K=b=2$ gives $\dime\le2\cdot2\cdot4^{2}=64$.  The lower bound
+$4^{4}-1=255$ for a connected topology is Theorem~\ref{thm:connected}.  For the extractor: the
+first two candidates merge singletons into clusters of size $2\le b$ and are accepted, while the
+third would merge two clusters of size $2$ into one of size $4>b=2$ and is rejected; the two
+endpoints $0$ and $2$ end in different clusters, so $(0,2)\notin E_{\mathrm{acc}}$.
+\end{proof}
+
+\section{Trainability: the conditional bounds}
+\label{sec:train}
+
+The results of this section are \emph{conditional} on a Lie-algebraic variance decomposition.
+They are stated exactly as they are formalized: the decomposition is a hypothesis on real
+numbers, and what is proved is the arithmetic consequence.
+
+\begin{lemma}[The variance-sum step needs nonnegativity]
+\label{lem:nonneg}
+\paperref{lem:nonneg}
+Let $(C_{i})_{i\in I}$, $(d_{i})_{i\in I}$ be finite families of reals with $C_{i}\ge0$ and
+$0<d_{i}\le D$ for all $i$.  Then for every $i_{0}$,
+$\;\sum_{i}C_{i}/d_{i}\;\ge\;C_{i_{0}}/D$.  Without $C_{i}\ge0$ the step fails: for
+$C=(-4,1)$, $d=(1,2)$, $D=2$ one has $\sum_{i}C_{i}/d_{i}=-3.5<-2=\min_{i}C_{i}/D$.
+\lean{CMT.variance\_sum\_lower\_bound, CMT.variance\_sum\_needs\_nonneg}
+\end{lemma}
+
+\begin{proof}
+$0<d_{i_{0}}\le D$ and $C_{i_{0}}\ge0$ give $C_{i_{0}}/D\le C_{i_{0}}/d_{i_{0}}$.  Every term
+$C_{i}/d_{i}$ is nonnegative, so the full sum is at least the single term $C_{i_{0}}/d_{i_{0}}$.
+The counterexample is the displayed arithmetic.
+\end{proof}
+
+\begin{theorem}[Explicit variance bound for a clustered topology]
+\label{thm:variance}
+\paperref{thm:variance}
+Assume the decomposition $\var=\sum_{i\in I}C_{i}/d_{i}$ over a nonempty finite index set, with
+$0\le C_{\min}\le C_{i}$, $0<d_{i}$ and $d_{i}\le\dime_{\mathbb{R}}\mathfrak{g}_{E}$ for all $i$.
+Assume \eqref{eq:star} with all classes of size at most $b$.  Then
+\[
+\var\;\ge\;\frac{C_{\min}}{2(n+1)4^{b}} .
+\]
+\lean{CMT.gradient\_variance\_poly\_lower\_bound, CMT.Cluster.gradient\_variance\_lower\_bound\_accepted}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:blocksize}, $D:=2(n+1)4^{b}\ge\dime_{\mathbb{R}}\mathfrak{g}_{E}\ge d_{i}$ for
+every $i$, and $D>0$.  Fix any $i_{0}\in I$.  Lemma~\ref{lem:nonneg} gives
+$\var\ge C_{i_{0}}/D\ge C_{\min}/D$, the last step because $C_{\min}\le C_{i_{0}}$ and $D>0$.
+\end{proof}
+
+\begin{theorem}[Shot complexity]
+\label{thm:shots}
+\paperref{thm:shots}
+Let $A>0$, $g\ge1/A$ and $\log(2/\delta)\ge0$.  Then, for an observable of variance at most $1$
+and target precision $\varepsilon=g/2$,
+\[
+N_{s}\;=\;\frac{2\sigma^{2}}{\varepsilon^{2}}\log\frac2\delta
+\;\le\;\frac{2}{(g/2)^{2}}\log\frac2\delta
+\;=\;\frac{8}{g^{2}}\log\frac2\delta
+\;\le\;8A^{2}\log\frac2\delta .
+\]
+With $A=2(n+1)4^{b}/C_{\min}$ and $g$ the bound of Theorem~\ref{thm:variance} this is
+$O(n^{2}\log(1/\delta))$ at fixed $b$.
+\lean{CMT.shots\_le\_of\_variance\_lower\_bound, CMT.shots\_poly\_of\_block\_topology}
+\end{theorem}
+
+\begin{proof}
+$\sigma^{2}\le1$ gives the first inequality; the middle equality is arithmetic.  From
+$1/A\le g$ and $A,g>0$ we get $1/g\le A$, hence $1/g^{2}\le A^{2}$, and multiplying by
+$8\log(2/\delta)\ge0$ preserves the inequality.
+\end{proof}
+
+\begin{remark}[The direction of the derivation]
+Combining the sampling bound $N_{s}\ge2\sigma^{2}\varepsilon^{-2}\log(2/\delta)$ with a
+\emph{lower} bound on $\sigma^{2}$ yields a lower bound on $N_{s}$, not an upper one; and for a
+bounded observable $\sigma^{2}\le1$, so that expression never carries a $\mathrm{poly}(n)$ factor
+at fixed $\varepsilon$.  The polynomial cost in Theorem~\ref{thm:shots} comes from having to
+resolve a gradient of size $1/\mathrm{poly}(n)$, i.e.\ from $\varepsilon=g/2$.
+\lean{CMT.shots\_bound\_monotone\_in\_variance, CMT.shots\_poly\_of\_gradient\_lower\_bound}
+\end{remark}
+
+\begin{remark}[The $2$-design hypothesis, stated plainly]
+\label{rem:2design}
+Theorem~\ref{thm:variance} assumes (a) the decomposition $\var=\sum_{i}C_{i}/d_{i}$, which is the
+$2$-design formula over the group generated by the ansatz, (b) nonnegativity of the projections
+$C_{i}$, without which Lemma~\ref{lem:nonneg} is false, and (c) a uniform positive lower bound
+$C_{\min}$, which is an assumption about the state and the observable and not a consequence of
+the topology.  Moreover the mechanism the paper proposes is precisely that the clustered ansatz
+\emph{fails} to form a $2$-design on the full group, while (a) assumes a $2$-design on the
+restricted group; the paper reports that the assumption does not hold at the measured depths.
+The theorem is therefore a statement of the form ``if the decomposition holds with nonnegative
+projections bounded below, then the cluster bound forces an inverse-linear variance''; it is not
+an unconditional trainability guarantee, and the experiments are the place where the gap between
+the hypothesis and the measured circuits is quantified.
+\end{remark}
+\section{The causal cone}
+\label{sec:cone}
+
+\begin{definition}[Ball and combinatorial cone]
+\label{def:cone}
+For $A\subseteq[n]$ put $\ball_{0}(A)=A$ and
+\[
+\ball_{r+1}(A)=\ball_{r}(A)\cup\{v : \exists u\in\ball_{r}(A),\ \Adj(E)(u,v)\}.
+\]
+$\ConeReach(E,A,r)$ is the smallest family of labels such that: every label supported in $A$ is in
+$\ConeReach(E,A,r)$ for every $r$; $\ConeReach(E,A,r)\subseteq\ConeReach(E,A,r+1)$; and if
+$p\in\ConeReach(E,A,r)$, $g\in\mathrm{Gen}_{E}$ and $\langle p,g\rangle=1$, then
+$p+g\in\ConeReach(E,A,r+1)$.
+\lean{CMT.Cone.ball, CMT.Cone.ConeReach}
+\end{definition}
+
+\begin{remark}[What the cone models, and how it is tied to the circuit]
+\label{rem:conemodel}
+$\ConeReach$ is the \emph{combinatorial shadow} of $r$ layers of Heisenberg evolution: one round
+of bracketing with one ansatz generator per layer, with vanishing brackets discarded.  The
+theorems of this section are proved about that object.  The physical reading --- that the
+depth-$L$ Heisenberg evolution of the observable \emph{under the actual gate exponentials} is a
+combination of Weyl operators with labels in the cone --- is not assumed: it is proved in
+\S\ref{sec:physcone}, one gate at a time (Theorem~\ref{thm:gatestep}), one layer at a time
+(Theorem~\ref{thm:layerstep}) and for a depth-$L$ circuit (Theorem~\ref{thm:circuitcone}),
+including the closed form of a gate unitary that the nested-commutator expansion rests on.  The
+hypotheses under which it holds --- gates of one layer acting on disjoint qubits, and the
+bookkeeping difference between one bracket per layer and one gate per layer --- are stated there
+explicitly.
+\end{remark}
+
+\begin{theorem}[Causal-cone confinement]
+\label{thm:cone-conf}
+\paperref{thm:cone-conf}
+Every $p\in\ConeReach(E,A,r)$ is supported inside $\ball_{r}(A)$.
+\lean{CMT.Cone.suppIn\_of\_coneReach}
+\end{theorem}
+
+\begin{proof}
+Induction on the derivation.  A label supported in $A$ is supported in
+$\ball_{r}(A)\supseteq A$.  The idle rule uses $\ball_{r}(A)\subseteq\ball_{r+1}(A)$.
+
+For the bracket rule, let $p\in\ConeReach(E,A,r)$ with $\supp(p)\subseteq\ball_{r}(A)$ (induction
+hypothesis), let $g$ be a generator label with $\langle p,g\rangle=1$; we must show
+$\supp(p+g)\subseteq\ball_{r+1}(A)$.  Since $\supp(p+g)\subseteq\supp(p)\cup\supp(g)$ and
+$\ball_{r}(A)\subseteq\ball_{r+1}(A)$, it suffices to prove
+$\supp(g)\subseteq\ball_{r+1}(A)$.
+
+Because $\langle p,g\rangle=1\neq0$, the supports of $p$ and $g$ meet: pick
+$j_{0}\in\supp(p)\cap\supp(g)$, so $j_{0}\in\ball_{r}(A)$.  Every generator is supported on one
+vertex or on one edge.  If $\supp(g)\subseteq\{j\}$ then $j=j_{0}\in\ball_{r}(A)$ and we are
+done.  If $\supp(g)\subseteq\{j,k\}$ with $E(j,k)$, then $j_{0}\in\{j,k\}$, so one endpoint lies
+in $\ball_{r}(A)$; the other is adjacent to it, hence lies in $\ball_{r+1}(A)$ by the definition
+of the ball; and the first lies in $\ball_{r+1}(A)$ too.
+\end{proof}
+
+\begin{theorem}[Observable-aware dimension bound]
+\label{thm:cone-dim}
+\paperref{thm:cone-dim}
+Let $\mathfrak{c}_{E,A,L}=\operatorname{span}_{\mathbb{R}}\{W_{p},iW_{p}:\supp(p)\subseteq\ball_{L}(A)\}$.
+Then $\mathfrak{c}_{E,A,L}$ is a Lie subalgebra, it contains $W_{p}$ for every
+$p\in\ConeReach(E,A,L)$, and
+\[
+\dime_{\mathbb{R}}\mathfrak{c}_{E,A,L}\;\le\;2\cdot4^{\,|\ball_{L}(A)|} .
+\]
+\lean{CMT.Cone.coneSpan, CMT.Cone.coneSpan\_lie\_mem, CMT.Cone.W\_mem\_coneSpan\_of\_coneReach,
+CMT.Cone.finrank\_coneSpan\_le}
+\end{theorem}
+
+\begin{proof}
+Write $S=\ball_{L}(A)$.  As in Lemma~\ref{lem:blocklie}(i), the span contains $zW_{p}$ for every
+complex $z$ and every $p$ supported in $S$.  Closure under the bracket: by bilinearity it is
+enough to check spanning vectors, and $[cW_{p},c'W_{q}]$ is either $0$ or a complex multiple of
+$W_{p+q}$ (Lemma~\ref{lem:commutator}); if $p,q$ are supported in $S$ then so is $p+q$.  The
+membership statement is Theorem~\ref{thm:cone-conf} together with the definition of the span.
+Finally there are exactly $4^{|S|}$ labels supported in $S$, so the span has at most $2\cdot4^{|S|}$
+spanning vectors, whence the dimension bound.
+\end{proof}
+
+\begin{theorem}[Observable-aware variance bound]
+\label{thm:cone-var}
+\paperref{thm:cone-var}
+Under the decomposition $\var=\sum_{i}C_{i}/d_{i}$ of \S\ref{sec:train} with
+$0\le C_{\min}\le C_{i}$, $0<d_{i}$, and now $d_{i}\le\dime_{\mathbb{R}}\mathfrak{c}_{E,A,L}$,
+\[
+\var\;\ge\;\frac{C_{\min}}{2\cdot4^{\,|\ball_{L}(A)|}} .
+\]
+\lean{CMT.Cone.gradient\_variance\_cone\_lower\_bound}
+\end{theorem}
+
+\begin{proof}
+Identical to Theorem~\ref{thm:variance}, with $D=2\cdot4^{|\ball_{L}(A)|}$, which dominates every
+$d_{i}$ by Theorem~\ref{thm:cone-dim}.
+\end{proof}
+
+\begin{corollary}[A depth-only guarantee on the chain]
+\label{cor:pathdepth}
+\paperref{cor:pathdepth}
+On the chain, for a single-qubit observable at an end ($A=\{0\}$) and depth $L$,
+$|\ball_{L}(A)|\le L+1$, hence $\var\ge C_{\min}/(2\cdot4^{\,L+1})$, uniformly in $n$ --- although
+$\dime\mathfrak{g}_{P_{n}}\ge4^{n}-1$, so that Theorem~\ref{thm:variance} is vacuous there.
+\lean{CMT.Cone.path\_card\_ball\_le, CMT.Cone.path\_variance\_lower\_bound\_depth\_only}
+\end{corollary}
+
+\begin{proof}
+$\ball_{L}(\{0\})\subseteq\{0,1,\dots,L\}$ by the induction in
+Proposition~\ref{prop:counting}(iii), so $|\ball_{L}(\{0\})|\le L+1$; insert this into
+Theorem~\ref{thm:cone-var} and use monotonicity of $x\mapsto C_{\min}/(2\cdot 4^{x})$.
+\end{proof}
+
+\begin{proposition}[Why the star is different]
+\label{prop:starcone}
+\paperref{prop:starcone}
+On the star with hub $0$, $\ball_{1}(\{0\})=[n]$: after a single layer the cone bound degenerates
+to the global one, while on the chain it takes $n-1$ layers.
+\lean{CMT.Cone.star\_ball\_one\_eq\_univ}
+\end{proposition}
+
+\begin{proof}
+Every $v\neq0$ is adjacent to the hub, so $v\in\ball_{1}(\{0\})$; and $0\in\ball_{0}$.  The chain
+statement is Proposition~\ref{prop:counting}(iii).
+\end{proof}
+
+\subsection{Clusters counted inside the cone}
+
+\begin{theorem}[Cone-cluster bound]
+\label{thm:coneblock}
+\paperref{thm:coneblock}
+Assume \eqref{eq:star}, $n\ge1$, and that the observable set $A$ lies inside a single class of
+$B$.  Let
+\[
+\mathfrak{c}^{B}_{E,A,L}=\operatorname{span}_{\mathbb{R}}\{W_{p},iW_{p}\;:\;\supp(p)\subseteq\ball_{L}(A)\ \text{and}\ p\ \text{block-supported}\}.
+\]
+Then $\mathfrak{c}^{B}_{E,A,L}$ is a Lie subalgebra, it contains $W_{p}$ for every
+$p\in\ConeReach(E,A,L)$, and
+\[
+\dime_{\mathbb{R}}\mathfrak{c}^{B}_{E,A,L}\;\le\;2\sum_{c\,\in\,\mathrm{im}\,B}4^{\,|\ball_{L}(A)\cap B^{-1}(c)|},
+\qquad\text{hence}\qquad
+\var\;\ge\;\frac{C_{\min}}{2\sum_{c}4^{\,|\ball_{L}(A)\cap B^{-1}(c)|}}
+\]
+under the decomposition hypothesis of \S\ref{sec:train} with $d_{i}\le\dime\mathfrak{c}^{B}_{E,A,L}$.
+\lean{CMT.Cone.coneBlock\_of\_coneReach, CMT.Cone.finrank\_coneBlockSpan\_le,
+CMT.Cone.gradient\_variance\_coneBlock\_lower\_bound}
+\end{theorem}
+
+\begin{proof}
+The defining condition is the conjunction of the two conditions already treated: ``supported in
+$\ball_{L}(A)$'' and ``block-supported''.  Both are preserved when two labels with symplectic form
+$1$ are added --- the first because $\supp(p+q)\subseteq\supp(p)\cup\supp(q)$, the second by the
+argument in Lemma~\ref{lem:blocklie}(ii), which used only that a nonzero symplectic form forces
+overlapping supports.  So the span is closed under the bracket, exactly as in
+Theorem~\ref{thm:cone-dim}.
+
+For the membership statement, induct on the derivation of $p\in\ConeReach(E,A,L)$.  A label
+supported in $A$ is supported in $\ball_{L}(A)$ and is block-supported because $A$ lies inside
+one class.  The idle rule is monotonicity of the ball.  For the bracket rule with generator $g$:
+confinement to $\ball_{r+1}(A)$ is Theorem~\ref{thm:cone-conf}, and $g$ is block-supported --- a
+single-qubit generator trivially, an edge generator by \eqref{eq:star} --- so
+Lemma~\ref{lem:blocklie}(ii) applies to $p+g$.
+
+The count: a label that is supported in $S=\ball_{L}(A)$ and lies inside the class $c$ is
+supported in $S\cap B^{-1}(c)$, and there are $4^{|S\cap B^{-1}(c)|}$ such labels; summing over the
+image of $B$ overcounts and bounds the number of spanning labels, and the dimension is at most
+twice that.  The variance statement then follows from Lemma~\ref{lem:nonneg} exactly as in
+Theorem~\ref{thm:variance}.
+\end{proof}
+
+Dropping the clusters recovers Theorem~\ref{thm:cone-dim}; taking $L$ past the diameter, so that
+the ball saturates, recovers Theorem~\ref{thm:blocksize}.
+
+\begin{corollary}[A guarantee uniform in $n$ and in $L$]
+\label{cor:clustercone}
+\paperref{cor:clustercone}
+Assume \eqref{eq:star}, that all classes have at most $b$ qubits, and that $A$ lies inside one
+class $c$.  Then $\ball_{L}(A)\subseteq B^{-1}(c)$ for every $L$, so $|\ball_{L}(A)|\le b$ and
+$\var\ge C_{\min}/(2\cdot4^{b})$, with no dependence on $n$ or on the depth; if moreover
+$C_{\min}>0$, the shot count of Theorem~\ref{thm:shots}, applied with the constant
+$2\cdot4^{b}/C_{\min}$ in the role of $A$ there, is the constant
+$8(2\cdot4^{b}/C_{\min})^{2}\log(2/\delta)$.  By
+contrast, on a \emph{connected} topology there is an $r\le n-|A|$ with $\ball_{r}(A)=[n]$, so the
+cone bound degenerates to the global one at that depth.
+\lean{CMT.Cone.ball\_subset\_cluster, CMT.Cone.card\_ball\_le\_of\_cluster,
+CMT.Cone.gradient\_variance\_cluster\_uniform, CMT.Cone.shots\_const\_of\_cluster\_cone,
+CMT.Cone.ball\_eq\_univ\_of\_connected, CMT.Cone.card\_ball\_eq\_of\_connected}
+\end{corollary}
+
+\begin{proof}
+Induction on $L$: $\ball_{0}(A)=A\subseteq B^{-1}(c)$ by hypothesis, and if
+$u\in\ball_{L}(A)\subseteq B^{-1}(c)$ and $\Adj(E)(u,v)$ then $B(v)=B(u)=c$ by \eqref{eq:star}.
+Hence $|\ball_{L}(A)|\le|B^{-1}(c)|\le b$, and Theorem~\ref{thm:cone-var} gives the variance
+bound; when $C_{\min}>0$, Theorem~\ref{thm:shots} applied with the constant
+$2\cdot4^{b}/C_{\min}$ gives the shot count.  For the last
+sentence: the balls increase and are contained in $[n]$, so there is a first $r$ with
+$\ball_{r+1}(A)=\ball_{r}(A)$, and then $\ball_{s}(A)=\ball_{r}(A)$ for all $s\ge r$ (Lemma~\ref{lem:growth});
+if the topology is connected, every vertex is joined to a vertex of $A$ by a path, and an
+induction along the path puts it into some ball, hence into the stable one; so
+$\ball_{r}(A)=[n]$, and $r\le n-|A|$ because each of the $r$ growing steps adds at least one
+vertex to a set that starts with $|A|$ elements.
+\end{proof}
+
+\subsection{Depth-conditionality}
+
+\begin{lemma}[Growth of the ball]
+\label{lem:growth}
+\paperref{lem:ecc}
+\begin{enumerate}[label=(\roman*)]
+\item If $\ball_{s+1}(A)\neq\ball_{s}(A)$ for all $s<r$, then $|\ball_{r}(A)|\ge|A|+r$.
+\item If $\ball_{r+1}(A)=\ball_{r}(A)$ then $\ball_{s}(A)=\ball_{r}(A)$ for all $s\ge r$.
+\item There is an $r\le n-|A|$ with $\ball_{s}(A)=\ball_{r}(A)$ for all $s\ge r$.
+\end{enumerate}
+\lean{CMT.Cone.card\_ball\_ge\_of\_growing, CMT.Cone.ball\_eq\_of\_stable,
+CMT.Cone.exists\_stable\_radius, CMT.Cone.ball\_eq\_of\_ge\_stable}
+\end{lemma}
+
+\begin{proof}
+(i) The balls are nested, $\ball_{s}(A)\subseteq\ball_{s+1}(A)$; a strict inclusion of finite sets
+increases the cardinality by at least one.  Induct on $r$ from $|\ball_{0}(A)|=|A|$.
+
+(ii) $\ball_{r+2}(A)$ is determined by $\ball_{r+1}(A)$ by the recursion, and
+$\ball_{r+1}(A)=\ball_{r}(A)$; so $\ball_{r+2}(A)=\ball_{r+1}(A)$, and induction gives the claim.
+
+(iii) If no $r\le n-|A|$ were stable, (i) would give
+$|\ball_{n-|A|+1}(A)|\ge|A|+n-|A|+1=n+1>n$, impossible.
+\end{proof}
+
+Consequently the depth at which the global algebra can first influence the gradient is the
+eccentricity of $A$: at most $n-|A|$, equal to $1$ for the hub of a star
+(Proposition~\ref{prop:starcone}) and to $n-1$ for an end of a chain
+(Proposition~\ref{prop:counting}(iii)).
+
+\begin{theorem}[Edges outside the cone are invisible]
+\label{thm:depthcond}
+\paperref{thm:depthcond}
+Let $E,E'$ agree on every pair with an endpoint in $\ball_{r}(A)$ --- i.e.\
+$E(j,k)\leftrightarrow E'(j,k)$ whenever $j\in\ball_{r}(A)$ or $k\in\ball_{r}(A)$, the ball taken
+in $E$.  Then $\ball_{s}^{E}(A)=\ball_{s}^{E'}(A)$ and
+$\ConeReach(E,A,s)=\ConeReach(E',A,s)$ for every $s\le r$.  In particular, adding to $E$ edges
+both of whose endpoints lie outside $\ball_{r}(A)$ changes neither the depth-$s$ evolution nor the
+bound of Theorem~\ref{thm:cone-var} for $s\le r$, however much it destroys the global cluster
+bound.
+\lean{CMT.Cone.ball\_congr\_of\_agree, CMT.Cone.coneReach\_congr\_of\_agree,
+CMT.Cone.cone\_bound\_robust\_to\_far\_edges}
+\end{theorem}
+
+\begin{proof}
+First the balls, by induction on $s\le r$.  For $s=0$ both are $A$.  Assume
+$\ball_{s}^{E}(A)=\ball_{s}^{E'}(A)=:S$ with $s<r$.  A vertex $v$ enters $\ball_{s+1}$ iff it is
+in $S$ or adjacent to some $u\in S$.  Since $S\subseteq\ball_{r}(A)$, the hypothesis says that
+$\Adj(E)(u,v)\leftrightarrow\Adj(E')(u,v)$ for every $u\in S$ and every $v$; so the two
+$(s+1)$-balls coincide.
+
+Now the reach, again by induction on $s\le r$, and by induction on the derivation inside each
+$s$.  The base and idle rules do not mention $E$.  For the bracket rule the only issue is whether
+the generator $g$ is a generator of $E$ iff it is one of $E'$: single-qubit generators are common
+to both, and an edge generator used at stage $s<r$ has, by the argument in
+Theorem~\ref{thm:cone-conf}, an endpoint in $\ball_{s}(A)\subseteq\ball_{r}(A)$ --- because it
+must overlap the support of the current label --- so the hypothesis applies to it and it is an
+edge of $E$ iff it is an edge of $E'$.  The two derivations therefore match step for step.
+\end{proof}
+
+\begin{theorem}[Off-cone parameters have exactly zero gradient]
+\label{thm:offcone}
+\paperref{thm:offcone}
+Let $G=c\,W_{g}$ with $c\in\mathbb{C}$ and $g$ acting trivially on every qubit of $\ball_{L}(A)$,
+i.e.\ $g_{j}=0$ for all $j\in\ball_{L}(A)$.  Then $[G,O]=0$ for every
+$O\in\mathfrak{c}_{E,A,L}$; in particular for $O=W_{p}$ with $p\in\ConeReach(E,A,L)$.
+Consequently the gradient $\partial=\tr\bigl(\rho\,i[G,O]\bigr)$ is $0$ for every state $\rho$
+and every parameter value, and the sample variance of any finite family of such gradients is
+exactly $0$.  The statement is not vacuous: if $\langle g,p\rangle=1$ then $[W_{g},W_{p}]\neq0$,
+so a generator with nonvanishing commutator must act on a qubit inside the cone.
+\lean{CMT.Cone.W\_mul\_comm\_of\_disjoint, CMT.Cone.lie\_smul\_W\_coneSpan\_eq\_zero,
+CMT.Cone.lie\_W\_coneReach\_eq\_zero, CMT.Cone.heisGrad\_eq\_zero\_of\_suppOff,
+CMT.Cone.heisGrad\_eq\_zero\_of\_coneReach, CMT.Cone.sampleVar\_heisGrad\_eq\_zero,
+CMT.Cone.lie\_W\_ne\_zero\_of\_symp\_one}
+\end{theorem}
+
+\begin{proof}
+Let $p$ be supported in $\ball_{L}(A)$.  Then $\supp(g)\cap\supp(p)=\emptyset$, so every summand
+of $\langle g,p\rangle$ vanishes and $\langle g,p\rangle=0$; by
+Lemma~\ref{lem:commutator}(i), $[cW_{g},c'W_{p}]=0$.  The bracket is bilinear and
+$\mathfrak{c}_{E,A,L}$ is spanned by such $W_{p}$ and $iW_{p}$, so $[G,O]=0$ for every
+$O\in\mathfrak{c}_{E,A,L}$; by Theorem~\ref{thm:cone-conf} this covers $O=W_{p}$ for
+$p\in\ConeReach(E,A,L)$.  Then $\partial=\tr(\rho\cdot i\cdot0)=0$ identically, and a family of
+identically zero numbers has sample mean $0$ and sample variance $0$.  For non-vacuity,
+Lemma~\ref{lem:commutator}(ii) gives $[W_{g},W_{p}]=\pm2W_{g+p}\neq0$ when $\langle g,p\rangle=1$.
+\end{proof}
+
+\subsection{From the combinatorial cone to the circuit}
+\label{sec:physcone}
+
+Everything above is about $\ConeReach$ and the ball, which are combinatorial objects.  This
+subsection proves the step that makes them statements about a circuit: that the depth-$L$
+Heisenberg evolution of the observable, \emph{under the actual gate exponentials}, is a
+combination of Weyl operators with labels in the cone.  Nothing here is assumed; in particular
+the closed form of a gate unitary and the nested-commutator expansion are derived.
+
+\paragraph{The circuit, as operators.}
+A \emph{gate} is a pair $(g,c)$ with $g$ a generator label of the ansatz and $c\in\mathbb{C}$
+(physically $c=-i\theta/2$).  Its unitary and inverse are the matrix exponentials
+\[
+U_{(g,c)}=\exp\bigl(c\,W_{g}\bigr),\qquad
+U^{-1}_{(g,c)}=\exp\bigl(-c\,W_{g}\bigr),
+\]
+and $U^{-1}U=UU^{-1}=1$ because the two exponents commute.  The Heisenberg move of one gate is
+$O\mapsto U^{-1}OU$.  A \emph{layer} is a finite list of gates, and it acts by conjugating with
+its gates in turn; this is the same as conjugating by the layer unitary
+$U_{\ell}=U_{1}U_{2}\cdots U_{k}$, since
+$U_{k}^{-1}\cdots U_{1}^{-1}\,O\,U_{1}\cdots U_{k}=U_{\ell}^{-1}OU_{\ell}$.  A \emph{circuit of
+depth $L$} is a list of $L$ layers, applied in order.
+\lean{CMT.Heis.Gate, CMT.Heis.Gate.U, CMT.Heis.Gate.Uinv, CMT.Heis.Gate.Uinv\_mul\_U,
+CMT.Heis.Gate.conj, CMT.Heis.layerConj, CMT.Heis.layerConj\_eq\_conj,
+CMT.Heis.layerUinv\_mul\_layerU, CMT.Heis.circuitConj}
+
+For a set $S$ of qubits write $\mathcal{W}(S)$ for the complex span of the Weyl operators
+supported in $S$; by the product law (Lemma~\ref{lem:product}) $\mathcal{W}(S)$ is closed under
+multiplication and contains $1=W_{0}$, so it is a unital subalgebra.
+
+\begin{lemma}[Exponentials stay in a multiplicatively closed subspace]
+\label{lem:expclosed}
+Let $V$ be a complex subspace of the matrix algebra with $1\in V$ and $xy\in V$ for all
+$x,y\in V$.  If $x\in V$ then $\exp(x)\in V$.
+\lean{CMT.Heis.exp\_mem\_of\_mul\_closed}
+\end{lemma}
+
+\begin{proof}
+By induction $x^{k}\in V$ for every $k$, so every partial sum $\sum_{k<N}x^{k}/k!$ lies in $V$.
+The matrix algebra is finite-dimensional, so the subspace $V$ is closed; the partial sums
+converge to $\exp(x)$, and a closed set contains the limits of its convergent sequences.
+\end{proof}
+
+\begin{lemma}[Closed form of a gate unitary]
+\label{lem:gateclosed}
+For every label $q$ and every $c\in\mathbb{C}$ there are $a,b\in\mathbb{C}$ with
+\[
+\exp\bigl(c\,W_{q}\bigr)=a\cdot 1+b\,W_{q}.
+\]
+\lean{CMT.Heis.exp\_smul\_W\_mem\_pair}
+\end{lemma}
+
+\begin{proof}
+By the product law and $q+q=0$ we have $W_{q}W_{q}=\pm1$, so the two-dimensional span
+$V=\operatorname{span}_{\mathbb{C}}\{1,W_{q}\}$ is closed under multiplication and contains $1$
+and $c\,W_{q}$.  Apply Lemma~\ref{lem:expclosed}.  (Explicitly $a=\cosh c$, $b=\sinh c$ when
+$W_{q}^{2}=1$, which for $c=-i\theta/2$ is the familiar
+$\cos(\theta/2)-i\sin(\theta/2)W_{q}$; only membership is used below.)
+\end{proof}
+
+\begin{theorem}[One gate: the $\ConeReach$ step is the physical step]
+\label{thm:gatestep}
+Let $g$ be a generator label of the ansatz, $c\in\mathbb{C}$, and let $O$ be a complex
+combination of Weyl operators with labels in $\ConeReach(E,A,r)$.  Then $U^{-1}OU$ is a complex
+combination of Weyl operators with labels in $\ConeReach(E,A,r+1)$, where $U=\exp(c\,W_{g})$.
+\lean{CMT.Heis.coneReachSpan, CMT.Heis.conj\_pair\_mem, CMT.Heis.gate\_conj\_mem\_coneReachSpan}
+\end{theorem}
+
+\begin{proof}
+Conjugation is linear in $O$, so it is enough to treat $O=W_{p}$ with
+$p\in\ConeReach(E,A,r)$.  Write $P=W_{g}$ and, by Lemma~\ref{lem:gateclosed},
+$U=a\cdot1+bP$ and $U^{-1}=a'\cdot1+b'P$.
+
+If $\langle p,g\rangle=0$ then $W_{p}$ and $P$ commute (Lemma~\ref{lem:commutator}(i)), hence
+$W_{p}$ commutes with $U$ and with $U^{-1}$, and $U^{-1}W_{p}U=W_{p}U^{-1}U=W_{p}$, whose label
+lies in $\ConeReach(E,A,r+1)$ by the idle rule.
+
+If $\langle p,g\rangle=1$, expand:
+\[
+U^{-1}W_{p}U=(a'a)\,W_{p}+(a'b)\,W_{p}P+(b'a)\,PW_{p}+(b'b)\,PW_{p}P .
+\]
+By the product law $W_{p}P$ and $PW_{p}$ are nonzero multiples of $W_{p+g}$, and
+$PW_{p}P$ is a nonzero multiple of $W_{g+p+g}=W_{p}$.  So the whole expression lies in the span
+of $W_{p}$ and $W_{p+g}$.  Finally $p\in\ConeReach(E,A,r+1)$ by the idle rule, and
+$p+g\in\ConeReach(E,A,r+1)$ by the bracket rule, which applies precisely because
+$\langle p,g\rangle=1$.
+\end{proof}
+
+\begin{remark}[What $\ConeReach$ counts]
+\label{rem:onegate}
+The rule defining $\ConeReach$ charges one bracket per layer, so Theorem~\ref{thm:gatestep} is
+the exact statement for a circuit that applies one gate per layer.  A layer of several gates on
+disjoint qubits can add several labels at once; for such circuits the sharp statement is the
+support statement of Theorem~\ref{thm:layerstep}, which is the form in which the cone bounds
+of Theorems~\ref{thm:cone-dim} and~\ref{thm:cone-var} are used anyway.
+\end{remark}
+
+\begin{theorem}[One layer moves the observable by at most one edge]
+\label{thm:layerstep}
+Let $\ell$ be a layer whose gates are generators of the ansatz and whose gates act on pairwise
+disjoint sets of qubits.  If $O\in\mathcal{W}(\ball_{r}(A))$ then the conjugate of $O$ by
+$\ell$ lies in $\mathcal{W}(\ball_{r+1}(A))$.
+\lean{CMT.Heis.weylSpan, CMT.Heis.gate\_conj\_mem\_weylSpan, CMT.Heis.isGen\_disjoint\_ball,
+CMT.Heis.commute\_W\_of\_mem\_weylSpan, CMT.Heis.layerConj\_mem\_aux,
+CMT.Heis.layerConj\_mem\_weylSpan}
+\end{theorem}
+
+\begin{proof}
+Apply the gates one at a time, maintaining the invariant: the observable lies in
+$\mathcal{W}(S)$ for a set $S$ with $\ball_{r}(A)\subseteq S\subseteq\ball_{r+1}(A)$, and every
+gate not yet applied meets $S$ only inside $\ball_{r}(A)$.  Initially $S=\ball_{r}(A)$ and both
+clauses are trivial.  Let $(g,c)$ be the next gate; there are two cases.
+
+\emph{The gate lies in the cone: $\supp(g)\subseteq\ball_{r+1}(A)$.}  Put
+$S'=S\cup\supp(g)$, still inside $\ball_{r+1}(A)$.  Then $c\,W_{g}\in\mathcal{W}(S')$, so
+$U,U^{-1}\in\mathcal{W}(S')$ by Lemma~\ref{lem:expclosed} (the span $\mathcal{W}(S')$ is a
+unital subalgebra), and $U^{-1}OU\in\mathcal{W}(S')$ since $O\in\mathcal{W}(S)\subseteq
+\mathcal{W}(S')$.  A gate still to be applied meets $S'$ either inside $S$, where the invariant
+applies, or inside $\supp(g)$, which is impossible because the gates of the layer have disjoint
+supports.
+
+\emph{The gate does not lie in the cone: $\supp(g)\not\subseteq\ball_{r+1}(A)$.}  Say
+$j_{0}\in\supp(g)$ with $j_{0}\notin\ball_{r+1}(A)$.  A generator is supported on one qubit or on
+the two endpoints of an active edge.  In the first case $\supp(g)=\{j_{0}\}$; in the second, if
+some $j\in\supp(g)$ were in $\ball_{r}(A)$ then either $j=j_{0}$, contradicting
+$\ball_{r}(A)\subseteq\ball_{r+1}(A)$, or $j$ and $j_{0}$ are the two endpoints of the edge, so
+$j_{0}$ would be adjacent to a qubit of $\ball_{r}(A)$ and hence lie in $\ball_{r+1}(A)$ --- again
+a contradiction.  Either way $\supp(g)\cap\ball_{r}(A)=\emptyset$, and then by the invariant
+$\supp(g)\cap S=\emptyset$.  Disjoint supports give $\langle g,p\rangle=0$ for every $p$
+supported in $S$, so $W_{g}$ commutes with every element of $\mathcal{W}(S)$, hence so do $U$
+and $U^{-1}$, and $U^{-1}OU=OU^{-1}U=O$: the gate acts trivially and the invariant is unchanged.
+
+When the layer is exhausted the observable lies in $\mathcal{W}(S)\subseteq
+\mathcal{W}(\ball_{r+1}(A))$.
+\end{proof}
+
+\begin{theorem}[The depth-$L$ evolution of a real circuit lies in the cone algebra]
+\label{thm:circuitcone}
+Let the observable satisfy $O\in\mathcal{W}(A)$ --- for instance $O=W_{p}$ with
+$\supp(p)\subseteq A$ --- and let the circuit consist of $L$ layers, each made of ansatz
+generators acting on pairwise disjoint qubits.  Then the Heisenberg-evolved observable lies in
+$\mathcal{W}(\ball_{L}(A))$, and therefore in the cone algebra $\mathfrak{c}_{E,A,L}$ of
+Theorem~\ref{thm:cone-dim}.  Consequently it lies in a real space of dimension at most
+$2\cdot4^{\,|\ball_{L}(A)|}$, which is the hypothesis under which the observable-aware variance
+bound of Theorem~\ref{thm:cone-var} is stated.
+\lean{CMT.Heis.circuitConj\_mem\_weylSpan, CMT.Heis.mem\_coneSpan\_of\_mem\_weylSpan,
+CMT.Heis.circuitConj\_mem\_coneSpan, CMT.Cone.finrank\_coneSpan\_le}
+\end{theorem}
+
+\begin{proof}
+Induction on the number of layers, with Theorem~\ref{thm:layerstep} as the step: after $j$
+layers the observable lies in $\mathcal{W}(\ball_{j}(A))$, starting from
+$\mathcal{W}(\ball_{0}(A))=\mathcal{W}(A)$.  For the last sentence, $\mathcal{W}(\ball_{L}(A))$
+is contained in $\mathfrak{c}_{E,A,L}$: the latter is the real span of the $W_{p}$ and $iW_{p}$
+with $\supp(p)\subseteq\ball_{L}(A)$, and it is closed under multiplication by $i$, hence under
+multiplication by any complex scalar, so it contains every complex combination of those $W_{p}$.
+The dimension bound is Theorem~\ref{thm:cone-dim}.
+\end{proof}
+
+\begin{remark}[Scope]
+\label{rem:physconescope}
+Two hypotheses carry the theorem and are stated rather than hidden.  First, the gates of one
+layer act on disjoint qubits; this is what "layer" means physically (simultaneous gates), and
+without it a single layer could move the support by two edges.  Second, gates outside the cone
+are \emph{not} assumed absent --- the proof shows they act trivially.  A worked instance,
+recording that the hypotheses are satisfiable and the theorem therefore not vacuous, is the
+depth-one circuit with a single entangling gate on an active edge applied to a single-qubit
+observable.
+\lean{CMT.Heis.depth\_one\_edge\_gate\_mem\_coneSpan}
+\end{remark}
+
+\section{Noise}
+\label{sec:noise}
+
+\begin{theorem}[No immunity at linear depth]
+\label{thm:noexp}
+\paperref{thm:noexp}
+For every effective rate $q\in(0,1)$ there are $c\in\mathbb{N}$ and $r\in(0,1)$ with
+$(1-q)^{cn}\sqrt{2^{n}}=r^{n}$ for all $n$.
+\lean{CMT.contraction\_bound\_exponential}
+\end{theorem}
+
+\begin{proof}
+Since $0<1-q<1$, $(1-q)^{c}\to0$, so there is $c$ with $(1-q)^{c}<1/\sqrt2$.  Put
+$r=(1-q)^{c}\sqrt2$; then $0<r<1$, and
+$(1-q)^{cn}\sqrt{2^{n}}=\bigl((1-q)^{c}\bigr)^{n}(\sqrt2)^{n}=r^{n}$.
+\end{proof}
+
+\begin{theorem}[Depth gain]
+\label{thm:depthgain}
+\paperref{thm:depthgain}
+If $0<q_{1}<q_{2}<1$ and $L>0$ then
+$(1-q_{1})^{L\log(1-q_{2})/\log(1-q_{1})}=(1-q_{2})^{L}$ and
+$L\cdot\frac{\log(1-q_{2})}{\log(1-q_{1})}>L$.
+\lean{CMT.contraction\_depth\_gain}
+\end{theorem}
+
+\begin{proof}
+Writing $x^{y}=\exp(y\log x)$ for $x>0$,
+$(1-q_{1})^{L\log(1-q_{2})/\log(1-q_{1})}=\exp\bigl(L\log(1-q_{2})\bigr)=(1-q_{2})^{L}$.  Both
+logarithms are negative and $\log(1-q_{2})<\log(1-q_{1})$, so dividing by the negative number
+$\log(1-q_{1})$ reverses the inequality: $\log(1-q_{2})/\log(1-q_{1})>1$; multiply by $L>0$.
+\end{proof}
+
+\begin{theorem}[The ratio of the bounds is unbounded in depth]
+\label{thm:ratiounbounded}
+\paperref{thm:ratiounbounded}
+If $q_{1}<q_{2}<1$ then for every $M$ there is $L_{0}$ with $M(1-q_{2})^{L}\le(1-q_{1})^{L}$ for
+all $L\ge L_{0}$.
+\lean{CMT.contraction\_ratio\_unbounded}
+\end{theorem}
+
+\begin{proof}
+$\rho=(1-q_{1})/(1-q_{2})>1$, so $\rho^{L}\to\infty$; choose $L_{0}$ with $\rho^{L}\ge M$ for
+$L\ge L_{0}$ and multiply by $(1-q_{2})^{L}>0$.
+\end{proof}
+
+\begin{proposition}[The gate-count confound, quantified]
+\label{prop:budget}
+\paperref{prop:budget}
+With $\mathrm{ch}(n,E)=2E+n$ channels per layer, for $E_{1}\le E_{2}$,
+\[
+(1-p)^{L\,\mathrm{ch}(n,E_{2})}=(1-p)^{L\,\mathrm{ch}(n,E_{1})}\cdot(1-p)^{2(E_{2}-E_{1})L},
+\qquad
+\mathrm{ch}(n,E_{1})+2(E_{2}-E_{1})=\mathrm{ch}(n,E_{2}).
+\]
+At $n=8$: $\mathrm{ch}(8,28)=64$ and $\mathrm{ch}(8,5)=18$, and by
+Theorem~\ref{thm:ratiounbounded} the ratio of the two survival bounds exceeds any factor at
+sufficiently large depth.
+\lean{CMT.NoiseBudget.channels\_eight, CMT.NoiseBudget.survival\_factor\_split,
+CMT.NoiseBudget.padded\_channels\_eq, CMT.NoiseBudget.impl\_eight\_ratio\_unbounded}
+\end{proposition}
+
+\begin{proof}
+$L(2E_{2}+n)=L(2E_{1}+n)+2L(E_{2}-E_{1})$, and $x^{a+b}=x^{a}x^{b}$.  The second identity is
+$2E_{1}+n+2(E_{2}-E_{1})=2E_{2}+n$.  The numbers are $2\cdot28+8=64$ and $2\cdot5+8=18$.  For the
+last claim apply Theorem~\ref{thm:ratiounbounded} with $1-q_{1}=(1-p)^{18}$ and
+$1-q_{2}=(1-p)^{64}$, which satisfy $q_{1}<q_{2}<1$ for $p\in(0,1)$.
+\end{proof}
+
+\section{Correspondence with the formal development}
+\label{sec:corresp}
+
+Every theorem above carries the name of the Lean declaration that checks it.  Three places
+deserve an explicit note on the relation between the written and the formal statement.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Dimension lower bounds} are proved here, as in Lean, by exhibiting $4^{|S|}-1$
+linearly independent elements; neither argument identifies $\mathfrak{g}_{E}$ with
+$\su(2^{n})$, although the bound together with $\mathfrak{g}_{E}\subseteq\su(2^{n})$ does.
+\item \emph{The cone} is the combinatorial object $\ConeReach$ of Definition~\ref{def:cone};
+Remark~\ref{rem:conemodel} states what has to be added to read it as depth-$L$ Heisenberg
+evolution.  Theorem~\ref{thm:offcone} is exact and unconditional at the level of operators: it
+says $[G,O]=0$, not merely that the gradient is small.
+\item \emph{The variance and shot statements} (Theorems~\ref{thm:variance},
+\ref{thm:shots}, \ref{thm:cone-var}, \ref{thm:coneblock} and Corollary~\ref{cor:clustercone}) are
+conditional on the decomposition with nonnegative projections; see Remark~\ref{rem:2design},
+including the tension between assuming a $2$-design on the restricted group and the mechanism the
+paper proposes.  Lemma~\ref{lem:nonneg} records that the nonnegativity hypothesis cannot be
+dropped.
+\end{enumerate}
+
+\end{document}

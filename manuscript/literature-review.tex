@@ -1,0 +1,1001 @@
+% Chronological literature review for the CMT-QNN project.
+% Self-contained: it depends on no other document in the repository and reproduces
+% no draft material.  Build with:  tectonic manuscript/literature-review.tex
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\DeclareMathOperator{\dime}{dim}
+\DeclareMathOperator{\su}{\mathfrak{su}}
+\newcommand{\var}{\mathrm{Var}[\partial_\theta L]}
+
+\title{\bf How the Field Arrived at the Question:\\
+A Chronological Literature Review for\\
+Cluster and Causal-Cone Criteria in\\
+Correlation-Mapped Quantum Neural Networks}
+\author{CMT-QNN project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document is a review of the literature that produced the research question of the
+accompanying manuscript, read in chronological order.  It has three jobs.  First, to trace how the
+design vocabulary for variational circuits --- gate count, locality, depth, expressibility, and
+finally the dimension of the dynamical Lie algebra --- was built up between 2014 and 2026, and how
+the barren-plateau literature repeatedly changed what those descriptors were thought to certify.
+Second, to state precisely the four gaps that this history left open: that locality is known
+\emph{not} to determine the algebra but no graph-level criterion had been identified that does;
+that structural scores are diagnostics rather than certificates enforceable by construction from
+data; that the Lie-algebraic variance bounds --- which do contain the measured observable, through
+its projection onto the algebra --- are nevertheless stated for the algebra of the \emph{whole}
+circuit, so that they neither separate two topologies with the same global algebra nor depend on the
+finite depth at which the circuit is run; and that comparisons between
+sparse and dense ans\"atze are usually made at unmatched resources, so that algebraic and
+gate-count mechanisms are confounded.  Third, to explain why those four gaps, taken together,
+force the particular method used: a combinatorial criterion on the entangling graph proved against
+the Lie-algebraic variance decomposition, a capacity-constrained extractor that makes the criterion
+hold by construction, a causal-cone refinement --- the cone itself is prior work, from 2021 --- that
+makes the bound finite-depth, graph-local and observable-specific, an
+iso-resource experimental protocol, and a machine-checked formalization of every theorem.  Sections
+are ordered by date; a chronological index of every work cited is given in
+Table~\ref{tab:timeline}, and a positioning table against the nearest prior work in
+Table~\ref{tab:positioning}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and how to read this review}
+
+The accompanying manuscript asks a single question: \emph{which structural property of a
+variational circuit's entangling topology controls trainability, and what does enforcing it cost?}
+That question has a history, and the history matters, because almost every plausible answer to it
+was at some point the field's working assumption and was then either qualified or refuted.  A
+review organized by theme would hide that; this one is therefore organized by date, and each
+section closes with the sentence of the form ``after this point, one could no longer assume
+$X$''.
+
+Three conventions.  (i) Dates are those of first public appearance where that differs materially
+from journal publication, since the order in which ideas became available is what shaped the
+question.  (ii) We flag as \textbf{Gap} the specific things the literature at that date left
+undetermined, and carry them forward; they are collected in \S\ref{sec:gaps}.  (iii) We flag as
+\textbf{Method} the consequence each gap has for how one must work, and collect these in
+\S\ref{sec:method}.  Nothing in this document is a result; all results, with their proofs and
+their machine-checked counterparts, are in the manuscript.  (iv) The bibliographic details of the
+2025 and 2026 entries have not been verified against the primary records; see the note on
+bibliographic verification before the bibliography.
+
+\section{Prehistory: locality bounds and the variational principle (1972--2014)}
+
+\paragraph{Locality has a speed limit (1972).}
+The oldest ingredient of the story is not a quantum-computing result at all.  Lieb and Robinson
+showed that in a lattice system with local interactions, information propagates with an effective
+finite speed: operators supported far apart, evolved for a short time, almost commute, and the
+correction decays outside a linear ``light cone'' \cite{lieb1972}.  Every later light-cone argument
+in variational quantum computing --- including the one this project builds on --- is a discrete,
+exact version of that statement: on a circuit, the cone is not approximate but sharp, because a
+gate either touches a qubit or does not.  This is worth stating at the outset because it explains
+why the cone argument, once one looks at it, is not delicate: it needs no analytic estimate, only
+the combinatorics of which qubits an edge connects.
+
+\paragraph{The variational template (2014).}
+The modern subject begins with the variational quantum eigensolver \cite{peruzzo2014}: prepare a
+parameterized state on a small quantum device, measure an expectation value, and let a classical
+optimizer move the parameters.  The quantum approximate optimization algorithm gave the same
+template a combinatorial reading and a depth-indexed family of ans\"atze \cite{farhi2014qaoa}.
+What matters for us is what these papers did \emph{not} settle: the ansatz --- which gates, on
+which pairs of qubits --- was left as a modelling choice.  From 2014 onwards, choosing the
+entangling structure is an open design problem with no accepted criterion, and everything below is
+in one way or another a proposal for such a criterion.
+
+\section{The design vocabulary is fixed by hardware (2017--2018)}
+
+\paragraph{Hardware-efficient ans\"atze (2017).}
+Kandala et al.\ proposed choosing the entangling layer from the connectivity the device happens to
+have, keeping it sparse and shallow, and interleaving it with single-qubit rotations
+\cite{kandala2017}.  The proposal was pragmatic and enormously influential, and it had a lasting
+side effect: it fixed the vocabulary in which ansatz structure is discussed to \emph{gate count,
+locality (degree), and depth}.  These three descriptors are what a designer can see, count and
+control, and for the next several years they were the descriptors in which claims about ansatz
+quality were framed.
+
+\paragraph{NISQ as the framing (2018).}
+Preskill's characterization of the noisy intermediate-scale era \cite{preskill2018} made the same
+three descriptors into a budget: circuits must be shallow and gate-frugal because each gate is a
+noise event.  Sparsity thereby acquired a second, independent motivation --- fewer gates, less
+noise --- and the two motivations, ``sparse is trainable'' and ``sparse is less noisy'', became
+easy to conflate.  Disentangling them turns out to require deliberate experimental design; that is
+the origin of \textbf{Gap 4} below.
+
+\paragraph{Software (2018).}
+Automatic differentiation frameworks for hybrid computation, PennyLane among them
+\cite{bergholm2018}, made gradient-based training of arbitrary ansatz structures routine, which is
+what turned ``which topology?'' from a thought experiment into an experimental question.
+
+\paragraph{Shallow circuits are not trivial (2018).}
+In parallel, Bravyi, Gosset and K\"onig proved an unconditional separation for constant-depth
+circuits \cite{bravyi2018}.  The relevance here is negative and important: a light-cone-limited,
+shallow circuit is not \emph{ipso facto} powerless, so a design rule that buys trainability by
+confining the light cone is not automatically buying it at the price of triviality.  The
+manuscript's cost analysis --- what a cluster constraint forbids --- is posed against this
+background rather than against a presumption that shallow means useless.
+
+\section{Barren plateaus: the first refutation of the vocabulary (2018)}
+
+McClean et al.\ showed that for a sufficiently expressive random ansatz --- one whose ensemble
+approaches a unitary $2$-design --- the expectation of every cost derivative is zero and its
+variance decays exponentially in the qubit number \cite{mcclean2018}.  The hypotheses matter and
+should be quoted with the result: the statement is about a specified random-circuit ensemble, and it
+is the $2$-design behaviour of the blocks on one side of the differentiated gate --- approached as
+depth grows --- that puts the gradient into the plateau regime.  Expressiveness in a loose sense
+does not by itself invoke the theorem.  The consequence is a
+trap: the natural fix for an ansatz that cannot represent the target, namely making it more
+expressive, is exactly what flattens the landscape.
+
+This is the first point at which the hardware-efficient vocabulary is shown to be not merely
+incomplete but actively misleading: a sparse, shallow, device-native circuit that is nevertheless
+deep enough to randomize is untrainable, and nothing in its gate count says so.  After 2018 one
+could no longer assume that a structurally cheap ansatz is a trainable one.
+
+\section{Quantum machine learning on classical data, and the tools to measure ans\"atze (2018--2019)}
+
+\paragraph{Training and gradients (2018--2019).}
+Quantum circuit learning \cite{mitarai2018} and the parameter-shift rule
+\cite{schuld2019} made analytic gradients of expectation values available on hardware, which fixed
+the object that barren plateaus are about: $\partial_\theta \langle O \rangle$ for a specific
+measured observable $O$.  It is worth noticing how early the observable enters the definition and
+how late it enters the structural criteria.
+
+\paragraph{Feature encodings (2019).}
+Havl\'i\v{c}ek et al.\ framed quantum models for classical data as feature maps into a Hilbert
+space \cite{havlicek2019}, which is the setting in which a \emph{data-derived} entangling topology
+first becomes conceivable: if the features are the qubits, then a statistic on feature pairs is a
+statistic on qubit pairs.
+
+\paragraph{Structural scores (2019).}
+Sim, Johnson and Aspuru-Guzik introduced expressibility and entangling capability as numerical
+descriptors with which candidate circuit layouts could be ranked \cite{sim2019}.  This was the
+field's main answer to ``which ansatz?'' for several years, and it is important to be exact about
+its status: these are \emph{measured diagnostics} of a given layout, estimated by sampling, not
+properties that a construction can be made to satisfy by design, and not lower bounds on anything.
+This is the origin of \textbf{Gap 2}.
+
+\paragraph{Adaptive construction (2019).}
+ADAPT-VQE took the opposite route: grow the ansatz operator by operator, choosing each from
+measured gradients \cite{grimsley2019}.  It is the first prominent case of the structure being
+chosen from data rather than from hardware --- but from \emph{quantum} data, measured on the
+device, and with no structural guarantee attached to the result.
+
+\section{The taxonomy of plateaus, and the first observable-dependent result (2020--2021)}
+\label{sec:taxonomy}
+
+Between 2020 and 2021 the single phenomenon of 2018 split into a family, and this is the most
+consequential period for our question.
+
+\paragraph{Cost-function dependence (2021).}
+Cerezo et al.\ proved that in shallow circuits the plateau depends on \emph{what is measured}: a
+global cost function gives an exponentially vanishing gradient at any depth, while a local cost
+function has gradients vanishing at worst polynomially up to depth $O(\log n)$
+\cite{cerezo2021cost}.  The mechanism is a light cone: a local observable at shallow depth is only
+touched by the gates in its cone.
+
+\paragraph{The causal cone becomes a defined object (2021).}
+Uvarov and Biamonte did more than sharpen the locality analysis: they made the causal cone a
+\emph{defined} object of the theory \cite{uvarov2021}.  Their Definition~4 introduces the causal
+cone of a Pauli string under a given ansatz, and their main theorem lower-bounds the gradient
+variance by a sum over the terms $h_i$ of the observable of the form
+\[
+  \sum_i c_i^2\, 3^{-|\widehat{\mathcal{C}}(h_i,U)|},
+\]
+in which the size of the causal cone of each term, after conjugating the observable by the circuit,
+enters the bound directly; the proof identifies the forward light cone of the parameterized block
+and the observable terms lying inside it.  \emph{The causal cone is therefore prior work, and the
+idea of bounding a variance by the size of an observable's cone is prior work.}  Any claim of the
+form ``the cone was not previously considered'' is false, and this review does not make it; what
+the present project adds to the cone is stated in \S\ref{sec:novelty} and \S\ref{sec:method}.
+
+The importance of the 2021 cost-dependence result for the present project cannot be overstated.
+From that point it is \emph{known} that no quantity computed from the circuit alone can predict
+trainability, because the same circuit is trainable or not depending on the observable.  The
+structural criteria the field went on to develop --- the Lie-algebraic ones of \S\ref{sec:lie} ---
+do carry observable dependence, but through projections of the observable onto the algebra of the
+\emph{whole} circuit; they are not stated at finite depth and not stated on the entangling graph.
+That residual --- a finite-depth, graph-local, observable-specific certificate --- is
+\textbf{Gap 3} in the corrected form used throughout this review, and it is the gap the
+manuscript's \S7 addresses.
+
+\paragraph{Entanglement-induced plateaus (2021).}
+Marrero, Kiefe\-rov\'a and Wiebe showed that excessive entanglement between the visible register and
+the rest of the system flattens the landscape by a different route \cite{marrero2021}.  A second
+warning that structure interacts with trainability in ways gate count does not see.
+
+\paragraph{Noise-induced plateaus (2021).}
+Wang et al.\ proved that under a specified model of local Pauli noise, at depth growing linearly in
+$n$, the state contracts towards the maximally mixed state and the gradient decays exponentially in
+depth \cite{wang2021}.  The result is proved for a generic ansatz --- broad enough to encompass
+important cases such as QAOA and unitary coupled cluster --- under the hypotheses of that noise
+model; that is the form in which it should be quoted, rather than as an unqualified statement about
+every ansatz and every initialization.  It is a statement about the channel, not about the graph.
+It follows immediately --- though it is often not said --- that no choice of entangling topology
+can grant immunity to it; a sparse ansatz can only change constants and, through them, the depth
+at which the contraction bites.  This is why the manuscript reports its noise findings as a
+quantified depth gain and an explicitly \emph{eroded} advantage rather than as immunity.
+
+\paragraph{Optimization hardness (2021--2022).}
+Two further negative results delimit what any structural criterion can promise: training
+variational circuits is NP-hard in general \cite{bittel2021}, and the landscapes are swamped with
+poor local minima even where gradients do not vanish \cite{anschuetz2022}.  A variance lower bound
+is therefore a necessary condition for trainability, never a sufficient one --- a point the
+manuscript's ``what is not established'' section takes seriously.
+
+\paragraph{Structural escapes (2021).}
+Two constructive responses of the period matter here.  Layerwise learning trains a circuit in
+growing blocks, keeping the effective circuit shallow \cite{skolik2021}; quantum convolutional
+neural networks were shown to have gradient variance vanishing no faster than polynomially, and so
+to be free of barren plateaus \cite{pesah2021} --- an early architecture carrying a rigorous
+polynomial gradient-scaling guarantee under random initialization.  (We avoid the word
+\emph{first}: it is a historical-priority claim that would have to be defended separately.)
+QCNNs are the proof of concept that architecture can
+be certified rather than merely scored --- but the certificate is for one specific architecture,
+not a property of a family that a designer can check.  The review of the field at the end of this
+period \cite{cerezo2021vqa} is a useful snapshot: the vocabulary is still gate count, depth and
+expressibility, and the plateau taxonomy is already four-fold.
+
+\section{The Lie-algebraic synthesis: the right kind of quantity (2022--2024)}
+\label{sec:lie}
+
+\paragraph{Expressibility and gradients (2022).}
+Holmes et al.\ tied the 2018 phenomenon to expressibility quantitatively: the more uniformly an
+ansatz covers the unitary group, the smaller its gradients \cite{holmes2022}.  This closed the loop
+between the diagnostic of \cite{sim2019} and the plateau, and made explicit that expressibility is
+a quantity to be \emph{limited}, not maximized.
+
+\paragraph{The dynamical Lie algebra (2022).}
+Larocca et al.\ imported the dynamical Lie algebra (DLA) --- the algebra generated by the circuit's
+generators under commutation --- from quantum optimal control and showed it diagnoses plateaus
+\cite{larocca2022}.  Two facts from that literature are decisive for our question.  First,
+$\dime\mathfrak{g}$ is the natural design target, because it is what the variance depends on.
+Second --- and this is the fact the whole first half of our manuscript turns on --- \emph{locality
+does not determine it}: two-local families on the same, equally sparse, connectivity can have
+algebras of polynomial or of exponential dimension.  We attribute to \cite{larocca2022} the general
+point that controllability, and hence $\dime\mathfrak{g}$, is not fixed by locality or connectivity;
+the sharper statement that the two-local spin families on a line split into polynomial and
+exponential classes belongs to the later classification literature \cite{wierichs2023classify}, and
+the extreme graph-level form used here --- that \emph{every} connected topology, including the
+degree-two chain, already gives the full $\su(2^n)$ --- is proved in the manuscript rather than
+quoted from either.  Overparameterization
+studies of the same period \cite{larocca2023over} showed the same quantity controls when
+optimization becomes benign.
+
+\paragraph{The variance decomposition (2024).}
+Ragone et al.\ \cite{ragone2024} and Fontana et al.\ \cite{fontana2024} independently produced
+the general theory: for deep circuits whose ensemble is a $2$-design \emph{on its own algebra},
+the variance of the cost gradient can be written in terms of the algebra's structure, so that
+$\var \propto 1/\dime\mathfrak{g}$ up to factors depending on how the observable and the input
+state project onto the algebra's components.  This is the technical instrument the manuscript's
+trainability theorems are stated against, and the pair is cited there as such.
+
+It is worth being exact about how far the observable already enters these results, because this is
+the single point at which an earlier draft of this review overstated the gap.  Ragone et al.'s main
+theorem is an \emph{exact} Lie-algebraic decomposition of the loss variance in which the projections
+and purities of both the input state $\rho$ and the observable $O$ onto the algebra's components
+appear explicitly; exponential $\dime\mathfrak{g}$ can then produce exponential concentration, while
+polynomial $\dime\mathfrak{g}$ removes that particular expressivity-induced mechanism.  Fontana et
+al.\ go further for their Lie-algebra-supported ans\"atze, giving an exact gradient-variance formula
+of the shape
+\[
+  \mathrm{GradVar}
+  \;=\;
+  \frac{\lVert H\rVert^2\,\lVert O\rVert^2\,\lVert\rho_{\mathfrak{g}}\rVert^2}{d_{\mathfrak{g}}^{\,2}},
+\]
+generalized across simple components in their Theorem~2.9, with the observable entering through its
+projection into the relevant components.  \emph{These theories are not observable-blind.}  What they
+are is \emph{global and asymptotic in character}: the algebra is that of the whole circuit, so the
+bound takes the same value on two topologies generating the same algebra, and no depth parameter
+appears.  That is the deficiency the cone certificate addresses, and it is the only one this review
+claims.
+
+\paragraph{The counterpoint (2023--2024).}
+Cerezo et al.\ then asked the uncomfortable question: if an ansatz's algebra is small enough for a
+provable absence of barren plateaus, is the model not thereby classically simulable
+\cite{cerezo2024rethink}?  The question is not settled, and it has a direct bearing on how a result
+like ours should be phrased.  A polynomial bound on the \emph{global} algebra is exactly the
+regime in which the simulability worry is sharpest.  A bound on the algebra reachable \emph{inside
+the causal cone of the measured observable at a given depth} is not the same object: it constrains
+what the gradient of one parameter can see at depth $L$ while leaving the global algebra
+exponential, which is precisely the configuration the manuscript's chain results exhibit.  Part of
+the motivation for making the cone the central object rather than the global dimension is to state
+a guarantee that does not immediately collapse into the simulability dilemma.
+
+\paragraph{After this point} one could no longer treat ``sparse and shallow'' as a proxy for
+anything algebraic --- the literature said explicitly that it is not --- and the natural design
+target had become $\dime\mathfrak{g}$.  What the literature did \emph{not} supply was a
+graph-level criterion telling a designer which sparse layouts land in the polynomial case.  This
+is \textbf{Gap 1}.
+
+\section{Structure from data, and structure by search (2019--2023)}
+\label{sec:datastructure}
+
+Running alongside the plateau literature is a smaller line of work on \emph{where the structure
+should come from}.
+
+\paragraph{Search.}
+Quantum architecture search treats the layout itself as a discrete optimization problem, learned
+for each task
+\cite{du2022qas}: good layouts, no guarantees, and a large search cost.
+
+\paragraph{Information-driven structure.}
+The most relevant precedent for the present setup is the quantum information driven ansatz
+(QIDA)
+\cite{qida2023}, which computes a mutual-information matrix for a molecular problem and places
+entangling gates where the mutual information is largest, obtaining shallow, problem-adapted
+ans\"atze.  The idea --- \emph{first compute a pairwise statistic, then place the entangling
+gates where it is large} --- is exactly the mapping our extractor performs, with a classical
+feature correlation in place of a molecular mutual information.  The manuscript acknowledges this
+explicitly: the mapping is not new, and our contribution begins one step later, at the question of
+what such a mapping can be made to \emph{certify}.
+
+\paragraph{Correlation-mapped topologies for classical data.}
+For classification tasks on classical features --- the setting of our experiments, with the
+MedMNIST collection \cite{yang2023} as the data source --- the analogous construction computes a
+correlation statistic of the features, keeps the strongest pairs, and entangles only those.  It is
+attractive for two independent reasons at once, an inductive bias and a reduced gate count, and it
+is usually justified by a combination of the two.  Neither justification is a certificate, and the
+combination is exactly the confound of \textbf{Gap 4}.
+
+\paragraph{Gap 2, stated precisely.}
+Nothing in this line of work produces an extractor with a \emph{structural guarantee holding by
+construction}: threshold a correlation matrix at any percentile and you have no control at all
+over the connectivity of the result --- as the manuscript shows, a natural uncentred statistic
+thresholds to a connected star, whatever the percentile.
+
+\section{The 2025 landscape: consolidation and the simulability dilemma}
+\label{sec:2025}
+
+By 2025 the dynamical Lie algebra had become the field's default lens, and the counterpoint of
+\S\ref{sec:lie} had hardened from a provocation into a constraint that any trainability guarantee
+has to be phrased around.  Four developments of that year bear on the question of this review.
+
+\paragraph{The algebra as the standard descriptor --- now for generalization too.}
+de Alc\^antara \cite{dealcantara2025} used Lie-group structure to identify algebraic sources of
+untrainability and to relate them to complexity-theoretic statements, and concurrent work derived
+generalization-error bounds for quantum neural networks directly from the DLA
+\cite{dlagen2025}.  Taken together these extend the reach of $\dime\mathfrak{g}$ from optimization
+to out-of-sample behaviour, which strengthens the case for treating the algebra as the design
+target.  Neither, however, changes the two things this review is tracking: both work with the
+\emph{global} algebra, so the bound is neither finite-depth nor attached to the cone of the measured
+readout (\textbf{Gap 3}), and neither supplies a rule that reads a bound off the entangling
+\emph{graph} (\textbf{Gap 1}).
+
+\paragraph{The simulability dilemma becomes a standing objection.}
+The question raised in \cite{cerezo2024rethink} --- whether a provable absence of barren plateaus
+implies classical simulability --- was widely taken up during 2025 and is now the first objection
+any polynomial-algebra guarantee has to answer.  We do not claim it is settled either way.  What
+matters for the shape of a result like ours is that the objection is aimed at a bound on the
+\emph{global} algebra.  A bound on the algebra reachable inside the causal cone of the measured
+observable at a given depth is a different object, and the manuscript's chain results exhibit the
+separation concretely: the global algebra is the full $\su(2^n)$ while the cone algebra is
+polynomial in the depth alone.  This is the main reason the cone, and not $\dime\mathfrak{g}$, is
+the central object here.
+
+\paragraph{Noise: the last hope for structural immunity removed.}
+Singkanipa and Lidar \cite{singkanipa2025} carried the noise-induced plateau theory of
+\cite{wang2021} beyond unital noise, showing that non-unital contraction towards a limit set
+flattens the landscape at linear depth as well.  This closes off the remaining reading under which
+a sparse topology might have escaped \cite{wang2021} by virtue of the noise model, and it is the
+prior work against which the negative result of the manuscript's noise section --- no topology is
+immune; sparsity buys a depth gain and a bound ratio, not immunity --- should be read.
+
+\paragraph{Cones and data-driven structure, as heuristics.}
+The two ingredients of the present method also appear in 2025, but in the qualitative register.
+Hybrid architectures invoked the causal cone of the measurement observable as a reason to restrict
+the number of qubits a measurement can see \cite{wang2025hybrid}, and quantum-data-driven ans\"atze
+were studied as a route to better learning behaviour \cite{zhang2025datadriven}.  In neither case
+is the cone a combinatorial object carrying a proved bound, nor is the data-driven construction
+constrained so that the bound holds by construction.  At the close of 2025, therefore, all four
+gaps of \S\ref{sec:gaps} were still open, and \textbf{Gap 1} had acquired an extra requirement:
+the criterion must bound what governs the variance \emph{without} collapsing the global algebra,
+on pain of running into the simulability objection.
+
+\section{The immediate context (2026)}
+\label{sec:2026}
+
+\subsection{Concurrent work on the same mechanism}
+
+Mandal, Daughtry and Mucciolo \cite{mandal2026} address a different question --- whether
+random-matrix-like diagnostics of \emph{statistical complexity} imply untrainability, and they
+argue that the two can be separated.  In support of that argument, their Appendix~B runs, in
+miniature and informally, the same physics that our \S7 develops: at fixed circuit depth a local
+parameter's gradient picks up contributions only from Hamiltonian terms inside its causal light
+cone, and the Lie-algebra directions the circuit can reach at that depth grow only linearly with
+the system size rather than exponentially.
+
+We record the agreement plainly.  Those two observations are, in our notation, causal-cone
+confinement and the exact vanishing of off-cone gradients, and the observable-aware cone dimension
+bound with its depth-only corollary.  Reaching the same mechanism independently is evidence that
+the mechanism is the right one.  The differences are of status and of scope, and the manuscript
+states them at the point of citation: there the observation is a two-page interpretive aside in
+service of another question, stated informally and not machine-checked, whereas here it is the
+central object, proved and formally verified, refined by a cone--cluster statement that has no
+counterpart there, and validated across $72$ iso-resource configurations rather than asserted
+qualitatively.
+
+\subsection{The 2026 landscape: the expressivity--trainability paradox and observable-awareness}
+\label{sec:2026landscape}
+
+The wider 2026 literature has turned the tensions of the preceding years into named problems, and
+three of them are the problems this manuscript addresses.
+
+\paragraph{The paradox, named.}
+The tension between bounding the algebra for trainability and keeping enough expressivity to stay
+outside the classically simulable regime is now discussed explicitly as an
+expressivity--trainability paradox, approached from the DLA side in \cite{paradox2026} and, in the
+one-dimensional setting, in \cite{tradeoff2026}, where the causal cone is invoked as a structural
+heuristic for escaping the tradeoff.  The resolution offered here is a separation of two algebras
+rather than a compromise between them: the manuscript's cone results bound the algebra the
+observable can see at depth $L$, and its connectivity results show that the global algebra of the
+same circuit is the full $\su(2^n)$.  Whether that separation is enough to evade the simulability
+objection in general is not something we claim to settle; what is proved is that the two
+quantities can be made to differ by that much on the same topology, and the cone--cluster
+statement is where the two are combined.
+
+\paragraph{The global algebra as an incomplete descriptor.}
+A second strand argues that the DLA on its own does not characterize expressive power and
+trainability --- by adding structure to it \cite{jordanlie2026}, or by exhibiting circuit families,
+shallow QAOA among them, that it fails to describe \cite{shallowqaoa2026}.  Empirical work has in
+parallel begun to organize classification tasks by the operator causal cone of the chosen
+observables \cite{observableset2026}.  This is \textbf{Gap 3} being felt from several directions
+at once.  The manuscript's contribution here is the mechanism rather than the observation:
+depth-conditionality --- the global algebra cannot affect a gradient before the observable's light
+cone reaches the parameter --- is proved, as is the exact vanishing of off-cone gradients, and both
+are machine-checked.
+
+\paragraph{Sparsity and task structure, again.}
+Finally, 2026 continues the search for structural defences against plateaus: task- or
+symmetry-aligned constructions \cite{taskaligned2026}, sparse long-range entangling layouts
+\cite{sparselong2026}, ans\"atze mimicking the causal-cone structure of local differential
+operators \cite{pdecone2026}, and formal frameworks for data-aware ansatz design
+\cite{qmcnet2026}.  The first half of this manuscript is a negative result about exactly this
+class of proposals: sparsity is not the operative quantity, since every connected topology --- and
+a clustered topology with a single bridge edge per boundary --- generates the full $\su(2^n)$.  The
+operative quantity is the cluster decomposition inside the cone, and the extractor is built so that
+its output satisfies the corresponding bound by construction rather than on inspection
+(\textbf{Gap 2}).
+
+\section{Formal verification as a methodological input (2020--2023)}
+\label{sec:verification}
+
+One more strand feeds into the method rather than the physics.  Interactive theorem proving became
+practical for substantial mathematics with the Lean~4 system \cite{moura2021} and its library
+\cite{mathlib2020}, and quantum-specific verification frameworks appeared in the same period ---
+QBricks for quantum programs \cite{chareton2021}, CoqQ for quantum program logic
+\cite{zhou2023coqq}.  Those two are aimed at verifying \emph{programs}; what we needed instead was
+to verify \emph{the mathematical statements of a physics paper} --- inequalities about dimensions
+of spans of Pauli strings, counting arguments on graphs, and variance bounds --- for which a
+general-purpose proof assistant with a large mathematical library is the right instrument.  The
+reason to want it at all is visible throughout \S\S\ref{sec:taxonomy}--\ref{sec:datastructure}: the
+claims that failed in this literature failed as \emph{plausible informal counting arguments} --- a
+sparse graph must have a small algebra; a thresholded matrix must be sparse; noise-robustness
+follows from fewer gates --- each of which survives inspection and dies on contact with a proof.
+
+\section{The gaps, stated precisely}
+\label{sec:gaps}
+
+Collecting the four gaps carried forward above, in the form in which they became the manuscript's
+research questions.
+
+\begingroup\sloppy
+\begin{description}
+\item[Gap 1 --- No graph-level criterion for the algebra.]
+It has been known since \cite{larocca2022} that locality does not determine $\dime\mathfrak{g}$:
+some local families are polynomial, others exponential.  What was missing is the property of the
+entangling \emph{graph} that decides between the two, which is exactly what a designer choosing a
+topology needs.  In particular, we are not aware of a published statement settling in the negative
+whether sparsity or bounded degree suffices, and a data-derived topology is normally justified as
+though it did.  Since \cite{cerezo2024rethink}, and increasingly through 2025--2026
+\cite{paradox2026,tradeoff2026}, the criterion has also had to meet a second requirement: it must
+bound what governs the variance without making the \emph{global} algebra polynomial, which is the
+regime in which the simulability objection bites.
+\begin{flushright}\textbf{RQ1: which graph property bounds the algebra, and does sparsity?}\end{flushright}
+
+\item[Gap 2 --- Diagnostics, not certificates.]
+Expressibility and entangling capability \cite{sim2019,holmes2022} are measured after the fact;
+architecture search \cite{du2022qas} optimizes without guarantees; information-driven construction
+\cite{qida2023} adapts to the problem without a structural bound.  No extractor takes data in and
+returns a topology carrying a proved bound on the quantity that governs the variance.
+\begin{flushright}\textbf{RQ2: can an extractor guarantee the criterion by construction?}\end{flushright}
+
+\item[Gap 3 --- No finite-depth, graph-local, observable-specific certificate.]
+This gap must be stated carefully, because the two obvious strong forms of it are false.  The
+observable is \emph{not} absent from the Lie-algebraic variance theory: the decompositions of
+\cite{ragone2024,fontana2024} contain projections and purities of the observable and the input
+state.  Causal cones are \emph{not} new either: they are a defined object with an explicit
+variance bound in \cite{uvarov2021} and the mechanism behind \cite{cerezo2021cost}.  What is
+missing is a certificate that is simultaneously (i) \emph{finite-depth} --- valid at the depth $L$
+at which the circuit is actually run, rather than in the deep, algebra-$2$-design regime; (ii)
+\emph{graph-local} --- computed from the entangling topology, so a designer can enforce it; and
+(iii) \emph{observable-specific} --- attached to the cone of the measured readout rather than to
+the algebra of the whole circuit.  The absence is costly in a way that can be exhibited: two
+topologies with the \emph{same} global algebra can differ in measured gradient variance by a
+factor of seven, and formally, the chain and the star both generate the full $\su(2^n)$ while the
+depth-$L$ cone of the readout has $L+1$ qubits on the one and all $n$ on the other
+(\textsf{CMT.Novelty.global\_dla\_does\_not\_determine\_finite\_depth\_cone}); on a single topology
+and at a single depth, the certificate still depends on which qubit is measured
+(\textsf{CMT.Novelty.cone\_certificate\_is\_observable\_specific}).  The same residual is what later
+work registers when it reports that the global algebra fails to describe shallow circuits
+\cite{shallowqaoa2026} or needs supplementing \cite{jordanlie2026}, and what empirical studies work
+around by grouping observables by their cones \cite{observableset2026}.
+\begin{flushright}\textbf{RQ3: which finite-depth, graph-local, observable-specific refinement\\ predicts the measurements?}\end{flushright}
+
+\item[Gap 4 --- Confounded comparisons and unsupported noise claims.]
+Sparse ans\"atze are usually compared with dense ones at unequal gate, parameter and
+noise-channel counts, so an algebraic effect and a gate-count effect cannot be told apart; and
+since sparsity reduces the number of noisy channels, robustness under noise is often claimed
+where \cite{wang2021} --- and, beyond unital noise, \cite{singkanipa2025} --- shows that immunity
+is impossible.
+\begin{flushright}\textbf{RQ4: at matched resources, how large is the effect,\\ and what does noise do to it?}\end{flushright}
+\end{description}
+\endgroup
+
+\section{Novelty, stated defensibly}
+\label{sec:novelty}
+
+Because three of the ingredients used here are individually prior work, it is worth stating in one
+place what is and is not being claimed.  The three claims that must \emph{not} be made, each of
+which the literature above refutes, are:
+
+\begin{itemize}
+\item \emph{``Causal cones had not been considered.''}  False: they are defined, and used to bound
+gradient variance, in \cite{uvarov2021}, and they are the mechanism of \cite{cerezo2021cost}.
+\item \emph{``The Lie-algebraic variance theory ignores the observable.''}  False: the observable
+enters \cite{ragone2024} through its projections and purity, and \cite{fontana2024} gives an exact
+gradient-variance expression containing it.
+\item \emph{``Nobody derived entangling topology from data.''}  False: information-driven
+construction \cite{qida2023} and architecture search \cite{du2022qas} both do.
+\end{itemize}
+
+What is claimed is the combination, and the fact that each arrow in it is a proved implication
+rather than a heuristic:
+\[
+  \boxed{\;
+  \text{classical data}
+  \;\longrightarrow\;
+  \text{capacity-constrained topology}
+  \;\longrightarrow\;
+  \text{graph certificate}
+  \;\longrightarrow\;
+  \text{finite-depth cone}
+  \;\longrightarrow\;
+  \text{observable-aware variance bound}\;}
+\]
+together with an iso-resource experimental protocol that tests the resulting predictor against the
+global-algebra predictor at matched gate, parameter and noise-channel counts, and a machine-checked
+proof of every step.
+
+Two sharper statements support the claim that the last two arrows are not already supplied by the
+global theory, and both are formalized:
+
+\begin{itemize}
+\item \textsf{CMT.Novelty.global\_dla\_does\_not\_determine\_finite\_depth\_cone}: the chain and the
+star on $n$ qubits both have $\dime\mathfrak{g}\ge 4^n-1$, so no quantity computed from the global
+algebra separates them, while the depth-$L$ cone of the readout has at most $L+1$ qubits on the
+chain and all $n$ on the star.
+\item \textsf{CMT.Novelty.cone\_certificate\_is\_observable\_specific}: on one fixed topology, at one
+fixed depth, the certificate depends on which qubit is measured --- the hub readout of a star sees
+every qubit, a leaf readout sees two.
+\end{itemize}
+
+Finally, the slogan form of the design rule should be stated with its scope attached.  Not ``the
+relevant quantity is the algebra inside the causal cone --- not gate count, not degree, not the
+global DLA'', but:
+
+\begin{quote}
+\emph{For the finite-depth, local-readout setting studied here, the structural quantity that
+controls the gradient variance is the algebra accessible inside the readout's causal cone, rather
+than gate count, degree, or the global dynamical Lie algebra alone.}
+\end{quote}
+
+The qualification is not decorative: for a global observable the cone is the whole register at
+depth one on many topologies, and the rule then gives nothing beyond the global bound --- which is
+exactly what \textsf{CMT.Novelty.cone\_certificate\_is\_observable\_specific} exhibits on the star,
+and what the manuscript's limitations section records.
+
+\section{From the gaps to the method}
+\label{sec:method}
+
+Each element of the manuscript's method is forced by one of the gaps; this section is the audit
+trail.
+
+\paragraph{A combinatorial criterion proved against the Lie-algebraic decomposition (Gap 1).}
+Because the target quantity is $\dime\mathfrak{g}$ \cite{larocca2022,ragone2024,fontana2024} and
+the input is a graph, the criterion must be a statement relating a graph property to the dimension
+of a generated algebra.  This dictates the technique --- generate, count, and bound spans of Pauli
+strings --- and it dictates that the negative half be settled first: if degree or edge count
+sufficed, no further criterion would be needed.  It does not suffice, and the manuscript proves
+so; the criterion that does work is bounded \emph{cluster} size, with the algebra confined to a
+direct sum over connected components.
+
+\paragraph{A capacity-constrained extractor (Gap 2).}
+A guarantee that has to be checked after the fact is not a design rule.  The extractor must
+therefore be an algorithm whose \emph{output} provably satisfies the criterion for any input, which
+forces a greedy, capacity-constrained merge on edges ordered by the statistic rather than
+percentile thresholding.  It also forces attention to the statistic itself: the manuscript proves
+that the cheap uncentred alternative is within a small constant of a rank-one matrix of feature
+means and thresholds to a connected star, i.e.\ to the worst case of the criterion.
+
+\paragraph{The causal cone as the central object (Gap 3).}
+The object itself is inherited, not invented: the light-cone idea of \cite{lieb1972} in its exact
+circuit form, the mechanism of \cite{cerezo2021cost}, and --- closest of all --- the causal cone of
+a Pauli string as defined in \cite{uvarov2021}, where a gradient-variance bound already carries the
+cone size in its exponent.  What is done with it here is different in three specific ways.  First,
+the cone is bounded \emph{from the entangling graph} (a ball of radius $L$ around the readout
+support), so the bound is enforceable at design time rather than evaluated for a given ansatz.
+Second, it is combined with the cluster criterion, which makes the bound uniform in the qubit number
+\emph{and} in the depth.  Third, it is proved against the Lie-algebraic variance decomposition of
+\cite{ragone2024,fontana2024} rather than in place of it, and machine-checked.  Making it the
+central object buys three things the global bound cannot give: it is finite when the global algebra is everything;
+it distinguishes topologies with identical algebras; and, combined with the cluster criterion, it
+yields a bound uniform in the qubit number \emph{and} in the depth.  The combination --- clusters
+counted inside the cone --- is what the experiments then use as their predictor.
+
+\paragraph{Iso-resource experiments and honest noise reporting (Gap 4).}
+Because the algebraic and the gate-count mechanisms are confounded in the natural comparison, the
+experimental design must fix gate count, parameter count and noise-channel count and vary only the
+topology.  The manuscript's iso-resource experiment and its $72$-configuration scaling sweep are
+built to that specification, which is also what makes their outcome interpretable: the cone
+predictor orders the measured variances in $316/316$ non-tied comparisons while the global
+dimension is at chance ($55.4\%$), and off-cone parameters measure zero variance to machine
+precision --- while the same design shows the matched-budget advantage over a dense ansatz to be a
+modest constant factor, and shows the advantage \emph{eroding} monotonically with the noise rate
+rather than growing.  The last two are negative results, reported as such, and they are exactly the
+claims that an unmatched comparison would have got wrong.
+
+\paragraph{Machine-checked proofs (all four gaps).}
+The failure mode this literature exhibits is the plausible informal counting argument.  Since every
+theorem here is of a kind a proof assistant can express --- finite-dimensional spans, cardinalities
+of balls in graphs, elementary inequalities --- the whole development is formalized in Lean~4 with
+mathlib \cite{moura2021,mathlib2020}, and each theorem in the manuscript carries the name of the
+declaration that proves it.  This is a methodological choice made because of Gap~1: the argument
+that sparsity bounds the algebra is precisely the sort of argument that reads well and is false.
+
+\section{Positioning}
+
+Table~\ref{tab:positioning} states, for each claim of the manuscript, the nearest prior work and
+what is added to it.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{4.1cm}p{4.3cm}p{5.4cm}}
+\toprule
+\textbf{Claim} & \textbf{Nearest prior work} & \textbf{What is added} \\
+\midrule
+Locality does not bound the algebra &
+\cite{larocca2022}: controllability, not locality, fixes the algebra; \cite{wierichs2023classify}:
+2-local spin families on a line classified into polynomial and exponential &
+The graph-level statement and its extreme case: every connected topology, including the degree-two
+chain, generates the full $\su(2^n)$; so no degree or edge-count criterion can work \\
+\addlinespace
+Bounded cluster size does bound it &
+\cite{ragone2024,fontana2024}: variance in terms of $\dime\mathfrak{g}$ &
+The combinatorial criterion that makes the bound available, with a matching dichotomy and the
+proved price of relaxing it (a cut budget of bridges restores $4^n-1$) \\
+\addlinespace
+Data-derived topology with a guarantee &
+\cite{qida2023}: entangling structure from mutual information; \cite{du2022qas}: search &
+Capacity-constrained extraction, so the cluster bound holds for the output by construction; and a
+proof that the cheap uncentred statistic thresholds to a star \\
+\addlinespace
+Observable-aware bound &
+\cite{uvarov2021}: the causal cone defined, with a gradient-variance bound in the cone size;
+\cite{cerezo2021cost}: cost locality matters; \cite{ragone2024,fontana2024}: observable projections
+in the global-algebra variance; \cite{mandal2026}: the same light-cone mechanism, informally &
+The cone bounded \emph{from the entangling graph} at finite depth, so the bound is enforceable at
+design time; the cone--cluster refinement giving depth-only and $(n,L)$-uniform guarantees; exact
+vanishing off-cone; a proved separation from the global algebra (chain and star, same
+$\dime\mathfrak{g}$, different cone) --- all machine-checked \\
+\addlinespace
+Noise &
+\cite{wang2021}: noise-induced plateaus at linear depth under local Pauli noise, for a generic
+ansatz &
+No immunity at linear depth for any topology; what sparsity buys stated as a depth gain and a bound
+ratio; measured advantage shown to \emph{erode} with the noise rate \\
+\addlinespace
+A trainability bound that does not collapse the global algebra &
+\cite{cerezo2024rethink}: the simulability objection; \cite{paradox2026,tradeoff2026}: the
+expressivity--trainability tradeoff, navigated heuristically &
+The two algebras separated on one topology: the cone algebra polynomial in the depth alone while
+the global algebra is the full $\su(2^n)$; the cone--cluster bound is where the separation is made
+quantitative \\
+\addlinespace
+The cone as a formal object &
+\cite{uvarov2021}: the cone as a defined set entering a variance bound;
+\cite{pdecone2026,observableset2026,wang2025hybrid}: the cone as a physical analogy, a qubit-count
+restriction or an empirical grouping &
+Cone confinement, depth-conditionality and exactly zero off-cone gradient variance, proved and
+machine-checked, with the measured off-cone variance at machine precision \\
+\addlinespace
+Sparsity versus clusters &
+\cite{sparselong2026,taskaligned2026}: sparse or symmetry-aligned layouts as a defence against
+plateaus &
+Proof that sparsity is the wrong metric --- a single bridge edge per cluster boundary restores
+$4^n-1$ --- and that the operative quantity is the cluster decomposition inside the cone \\
+\addlinespace
+Evidence standard &
+Common practice: unmatched comparisons &
+Iso-resource protocol, $72$ configurations, head-to-head test of the two predictors, and explicit
+negative results on the rate and on the matched-budget factor \\
+\bottomrule
+\end{tabular}
+\caption{Positioning of the manuscript's claims against the nearest prior work.}
+\label{tab:positioning}
+\end{table}
+
+\section{Chronological index}
+
+\begin{longtable}{p{1.3cm}p{5.2cm}p{7.4cm}}
+\caption{Chronological index of the works discussed, with the role each plays in the argument of
+this review.}\label{tab:timeline}\\
+\toprule
+\textbf{Year} & \textbf{Work} & \textbf{Role here} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Year} & \textbf{Work} & \textbf{Role here} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1972 & Lieb \& Robinson \cite{lieb1972} & Locality has a finite propagation speed; ancestor of every
+light-cone argument \\
+2014 & Peruzzo et al.\ \cite{peruzzo2014} & The variational template; ansatz left as a free choice \\
+2014 & Farhi et al.\ \cite{farhi2014qaoa} & Depth-indexed ansatz family \\
+2017 & Kandala et al.\ \cite{kandala2017} & Hardware-efficient design fixes the vocabulary: gate
+count, degree, depth \\
+2018 & Preskill \cite{preskill2018} & NISQ budget; second, noise-based motivation for sparsity \\
+2018 & McClean et al.\ \cite{mcclean2018} & Barren plateaus; structural cheapness $\ne$
+trainability \\
+2018 & Mitarai et al.\ \cite{mitarai2018} & Quantum circuit learning \\
+2018 & Bravyi et al.\ \cite{bravyi2018} & Shallow $\ne$ powerless \\
+2018 & Bergholm et al.\ \cite{bergholm2018} & Differentiable simulation; topology becomes an
+experimental variable \\
+2019 & Havl\'i\v{c}ek et al.\ \cite{havlicek2019} & Feature-map view; features as qubits \\
+2019 & Schuld et al.\ \cite{schuld2019} & Parameter-shift gradients; the observable is in the object
+from the start \\
+2019 & Sim et al.\ \cite{sim2019} & Expressibility and entangling capability: diagnostics, not
+certificates (Gap 2) \\
+2019 & Grimsley et al.\ \cite{grimsley2019} & Adaptive ansatz construction from measured data \\
+2020 & mathlib \cite{mathlib2020} & Library making formalization of this kind of mathematics
+practical \\
+2021 & Cerezo et al.\ \cite{cerezo2021cost} & Cost-function dependence via light cones (Gap 3) \\
+2021 & Uvarov \& Biamonte \cite{uvarov2021} & The causal cone of a Pauli string defined; variance
+bound in the cone size \\
+2021 & Marrero et al.\ \cite{marrero2021} & Entanglement-induced plateaus \\
+2021 & Wang et al.\ \cite{wang2021} & Noise-induced plateaus under local Pauli noise at linear
+depth, for a generic ansatz \\
+2021 & Pesah et al.\ \cite{pesah2021} & QCNNs: an early architecture with a proved polynomial
+gradient scaling \\
+2021 & Bittel \& Kliesch \cite{bittel2021} & Training is NP-hard: variance bounds are necessary, not
+sufficient \\
+2021 & Skolik et al.\ \cite{skolik2021} & Layerwise training keeps the effective circuit shallow \\
+2021 & Cerezo et al.\ \cite{cerezo2021vqa} & Snapshot of the field at the end of the period \\
+2021 & de Moura \& Ullrich \cite{moura2021} & Lean 4 \\
+2021 & Chareton et al.\ \cite{chareton2021} & QBricks: verification of quantum programs \\
+2022 & Holmes et al.\ \cite{holmes2022} & Expressibility quantitatively tied to gradient magnitude \\
+2022 & Larocca et al.\ \cite{larocca2022} & DLA as the diagnostic; controllability, not locality,
+determines it (Gap 1) \\
+2022 & Anschuetz \& Kiani \cite{anschuetz2022} & Traps beyond plateaus \\
+2022 & Du et al.\ \cite{du2022qas} & Architecture search: layouts without guarantees \\
+2023 & Larocca et al.\ \cite{larocca2023over} & Overparameterization governed by the same algebra \\
+2023 & Wierichs et al.\ \cite{wierichs2023classify} & 2-local spin DLAs on linear, circular and
+complete topologies classified \\
+2023 & QIDA \cite{qida2023} & Entangling structure from mutual information: the precedent for
+data-chosen topology \\
+2023 & Yang et al.\ \cite{yang2023} & MedMNIST: the data used in the experiments \\
+2023 & Zhou et al.\ \cite{zhou2023coqq} & CoqQ: quantum program logic in a proof assistant \\
+2024 & Ragone et al.\ \cite{ragone2024} & Lie-algebraic variance theory \\
+2024 & Fontana et al.\ \cite{fontana2024} & Adjoint-representation characterization \\
+2024 & Cerezo et al.\ \cite{cerezo2024rethink} & Provable absence of plateaus vs.\ classical
+simulability \\
+2025 & Singkanipa \& Lidar \cite{singkanipa2025} & Noise-induced plateaus beyond unital noise:
+limit sets and non-unital contraction still flatten the landscape at linear depth \\
+2025 & de Alc\^antara \cite{dealcantara2025} & Lie groups relating algebraic untrainability to
+complexity \\
+2025 & Generalization from the DLA \cite{dlagen2025} & The algebra extended from trainability to
+out-of-sample bounds; still global \\
+2025 & Wang \cite{wang2025hybrid} & The measurement observable's causal cone used as a qubit-count
+heuristic \\
+2025 & Zhang et al.\ \cite{zhang2025datadriven} & Quantum-data-driven ans\"atze and learning
+transitions \\
+2026 & Mandal et al.\ \cite{mandal2026} & Concurrent, informal statement of the light-cone
+mechanism, in service of separating statistical complexity from trainability \\
+2026 & Expressivity--trainability paradox \cite{paradox2026} & The tradeoff named and approached
+via the DLA \\
+2026 & Breaking the 1D tradeoff \cite{tradeoff2026} & The cone invoked as a structural heuristic
+against the tradeoff \\
+2026 & Beyond the DLA \cite{jordanlie2026} & The global algebra argued to be an incomplete
+descriptor \\
+2026 & Shallow QAOA \cite{shallowqaoa2026} & Circuit families the global DLA does not describe \\
+2026 & Observable sets \cite{observableset2026} & Operator causal cones used empirically to group
+observables \\
+2026 & Task-aligned symmetry \cite{taskaligned2026} & Task structure as a defence against plateaus \\
+2026 & Sparse long-range gates \cite{sparselong2026} & Sparse layouts assumed to aid trainability \\
+2026 & PDE-like cone structure \cite{pdecone2026} & The cone as a physical analogy for ansatz
+design \\
+2026 & Data-aware ansatz design \cite{qmcnet2026} & Data-driven topology without a structural
+certificate \\
+\end{longtable}
+
+\section{Summary}
+
+The field's design vocabulary was set by hardware in 2017 and has been under revision ever since.
+Barren plateaus (2018) removed gate count as a proxy for trainability; cost-function dependence
+(2021) removed any circuit-only quantity as a complete predictor; noise-induced plateaus (2021)
+removed the possibility of structural immunity to noise; and the Lie-algebraic theory (2022--2024)
+identified the right quantity, $\dime\mathfrak{g}$, while stating explicitly that locality does not
+determine it.  What was left open, and what the accompanying manuscript addresses, is the
+graph-level criterion that does determine it, an extractor that enforces the criterion by
+construction on data-derived topologies in the sense pioneered by information-driven ansatz
+construction (2023), the observable-aware refinement that the 2021 cost-dependence result demanded
+and that 2026 preprints independently and informally point at, and an experimental protocol at
+matched resources that can tell the algebraic mechanism from the gate-count one.  The choice to
+machine-check every statement is a response to the specific way arguments in this area fail.
+
+The two most recent years did not close any of these gaps, and they sharpened one of them.  2025
+consolidated the algebra as the descriptor of record --- for generalization as well as for
+trainability --- while the simulability objection became the standing first question put to any
+polynomial-algebra guarantee, and non-unital noise models removed the last reading under which a
+sparse topology might have been immune to noise.  2026 named the resulting tension as a paradox
+and began treating causal cones and data-driven structure as design heuristics.  What is still
+missing there, and what the accompanying manuscript supplies, is the combinatorial form of the
+cone, a bound that leaves the global algebra exponential, an extractor whose output satisfies that
+bound by construction, and a proof of each statement that a machine has checked.
+
+\section*{Note on bibliographic verification}
+\addcontentsline{toc}{section}{Note on bibliographic verification}
+
+The entries for 2025 and 2026 in \S\ref{sec:2025} and \S\ref{sec:2026landscape} were supplied from
+a literature search carried out outside this document, and their bibliographic details --- author
+lists, exact titles, arXiv identifiers, venues and page numbers --- have not been checked against
+the primary records here.  Several titles are recorded as they were supplied, truncated.  Before
+submission, each of \cite{dealcantara2025,dlagen2025,singkanipa2025,wang2025hybrid,%
+zhang2025datadriven,paradox2026,tradeoff2026,jordanlie2026,observableset2026,shallowqaoa2026,%
+taskaligned2026,sparselong2026,pdecone2026,qmcnet2026} should be confirmed against the arXiv or
+journal record and completed, and the one-line characterizations given above re-read against the
+actual abstracts.  The characterizations are deliberately confined to what the titles and the
+summaries supplied assert; no numerical or technical claim of this review depends on any of them.
+
+\begin{thebibliography}{99}
+\bibitem{lieb1972} E.~H. Lieb and D.~W. Robinson, ``The finite group velocity of quantum spin
+systems,'' \emph{Communications in Mathematical Physics}, vol.~28, no.~3, pp.~251--257, 1972.
+\bibitem{peruzzo2014} A.~Peruzzo, J.~McClean, P.~Shadbolt, M.-H. Yung, X.-Q. Zhou, P.~J. Love,
+A.~Aspuru-Guzik, and J.~L. O'Brien, ``A variational eigenvalue solver on a photonic quantum
+processor,'' \emph{Nature Communications}, vol.~5, p.~4213, 2014.
+\bibitem{farhi2014qaoa} E.~Farhi, J.~Goldstone, and S.~Gutmann, ``A quantum approximate optimization
+algorithm,'' arXiv:1411.4028, 2014.
+\bibitem{kandala2017} A.~Kandala, A.~Mezzacapo, K.~Temme, M.~Takita, M.~Brink, J.~M. Chow, and
+J.~M. Gambetta, ``Hardware-efficient variational quantum eigensolver for small molecules and
+quantum magnets,'' \emph{Nature}, vol.~549, no.~7671, pp.~242--246, 2017.
+\bibitem{preskill2018} J.~Preskill, ``Quantum computing in the NISQ era and beyond,''
+\emph{Quantum}, vol.~2, p.~79, 2018.
+\bibitem{mcclean2018} J.~R. McClean, S.~Boixo, V.~N. Smelyanskiy, R.~Babbush, and H.~Neven,
+``Barren plateaus in quantum neural network training landscapes,'' \emph{Nature Communications},
+vol.~9, no.~1, p.~4812, 2018.
+\bibitem{mitarai2018} K.~Mitarai, M.~Negoro, M.~Kitagawa, and K.~Fujii, ``Quantum circuit
+learning,'' \emph{Physical Review A}, vol.~98, no.~3, p.~032309, 2018.
+\bibitem{bravyi2018} S.~Bravyi, D.~Gosset, and R.~K\"onig, ``Quantum advantage with shallow
+circuits,'' \emph{Science}, vol.~362, no.~6412, pp.~308--311, 2018.
+\bibitem{bergholm2018} V.~Bergholm et al., ``PennyLane: Automatic differentiation of hybrid
+quantum-classical computations,'' arXiv:1811.04968, 2018.
+\bibitem{havlicek2019} V.~Havl\'i\v{c}ek, A.~D. C\'orcoles, K.~Temme, A.~W. Harrow, A.~Kandala,
+J.~M. Chow, and J.~M. Gambetta, ``Supervised learning with quantum-enhanced feature spaces,''
+\emph{Nature}, vol.~567, no.~7747, pp.~209--212, 2019.
+\bibitem{schuld2019} M.~Schuld, V.~Bergholm, C.~Gogolin, J.~Izaac, and N.~Killoran, ``Evaluating
+analytic gradients on quantum hardware,'' \emph{Physical Review A}, vol.~99, no.~3, p.~032331,
+2019.
+\bibitem{sim2019} S.~Sim, P.~D. Johnson, and A.~Aspuru-Guzik, ``Expressibility and entangling
+capability of parameterized quantum circuits for hybrid quantum-classical algorithms,''
+\emph{Advanced Quantum Technologies}, vol.~2, no.~12, p.~1900070, 2019.
+\bibitem{grimsley2019} H.~R. Grimsley, S.~E. Economou, E.~Barnes, and N.~J. Mayhall, ``An adaptive
+variational algorithm for exact molecular simulations on a quantum computer,'' \emph{Nature
+Communications}, vol.~10, p.~3007, 2019.
+\bibitem{mathlib2020} The mathlib Community, ``The Lean mathematical library,'' in \emph{Proc.\ CPP
+2020}, ACM, 2020, pp.~367--381.
+\bibitem{cerezo2021cost} M.~Cerezo, A.~Sone, T.~Volkoff, L.~Cincio, and P.~J. Coles, ``Cost function
+dependent barren plateaus in shallow parametrized quantum circuits,'' \emph{Nature Communications},
+vol.~12, no.~1, p.~1791, 2021.
+\bibitem{uvarov2021} A.~V. Uvarov and J.~D. Biamonte, ``On barren plateaus and cost function
+locality in variational quantum algorithms,'' \emph{Journal of Physics A}, vol.~54, no.~24,
+p.~245301, 2021.
+\bibitem{marrero2021} C.~O. Marrero, M.~Kiefe\-rov\'a, and N.~Wiebe, ``Entanglement-induced barren
+plateaus,'' \emph{PRX Quantum}, vol.~2, no.~4, p.~040316, 2021.
+\bibitem{wang2021} S.~Wang, E.~Fontana, M.~Cerezo, K.~Sharma, A.~Sone, L.~Cincio, and P.~J. Coles,
+``Noise-induced barren plateaus in variational quantum algorithms,'' \emph{Nature Communications},
+vol.~12, no.~1, p.~6961, 2021.
+\bibitem{pesah2021} A.~Pesah, M.~Cerezo, S.~Wang, T.~Volkoff, A.~T. Sornborger, and P.~J. Coles,
+``Absence of barren plateaus in quantum convolutional neural networks,'' \emph{Physical Review X},
+vol.~11, no.~4, p.~041011, 2021.
+\bibitem{bittel2021} L.~Bittel and M.~Kliesch, ``Training variational quantum algorithms is
+NP-hard,'' \emph{Physical Review Letters}, vol.~127, no.~12, p.~120502, 2021.
+\bibitem{skolik2021} A.~Skolik, M.~Cattelan, S.~Yarkoni, T.~B\"ack, and V.~Dunjko, ``Layerwise
+learning for quantum neural networks,'' \emph{Quantum Machine Intelligence}, vol.~3, no.~1, p.~5,
+2021.
+\bibitem{cerezo2021vqa} M.~Cerezo et al., ``Variational quantum algorithms,'' \emph{Nature Reviews
+Physics}, vol.~3, no.~9, pp.~625--644, 2021.
+\bibitem{moura2021} L.~de~Moura and S.~Ullrich, ``The Lean 4 theorem prover and programming
+language,'' in \emph{Automated Deduction --- CADE 28}, Springer, 2021, pp.~625--635.
+\bibitem{chareton2021} C.~Chareton, S.~Bardin, F.~Bobot, V.~Perrelle, and B.~Valiron, ``An
+automated deductive verification framework for circuit-building quantum programs,'' in
+\emph{Programming Languages and Systems (ESOP 2021)}, Springer, 2021, pp.~148--177.
+\bibitem{holmes2022} Z.~Holmes, K.~Sharma, M.~Cerezo, and P.~J. Coles, ``Connecting ansatz
+expressibility to gradient magnitudes and barren plateaus,'' \emph{PRX Quantum}, vol.~3, no.~1,
+p.~010313, 2022.
+\bibitem{larocca2022} M.~Larocca, P.~Czarnik, K.~Sharma, G.~Muraleedharan, P.~J. Coles, and
+M.~Cerezo, ``Diagnosing barren plateaus with tools from quantum optimal control,'' \emph{Quantum},
+vol.~6, p.~824, 2022.
+\bibitem{anschuetz2022} E.~R. Anschuetz and B.~T. Kiani, ``Quantum variational algorithms are
+swamped with traps,'' \emph{Nature Communications}, vol.~13, no.~1, p.~7760, 2022.
+\bibitem{du2022qas} Y.~Du, T.~Huang, S.~You, M.-H. Hsieh, and D.~Tao, ``Quantum circuit architecture
+search for variational quantum algorithms,'' \emph{npj Quantum Information}, vol.~8, p.~62, 2022.
+\bibitem{wierichs2023classify} D.~Wierichs, R.~Aguilar-Janita, M.~Larocca, and M.~Cerezo,
+``Classification of dynamical Lie algebras of 2-local spin systems on linear, circular and fully
+connected topologies,'' arXiv:2309.05690, 2023.
+\bibitem{larocca2023over} M.~Larocca, N.~Ju, D.~Garc\'ia-Mart\'in, P.~J. Coles, and M.~Cerezo,
+``Theory of overparametrization in quantum neural networks,'' \emph{Nature Computational Science},
+vol.~3, no.~6, pp.~542--551, 2023.
+\bibitem{qida2023} D.~Materia, L.~Ratini, and L.~Guidoni, ``Quantum information driven ansatz
+(QIDA): shallow-depth empirical ans\"atze from mutual-information matrices,'' arXiv:2309.15287,
+2023.
+\bibitem{yang2023} J.~Yang, R.~Shi, D.~Wei, Z.~Liu, L.~Zhao, B.~Ke, H.~Pfister, and B.~Ni,
+``MedMNIST v2: A large-scale lightweight benchmark for 2D and 3D biomedical image
+classification,'' \emph{Scientific Data}, vol.~10, no.~1, p.~41, 2023.
+\bibitem{zhou2023coqq} L.~Zhou, G.~Barthe, P.-Y. Strub, J.~Liu, and M.~Ying, ``CoqQ: Foundational
+verification of quantum programs,'' \emph{Proc.\ ACM on Programming Languages}, vol.~7, no.~POPL,
+pp.~833--865, 2023.
+\bibitem{ragone2024} M.~Ragone et al., ``A Lie algebraic theory of barren plateaus for deep
+parameterized quantum circuits,'' \emph{Nature Communications}, vol.~15, no.~1, p.~7172, 2024.
+\bibitem{fontana2024} E.~Fontana et al., ``Characterizing barren plateaus in quantum ans\"atze with
+the adjoint representation,'' \emph{Nature Communications}, vol.~15, no.~1, p.~7171, 2024.
+\bibitem{cerezo2024rethink} M.~Cerezo et al., ``Does provable absence of barren plateaus imply
+classical simulability? Or, why we need to rethink variational quantum computing,''
+arXiv:2312.09121, 2023--2024.
+\bibitem{singkanipa2025} P.~Singkanipa and D.~A. Lidar, ``Beyond unital noise in variational
+quantum algorithms: noise-induced barren plateaus and limit sets,'' \emph{Quantum}, 2025.
+\bibitem{dealcantara2025} P.~A.~S. de Alc\^antara, ``Lie groups for quantum complexity and barren
+plateau theory,'' 2025.
+\bibitem{dlagen2025} ``Generalization analysis of quantum neural networks using dynamical Lie
+algebras,'' 2025.
+\bibitem{wang2025hybrid} M.~Wang, ``Hybrid vision transformer and quantum convolutional
+network\ldots,'' 2025.
+\bibitem{zhang2025datadriven} B.~Zhang et al., ``Quantum-data-driven dynamical transition in
+quantum learning,'' \emph{npj Quantum Information}, 2025.
+\bibitem{mandal2026} S.~Mandal, M.~Daughtry, and E.~R. Mucciolo, ``Separation of statistical
+complexity and trainability in variational quantum circuits,'' arXiv:2606.18580, 2026.
+\bibitem{observableset2026} ``Empirical study of observable sets in multiclass quantum
+classification,'' arXiv:2602.08485, 2026.
+\bibitem{pdecone2026} ``Mitigating barren plateaus in variational quantum circuits\ldots,''
+arXiv:2604.09957, 2026.
+\bibitem{qmcnet2026} ``QMC-Net: data-aware quantum representations for remote\ldots,''
+arXiv:2604.11817, 2026.
+\bibitem{jordanlie2026} ``Beyond the dynamical Lie algebra: Jordan--Lie structure and
+a\ldots,'' arXiv:2604.25760, 2026.
+\bibitem{paradox2026} ``Beyond the expressivity--trainability paradox: a dynamical Lie algebra
+perspective on navigating barren plateaus in quantum machine learning,'' arXiv:2606.31536, 2026.
+\bibitem{tradeoff2026} ``Breaking the one-dimensional expressibility--trainability tradeoff,''
+arXiv:2607.04598, 2026.
+\bibitem{sparselong2026} ``Variational learning with sparse long-range entangling gates,''
+arXiv:2607.07547, 2026.
+\bibitem{taskaligned2026} ``Defeating barren plateaus with task-aligned symmetry,''
+arXiv:2607.12100, 2026.
+\bibitem{shallowqaoa2026} ``Dynamical Lie algebras cannot describe shallow QAOA,''
+arXiv:2608.04252, 2026.
+\end{thebibliography}
+
+\end{document}
